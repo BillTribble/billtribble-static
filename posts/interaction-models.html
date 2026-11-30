@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Interaction models: designing for real-time AI collaboration – Bill Tribble</title>
+  <link rel="canonical" href="https://billtribble.com/posts/interaction-models.html">
+  <link rel="image_src" href="https://billtribble.com/assets/images/writing/interaction-models/img-1.jpg">
+  <meta name="description" content="Notes on Thinking Machines Lab’s Interaction Models—why turn-based chat breaks creative work, and what 200ms live multimodal models change for UX.">
+  <meta itemprop="name" content="Interaction models: designing for real-time AI collaboration – Bill Tribble">
+  <meta itemprop="description" content="Notes on Thinking Machines Lab’s Interaction Models—why turn-based chat breaks creative work, and what 200ms live multimodal models change for UX.">
+  <meta itemprop="image" content="https://billtribble.com/assets/images/writing/interaction-models/img-1.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://billtribble.com/posts/interaction-models.html">
+  <meta property="og:site_name" content="Bill Tribble">
+  <meta property="og:title" content="Interaction models: designing for real-time AI collaboration – Bill Tribble">
+  <meta property="og:description" content="Notes on Thinking Machines Lab’s Interaction Models—why turn-based chat breaks creative work, and what 200ms live multimodal models change for UX.">
+  <meta property="og:image" content="https://billtribble.com/assets/images/writing/interaction-models/img-1.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1456">
+  <meta property="og:image:height" content="819">
+  <meta property="og:image:alt" content="Thinking Machines Lab — Introducing Interaction Models">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Interaction models: designing for real-time AI collaboration – Bill Tribble">
+  <meta name="twitter:description" content="Notes on Thinking Machines Lab’s Interaction Models—why turn-based chat breaks creative work, and what 200ms live multimodal models change for UX.">
+  <meta name="twitter:image" content="https://billtribble.com/assets/images/writing/interaction-models/img-1.jpg">
+  <meta name="twitter:image:alt" content="Thinking Machines Lab — Introducing Interaction Models">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Interaction models: designing for real-time AI collaboration – Bill Tribble",
+    "url": "https://billtribble.com/posts/interaction-models.html",
+    "description": "Notes on Thinking Machines Lab’s Interaction Models—why turn-based chat breaks creative work, and what 200ms live multimodal models change for UX.",
+    "image": "https://billtribble.com/assets/images/writing/interaction-models/img-1.jpg",
+    "thumbnailUrl": "https://billtribble.com/assets/images/writing/interaction-models/img-1.jpg"
+  }
+  </script>
+
+  <!-- Favicon using Sangha Logo -->
+  <link rel="icon" type="image/png" href="../assets/images/sangha-logo-white.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../gm3-color-tokens.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=23">
+  <style>
+    .entry-content h2.wp-block-heading,
+    .entry-content h3.wp-block-heading {
+      font-size: var(--md-sys-typescale-headline-small-size);
+      line-height: var(--md-sys-typescale-headline-small-line-height);
+      margin-top: 8px;
+    }
+    .entry-content ul.wp-block-list,
+    .entry-content ol.wp-block-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 24px;
+    }
+    .entry-content ul.wp-block-list li,
+    .entry-content ol.wp-block-list li {
+      font-size: var(--md-sys-typescale-body-large-size);
+      line-height: var(--md-sys-typescale-body-large-line-height);
+    }
+    .entry-content ul.wp-block-list li strong,
+    .entry-content ol.wp-block-list li strong,
+    .entry-content .wp-block-paragraph strong {
+      color: var(--color-on-surface);
+    }
+    .entry-content blockquote.wp-block-quote {
+      background-color: var(--color-surface-container-low);
+      color: var(--color-on-surface);
+      padding: 24px;
+      border-radius: 16px;
+    }
+    .entry-content figure.wp-block-image,
+    .entry-content figure.wp-block-embed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .entry-content figure.wp-block-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      background-color: var(--color-surface-container-low);
+    }
+    .entry-content figcaption {
+      font-size: var(--md-sys-typescale-body-small-size);
+      line-height: var(--md-sys-typescale-body-small-line-height);
+      color: var(--color-on-surface-variant);
+    }
+    .entry-content .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 720px) {
+      .entry-content .video-grid {
+        grid-template-columns: 1fr;
+      }
+      .entry-title {
+        font-size: var(--md-sys-typescale-display-small-size);
+        line-height: var(--md-sys-typescale-display-small-line-height);
+      }
+    }
+  </style>
+  <script data-goatcounter="https://billtribble-com.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="site-container">
+    <header class="site-header">
+      <div class="header-content">
+        <div class="site-branding">
+          <a href="../index.html" class="site-title">Bill&nbsp;Tribble</a>
+        </div>
+        <div class="header-right">
+          <div class="header-socials">
+            <a href="https://www.instagram.com/bill_tribble/" target="_blank" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10,15c-2.8,0-5-2.2-5-5s2.2-5,5-5s5,2.2,5,5S12.8,15,10,15z M10,6.7c-1.8,0-3.3,1.5-3.3,3.3s1.5,3.3,3.3,3.3s3.3-1.5,3.3-3.3S11.8,6.7,10,6.7z"/>
+                <path d="M14.2,0H5.8C2.6,0,0,2.6,0,5.8v8.3C0,17.4,2.6,20,5.8,20h8.3c3.2,0,5.8-2.6,5.8-5.8V5.8C20,2.6,17.4,0,14.2,0z M18.3,14.2c0,2.3-1.9,4.2-4.2,4.2H5.8c-2.3,0-4.2-1.9-4.2-4.2V5.8c0-2.3,1.9-4.2,4.2-4.2h8.3c2.3,0,4.2,1.9,4.2,4.2V14.2z M15.8,5c-0.4,0-0.8-0.4-0.8-0.8s0.4-0.8,0.8-0.8s0.8,0.4,0.8,0.8S16.3,5,15.8,5z"/>
+              </svg>
+            </a>
+            <a href="https://www.tiktok.com/@bill_tribble" target="_blank" aria-label="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+              </svg>
+            </a>
+            <a href="https://soundcloud.com/bill_tribble" target="_blank" aria-label="SoundCloud">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M20,12.7c0,1.5-1.2,2.7-2.7,2.7h-6c-0.4,0-0.7-0.3-0.7-0.7V5.3c0-0.4,0.3-0.7,0.7-0.7h0.7c3.3,0,6,2.7,4.7,5.3h0.7C18.8,10,20,11.2,20,12.7z M0.7,9.9c-0.4,0-0.7,0.3-0.7,0.7v4.1c0,0.4,0.3,0.7,0.7,0.7c0.4,0,0.7-0.3,0.7-0.7v-4.1C1.3,10.2,1,9.9,0.7,9.9z M6,5.3c-0.4,0-0.7,0.3-0.7,0.7v8.7c0,0.4,0.3,0.7,0.7,0.7s0.7-0.3,0.7-0.7V6C6.7,5.6,6.4,5.3,6,5.3z M8.7,7.3c-0.4,0-0.7,0.3-0.7,0.7v6.7c0,0.4,0.3,0.7,0.7,0.7c0.4,0,0.7-0.3,0.7-0.7V8C9.3,7.6,9,7.3,8.7,7.3z M3.3,8c-0.3,0-0.6,0.3-0.6,0.7v6c0,0.4,0.3,0.7,0.7,0.7c0.3-0.1,0.6-0.4,0.6-0.7v-6C4,8.3,3.7,8,3.3,8z"/>
+              </svg>
+            </a>
+            <a href="https://www.youtube.com/c/BillTribble" target="_blank" aria-label="YouTube">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M15,0H5C2.2,0,0,2.2,0,5v10c0,2.8,2.2,5,5,5h10c2.8,0,5-2.2,5-5V5C20,2.2,17.8,0,15,0z M14.5,10.9l-6.8,3.8c-0.1,0.1-0.3,0.1-0.5,0.1c-0.5,0-1-0.4-1-1l0,0V6.2c0-0.5,0.4-1,1-1c0.2,0,0.3,0,0.5,0.1l6.8,3.8c0.5,0.3,0.7,0.8,0.4,1.3C14.8,10.6,14.6,10.8,14.5,10.9z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="site-main">
+
+<article class="single-post-container">
+  <header class="post-header">
+    <h1 class="entry-title">Interaction models: designing for real-time AI&nbsp;collaboration</h1>
+    <div class="post-meta">
+      <span class="post-date">November 30, 2026</span>
+    </div>
+  </header>
+
+  <div class="entry-content">
+    <figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+      <div class="wp-block-embed__wrapper">
+        <iframe width="1290" height="726" src="https://www.youtube-nocookie.com/embed/A12AVongNN4" title="Introducing interaction models — Thinking Machines Lab" allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <figcaption class="wp-element-caption">Launch overview from <a href="https://thinkingmachines.ai/blog/interaction-models/" target="_blank" rel="noreferrer noopener">Thinking Machines Lab</a> showing live listening, webcam and screen perception, generative UI, and asynchronous background reasoning working together.</figcaption>
+    </figure>
+
+    <p class="wp-block-paragraph">Most AI products today force you into a stiff, turn-based rhythm: type a prompt, hit send, and wait while an agent works alone in the dark. I broke down <a href="https://thinkingmachines.ai/blog/interaction-models/" target="_blank" rel="noreferrer noopener">Thinking Machines Lab’s research post on interaction models</a> (May 11, 2026) to look at how they solve that bottleneck—and what continuous human-AI collaboration changes after a dozen years designing software.</p>
+
+    <h3 class="wp-block-heading">Why turn-based chat breaks creative&nbsp;work</h3>
+
+    <p class="wp-block-paragraph">Frontier labs largely measure progress by how long an autonomous agent can run unattended. Walking away works when you already know the exact spec up front. In product design and messy problem-solving, you rarely do—you discover what you actually want while reacting to partial work, pointing at a detail on screen, or steering mid-sentence before five minutes go down the wrong&nbsp;path.</p>
+
+    <p class="wp-block-paragraph">Standard chat boxes freeze perception on both sides. While you speak or type, the model sees and hears nothing until you submit; while it generates, its eyes and ears shut until you cut it off. Bolted-on voice wrappers using external Voice Activity Detection scripts cannot tell a thoughtful pause from yielding the floor, or speak up when something visually changes on screen. Thinking Machines’ core bet is that real-time presence has to be trained directly into the model&nbsp;weights.</p>
+
+    <figure class="wp-block-image size-large">
+      <img width="1320" height="1190" src="../assets/images/writing/interaction-models/fig-turn-vs-stream.png" alt="Diagram comparing flattened turn-based input-output tokens with time-aligned micro-turns over continuous video, audio, and model streams" loading="lazy" />
+      <figcaption class="wp-element-caption">Turn-based models flatten conversation into alternating blocks; time-aligned interaction models process continuous 200ms streams so silence, overlap, and interruption stay in context. Diagram: <a href="https://thinkingmachines.ai/blog/interaction-models/" target="_blank" rel="noreferrer noopener">Thinking Machines Lab</a>.</figcaption>
+    </figure>
+
+    <h3 class="wp-block-heading">Two coupled models: instant presence plus deep background&nbsp;work</h3>
+
+    <p class="wp-block-paragraph">To stay responsive in under half a second without sacrificing heavy reasoning or tool use, they split the system into two models sharing one live conversation&nbsp;context:</p>
+
+    <ul class="wp-block-list">
+      <li><strong>A fast time-aligned interaction model (TML-Interaction-Small, 276B MoE with 12B active parameters):</strong> Runs on a 200-millisecond heartbeat (“micro-turns”), taking in audio, video or screen patches, and text five times per second while predicting text and speech in a single interleaved stream.</li>
+      <li><strong>An asynchronous background reasoning model:</strong> Whenever a task needs multi-step thinking, web search, code execution, or interface generation, the front-end model delegates the full conversation context—not just a narrow search string—to a slower background worker.</li>
+      <li><strong>Socially timed handbacks:</strong> While the background worker runs, the front-end model stays completely present so you can keep talking or pivot. When results arrive, it weaves them back into the conversation at a natural pause instead of freezing the session or talking over&nbsp;you.</li>
+    </ul>
+
+    <figure class="wp-block-image size-large">
+      <img width="1320" height="918" src="../assets/images/writing/interaction-models/fig-two-tier-architecture.png" alt="Architecture diagram showing a user in a real-time loop with an interaction model that shares context and responses asynchronously with a background model" loading="lazy" />
+      <figcaption class="wp-element-caption">The user stays in a live loop with the interaction model while heavy tool calls and browsing run asynchronously in a shared-context background model. Diagram: <a href="https://thinkingmachines.ai/blog/interaction-models/" target="_blank" rel="noreferrer noopener">Thinking Machines Lab</a>.</figcaption>
+    </figure>
+
+    <figure class="wp-block-image size-large">
+      <img width="1320" height="1094" src="../assets/images/writing/interaction-models/fig-micro-turn-transformer.png" alt="Diagram of a single 200ms micro-turn Transformer co-trained across text tokens, 40x40 video patches, and dMel audio" loading="lazy" />
+      <figcaption class="wp-element-caption">Rather than chaining separate speech, vision, and TTS pipelines, one Transformer is co-trained from scratch on 200ms slices of text, 40×40 video patches, and audio. Diagram: <a href="https://thinkingmachines.ai/blog/interaction-models/" target="_blank" rel="noreferrer noopener">Thinking Machines Lab</a>.</figcaption>
+    </figure>
+
+    <h3 class="wp-block-heading">Four capability demos worth&nbsp;watching</h3>
+
+    <p class="wp-block-paragraph">Because timing and visual perception live inside the same token stream, behaviors that usually require brittle state machines emerge naturally—from noticing a visual cue unprompted to sketching interactive charts mid-conversation:</p>
+
+    <div class="video-grid">
+      <figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+        <div class="wp-block-embed__wrapper">
+          <iframe width="640" height="360" src="https://www.youtube-nocookie.com/embed/n2GXGjy41HQ" title="Visual interjection — Thinking Machines Lab" allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <figcaption class="wp-element-caption"><strong>Visual interjection (0:47):</strong> Spots Tessa slouching on webcam and chimes in without a spoken prompt.</figcaption>
+      </figure>
+
+      <figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+        <div class="wp-block-embed__wrapper">
+          <iframe width="640" height="360" src="https://www.youtube-nocookie.com/embed/2ky5MXBvZP8" title="Simultaneous speech — Thinking Machines Lab" allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <figcaption class="wp-element-caption"><strong>Simultaneous speech (0:38):</strong> Translates heated remarks into calm workplace phrasing while still listening.</figcaption>
+      </figure>
+
+      <figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+        <div class="wp-block-embed__wrapper">
+          <iframe width="640" height="360" src="https://www.youtube-nocookie.com/embed/ly3GtaiRFyo" title="Generative UI — Thinking Machines Lab" allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <figcaption class="wp-element-caption"><strong>Generative UI:</strong> Renders live comparison views on screen instead of reading out walls of text.</figcaption>
+      </figure>
+
+      <figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+        <div class="wp-block-embed__wrapper">
+          <iframe width="640" height="360" src="https://www.youtube-nocookie.com/embed/iVDJ8O89ERg" title="Coach in your ear — Thinking Machines Lab" allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <figcaption class="wp-element-caption"><strong>Coach in your ear (0:25):</strong> Drops brief, socially timed prompts into an earbud during a live chat.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="wp-block-image size-large">
+      <img width="1320" height="1710" src="../assets/images/writing/interaction-models/fig-intelligence-interactivity-frontier.png" alt="Scatter charts comparing TML-interaction-small against GPT-realtime and Gemini-flash-live models on intelligence, interaction quality, and responsiveness" loading="lazy" />
+      <figcaption class="wp-element-caption">On full-duplex audio benchmarks, TML-interaction-small pairs 0.40s turn latency and 77.8 FD-bench v1.5 quality with higher reasoning accuracy—and jumps to 96.5% on BigBench Audio once the background model engages. Chart: <a href="https://thinkingmachines.ai/blog/interaction-models/#benchmarks" target="_blank" rel="noreferrer noopener">Thinking Machines Lab</a>.</figcaption>
+    </figure>
+
+    <h3 class="wp-block-heading">What this shifts for UX and product&nbsp;design</h3>
+
+    <ul class="wp-block-list">
+      <li><strong>From message threads to shared live workspaces.</strong> When a model can watch your canvas and listen while you work, the primary interface stops being a text input box at the bottom of the screen and becomes multiplayer co-presence over the artifact itself.</li>
+      <li><strong>Voice steers while the screen shows.</strong> Spoken audio is great for quick course-corrections (“make that comparison table tighter”) and terrible for reading dense data. Letting voice handle intent while background workers render live UI onto the canvas plays to both mediums’ strengths.</li>
+      <li><strong>Social timing and an explicit proactivity dial become core UX controls.</strong> An AI that can interrupt whenever it spots something on webcam is impressive in a 45-second demo and exhausting over an eight-hour workday. Giving users clear, trustworthy controls over when the model watches, stays quiet, or speaks up will matter just as much as raw latency.</li>
+    </ul>
+  </div>
+
+  <div class="post-navigation">
+    <a href="../design.html" class="back-to-archive">&larr; Back to&nbsp;design</a>
+  </div>
+</article>
+
+    </main>
+    <footer class="site-footer">
+      <div class="footer-content">
+        <p class="copyright-text">Copyleft cc-by-nc-sa 2026 Bill&nbsp;Tribble</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Theme Synchronization Script -->
+  <script>
+    const updateTheme = () => {
+      let nextTheme = null;
+      try {
+        if (window.parent && window.parent !== window) {
+          nextTheme = window.parent.document.documentElement.getAttribute('data-theme')
+                   || window.parent.document.body.getAttribute('data-theme');
+        }
+      } catch (e) {}
+
+      if (!nextTheme) {
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        nextTheme = systemDark ? 'dark' : 'light';
+      }
+      if (document.documentElement.getAttribute('data-theme') !== nextTheme) {
+        document.documentElement.setAttribute('data-theme', nextTheme);
+      }
+    };
+
+    updateTheme();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTheme);
+
+    try {
+      if (window.parent && window.parent !== window) {
+        const observer = new MutationObserver((mutations) => {
+          mutations.forEach((mutation) => {
+            if (mutation.attributeName === 'data-theme') {
+              updateTheme();
+            }
+          });
+        });
+        observer.observe(window.parent.document.documentElement, { attributes: true });
+      }
+    } catch(e) {}
+  </script>
+</body>
+</html>
