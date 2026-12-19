@@ -106,3 +106,106 @@
   background-color: var(--color-inverse-primary);
   color: var(--color-inverse-on-surface);
 }
+
+/* Release Buy & Streaming Action Row */
+.release-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin: 4px 0 8px;
+}
+
+.release-btn-primary,
+.entry-content .release-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 100px;
+  background-color: var(--color-custom-tonal-text);
+  color: var(--color-custom-tonal-bg);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.release-btn-primary:hover,
+.entry-content .release-btn-primary:hover {
+  background-color: var(--color-on-secondary-container);
+  color: var(--color-custom-tonal-bg);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.release-btn-primary svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.release-btn-icon,
+.entry-content .release-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-surface);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.release-btn-icon:hover,
+.entry-content .release-btn-icon:hover {
+  background-color: var(--color-custom-tonal-hover-bg);
+  color: var(--color-custom-tonal-text);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.release-btn-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .release-actions {
+    gap: 6px;
+  }
+
+  .release-btn-primary,
+  .entry-content .release-btn-primary {
+    height: 40px;
+    padding: 0 14px;
+    gap: 8px;
+    font-size: var(--md-sys-typescale-label-large-size);
+  }
+
+  .release-btn-primary svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .release-btn-icon,
+  .entry-content .release-btn-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .release-btn-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+}

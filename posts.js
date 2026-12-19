@@ -3,11 +3,15 @@ module.exports = [
     title: "Lucid Crystal Temple",
     date: "February 6, 2026",
     slug: "lucid-crystal-temple",
-    featuredImage: "assets/images/releases/lucid-crystal-temple.jpg",
     bandcampUrl: "https://billtribble.bandcamp.com/album/lucid-crystal-temple",
-    spotifyUrl: "https://open.spotify.com/album/6RnyPOXORxA6bnVOV7Tr92?si=XlZ48ddHSiy-act30A_J1g",
+    spotifyUrl: "https://open.spotify.com/album/6RnyPOXORxA6bnVOV7Tr92",
+    appleMusicUrl: "https://music.apple.com/gb/album/lucid-crystal-temple-ep/1867747891",
+    youtubeMusicUrl: "https://music.youtube.com/playlist?list=OLAK5uy_nM1A6BYa6twXYfDODVRVPEdNIraOBwwuA",
+    tidalUrl: "https://listen.tidal.com/album/488397765",
+    qobuzUrl: "https://open.qobuz.com/album/ao31pmdomg3pj",
     distrokidUrl: "https://distrokid.com/hyperfollow/billtribble1/lucid-crystal-temple",
     youtubeUrl: "https://www.youtube.com/embed/Zl1htsK8QAg",
+    buttonsPosition: "after-first-video",
     content: `
 <figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
 <div class="wp-block-embed__wrapper">
@@ -15,7 +19,6 @@ module.exports = [
 </div>
 </figure>
 <p class="wp-block-paragraph">Inspired by a spiritual experience in early 2020, these tracks are ambient reflections of a temporarily lucid state of mind. The entire EP was recorded using just one virtual modelling instrument over one week, using a microtuning designed to produce very clear, transparent sounds.</p>
-<p class="wp-block-paragraph">Grab a copy on&nbsp;<a href="https://billtribble.bandcamp.com/album/lucid-crystal-temple" target="_blank" rel="noreferrer noopener">Bandcamp</a>, or stream the full album on&nbsp;<a href="https://open.spotify.com/album/6RnyPOXORxA6bnVOV7Tr92?si=XlZ48ddHSiy-act30A_J1g" target="_blank" rel="noreferrer noopener">Spotify</a>,&nbsp;or <a href="https://distrokid.com/hyperfollow/billtribble1/lucid-crystal-temple">wherever you listen</a>.</p>
 <h2 class="wp-block-heading">The story</h2>
 <p class="wp-block-paragraph"><em>&#8220;This is a bit full on,&#8221;</em> I thought as my breathing intensified. <em>&#8220;Wait—what?&#8221;</em> my eyes rolled back in my head, my chin raised, as an intense feeling of energy started to pour through me, from the base of my spine to the top of my head. I shifted on my meditation mat as the feeling intensified, my whole body lighting up with this intense fountain, waves of it pulsing through me.</p>
 <p class="wp-block-paragraph">Orgasmic, rolling waves went through me—sexual, emotional, electrifying. I felt like I was levitating off my meditation mat, felt like my whole body had been mounted by Shakti—like she&#8217;d sat on me and thrust me inside her. My whole body heaved with the deep breaths passing through me. The room filled with golden bands of energy. Gradually the intensity faded&#8230; I was left rapt, in wonder and awe.</p>
@@ -33,11 +36,14 @@ module.exports = [
     date: "October 27, 2025",
     slug: "spirit-guides",
     bandcampUrl: "https://billtribble.bandcamp.com/album/spirit-guides",
-    spotifyUrl: "https://open.spotify.com/album/25By5tf6YinwjOVCvgdH32?si=yOPQfci5QGez8C4XLvlJaA",
+    spotifyUrl: "https://open.spotify.com/album/25By5tf6YinwjOVCvgdH32",
+    appleMusicUrl: "https://music.apple.com/gb/album/spirit-guides/1824758105",
+    youtubeMusicUrl: "https://music.youtube.com/playlist?list=OLAK5uy_kUA7XhNtqZRF7b2atkBnszH2leeq2Z6yo",
+    tidalUrl: "https://listen.tidal.com/album/445949801",
+    qobuzUrl: "https://open.qobuz.com/album/y5lzye8t10w5b",
     distrokidUrl: "https://distrokid.com/hyperfollow/billtribble1/spirit-guides",
     content: `
 <p class="wp-block-paragraph">A cinematic, ambient electronic album featuring my vocals and field recordings from travels round Japan and Europe – created in a hypnotic, meditative state in late nights over two decades.</p>
-<p class="wp-block-paragraph">Grab a copy on&nbsp;<a href="https://billtribble.bandcamp.com/album/spirit-guides" target="_blank" rel="noreferrer noopener">Bandcamp</a>, or stream the full album on&nbsp;<a href="https://open.spotify.com/album/25By5tf6YinwjOVCvgdH32?si=yOPQfci5QGez8C4XLvlJaA" target="_blank" rel="noreferrer noopener">Spotify</a>,&nbsp;or <a href="https://distrokid.com/hyperfollow/billtribble1/spirit-guides">wherever you listen</a>.</p>
 <figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
 <div class="wp-block-embed__wrapper">
 <iframe width="1290" height="726" src="https://www.youtube.com/embed/drNqTdSUQUw" title="YouTube player" allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -55,13 +61,15 @@ module.exports = [
     date: "May 23, 2023",
     slug: "le-garage-hermetique",
     bandcampUrl: "https://billtribble.bandcamp.com/album/le-garage-herm-tique",
-    spotifyUrl: "https://open.spotify.com/album/4tsLPAbeEC75y51arCSJNu",
-    appleMusicUrl: "https://music.apple.com/gb/album/le-garage-herm%C3%A9tique/1689069831",
+    spotifyUrl: "https://open.spotify.com/album/3NADmT1Ga2BfDdzBrbAHXA",
+    appleMusicUrl: "https://music.apple.com/gb/album/le-garage-herm%C3%A9tique/1691414883",
+    youtubeMusicUrl: "https://music.youtube.com/playlist?list=OLAK5uy_lpf6HYkO2oV4_xlpF_Xz3HzZ28B-nfGcY",
+    tidalUrl: "https://listen.tidal.com/album/298676439",
+    qobuzUrl: "https://open.qobuz.com/album/hnwk3lvhhahfc",
     youtubeUrl: "https://www.youtube.com/embed/NMDZZVQ-9JU",
     content: `
 <p class="wp-block-paragraph">In 2016, inspired by the music of a local temple in Tokyo, I became obsessed by microtunings. As I explored the world of exotic scales, the alien sounds reminded me of the work of my favorite graphic artist, Moebius (real name <a rel="noreferrer noopener" href="https://en.wikipedia.org/wiki/Jean_Giraud" target="_blank">Jean Giraud</a>), and his masterwork The Airtight Garage. A tribute album was born. </p>
 <p class="wp-block-paragraph">Moebius was strongly influenced by 20th Century New Age and psychedelic philosophy, including the teachings of Jean-Paul Appel-Guéry. In this video I riffed on Moebius&#8217; use of crystals, flowers, (see e.g. <a href="https://www.bing.com/images/search?q=Gardens%20of%20Aedena%20moebius">Gardens of Aedena</a>) and and transcendental imagery.</p>
-<p class="wp-block-paragraph">Grab a copy on <a href="https://billtribble.bandcamp.com/album/le-garage-herm-tique">Bandcamp</a>, or stream the full album on <a href="https://open.spotify.com/album/4tsLPAbeEC75y51arCSJNu">Spotify</a>, <a href="https://music.apple.com/gb/album/le-garage-herm%C3%A9tique/1689069831">Apple Music</a>, or wherever you listen. </p>
 <figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
 <div class="wp-block-embed__wrapper">
 <iframe width="1290" height="726" src="https://www.youtube.com/embed/NMDZZVQ-9JU" title="YouTube player" allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -89,15 +97,16 @@ module.exports = [
     date: "September 20, 2018",
     slug: "nihon-forever",
     featuredImage: "assets/images/releases/nihon-forever.jpg",
+    bandcampUrl: "https://billtribble.bandcamp.com/album/nihon-forever",
+    spotifyUrl: "https://open.spotify.com/album/5ekdE4S9d2zdEpzbrCla7Y",
+    appleMusicUrl: "https://music.apple.com/gb/album/nihon-forever/1567671380",
+    youtubeMusicUrl: "https://music.youtube.com/playlist?list=OLAK5uy_kqJY5yJXTIg0eHAvaDawYbkTeKGogJeCk",
+    tidalUrl: "https://listen.tidal.com/album/184198424",
     vimeoUrl: "https://player.vimeo.com/video/382788410?autoplay=1&amp;loop=1&amp;muted=1",
     distrokidUrl: "https://distrokid.com/hyperfollow/billtribble/nihon-forever",
     content: `
-<figure class="wp-block-image alignfull size-large"><img decoding="async" width="1024" height="1024" src="assets/images/releases/nihon-forever.jpg" alt="Japanese themed wild image" class="wp-image-220" /></figure>
 <p class="wp-block-paragraph">A psychedelic tour of Japan.</p>
 <p class="wp-block-paragraph">I moved to a town near Tokyo in 2016. Amazed by the alien environment and soundscape, I was inspired to make field-recordings, instruments, and music in response. The result is NIHON FOREVER &#8211; an electronic tribute to the intense synthetic and organic sounds of Japanese life &#8211; vehicles, people, robots, and insects.</p>
-<div class="wp-block-buttons is-horizontal is-content-justification-center is-layout-flex">
-<div class="wp-block-button"><a class="wp-block-button__link" href="https://distrokid.com/hyperfollow/billtribble/nihon-forever" target="_blank" rel="noreferrer noopener">Listen now</a></div>
-</div>
 <div class="embed-container" id="vimeo-player1" style="margin-bottom: 20px;">
     <iframe src="https://player.vimeo.com/video/382788410?autoplay=1&amp;loop=1&amp;muted=1" width="1280" height="720" frameborder="0" allow="autoplay; fullscreen" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen=""></iframe>
 </div>
