@@ -119,6 +119,14 @@
   line-height: var(--md-sys-typescale-title-medium-line-height);
 }
 
+.gig-subtitle {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--md-sys-typescale-title-small-size);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  opacity: 0.9;
+}
+
 .gig-meta {
   font-size: var(--md-sys-typescale-body-small-size);
   line-height: var(--md-sys-typescale-body-small-line-height);
