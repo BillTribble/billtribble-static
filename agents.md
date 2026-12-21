@@ -5,8 +5,8 @@ Workspace Scope: You are only allowed to modify files inside the active workspac
 Build System (Static Site)
 - index.html and the other root HTML pages (contact.html, actualvibes.html, map.html, millionmovers.html, posts/*.html) are GENERATED FILES — never edit them directly.
 - They are compiled from templates/*.html (plus templates/partials/*) and posts.js by build.js. Edit the templates instead, then rebuild with `node build.js` (or `npm run build`).
-- The site deploys as-is from the repo (GitHub Pages, no build step on deploy), so after rebuilding you must also commit the regenerated HTML pages.
-- When changing anything in assets/css/*, bump the style.css cache-buster (?v=N) in templates/partials/header.html and rebuild.
+- Pushing to GitHub does NOT deploy live. The site is hosted on **Cloudflare Pages** (project `billtribble`, account in `~/.config/cloudflare/webapps_pages.env` — see the `gh` skill at `~/.agents/skills/gh/SKILL.md`). After rebuilding with `node build.js`, commit the regenerated HTML to GitHub AND deploy a clean staging folder (excluding `.git`, `.github`, `.wrangler`, `node_modules`) via `npx --yes wrangler pages deploy <stage> --project-name=billtribble --branch=main --commit-dirty=true`. Always verify the live **body** (e.g. `curl -sL` for `<title>`, new copy, or bumped `?v=N`) rather than `HTTP/2 200` alone, since Cloudflare Pages falls back to `index.html` on missing routes and `308`-redirects `.html` to extensionless URLs.
+- When changing anything in assets/css/*, bump the cache-buster (?v=N) in both templates/partials/header.html and assets/css/style.css, then rebuild.
 - Upcoming gigs on the homepage live in the `upcomingGigs` array in templates/home.html (rendered client-side; each gig hides after its date passes). Updating gigs = edit that array + rebuild.
 Design Notes
 Color tokens: Always use the design tokens from /gm3-color-tokens.css when building apps. Import this file and reference its CSS variables (e.g. var(--color-primary), var(--color-surface-container-high)). Never hardcode hex color values — this is critical for light/dark mode support.
