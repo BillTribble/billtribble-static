@@ -281,13 +281,145 @@
   text-decoration-color: var(--color-on-background);
 }
 
-.contact-revealed {
-  color: var(--color-on-surface-variant);
-  font-size: 0.95em;
+/* Private Server-Side Contact Card */
+.site-contact-card {
+  background-color: var(--color-surface-container);
+  padding: 32px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.contact-revealed a {
-  font-weight: 500;
+.site-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.site-contact-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.site-contact-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.site-contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-contact-field label {
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.site-contact-optional {
+  font-weight: 400;
+  color: var(--color-on-surface-variant);
+}
+
+.site-contact-field input,
+.site-contact-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-surface-container-highest);
+  color: var(--color-on-surface);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.site-contact-field input::placeholder,
+.site-contact-field textarea::placeholder {
+  color: var(--color-on-surface-variant);
+  opacity: 0.75;
+}
+
+.site-contact-field input:focus,
+.site-contact-field textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.site-contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.site-contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.site-contact-submit:hover {
+  opacity: 0.9;
+}
+
+.site-contact-submit:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.site-contact-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.site-contact-status {
+  margin: 0;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  color: var(--color-on-surface-variant);
+}
+
+.site-contact-status--error {
+  color: var(--color-error);
+}
+
+.site-contact-status--success {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .site-contact-card {
+    padding: 24px;
+  }
+
+  .site-contact-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Circular Icon Button (GM3 / billskill theme toggle) */

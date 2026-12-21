@@ -54,7 +54,7 @@
 
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="../gm3-color-tokens.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=35">
+  <link rel="stylesheet" href="../assets/css/style.css?v=36">
   <script data-goatcounter="https://billtribble-com.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script defer src="../assets/js/dwell-beacon.js?v=20261130"></script>
 </head>
@@ -221,33 +221,80 @@
     })();
   </script>
 
-  <!-- Scraper-safe contact draft & reveal links -->
+  <!-- Private server-side contact form handler (zero email address in page source) -->
   <script>
     (function () {
-      document.querySelectorAll('.contact-draft-link').forEach((link) => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const u = String.fromCharCode(98, 105, 108, 108);
-          const d = String.fromCharCode(98, 116, 114, 105, 98, 98, 108, 101, 46, 99, 111, 109);
-          const scheme = String.fromCharCode(109, 97, 105, 108, 116, 111, 58);
-          const addr = u + String.fromCharCode(64) + d;
-          const subject = link.getAttribute('data-subject') || '';
-          const href = scheme + addr + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+      const ENDPOINT = 'https://music-map-events.billtribble.workers.dev/api/contact';
+      const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+      document.querySelectorAll('.site-contact-form').forEach((form) => {
+        const startedAt = Date.now();
+        const statusEl = form.querySelector('.site-contact-status');
+        const submitBtn = form.querySelector('.site-contact-submit');
 
-          if (!link.dataset.revealed) {
-            link.dataset.revealed = '1';
-            const wrap = document.createElement('span');
-            wrap.className = 'contact-revealed';
-            wrap.appendChild(document.createTextNode(' ('));
-            const emailLink = document.createElement('a');
-            emailLink.href = href;
-            emailLink.textContent = addr;
-            wrap.appendChild(emailLink);
-            wrap.appendChild(document.createTextNode(')'));
-            link.parentNode.insertBefore(wrap, link.nextSibling);
+        const setStatus = (text, kind) => {
+          if (!statusEl) return;
+          statusEl.textContent = text;
+          statusEl.classList.remove('site-contact-status--error', 'site-contact-status--success');
+          if (kind) statusEl.classList.add('site-contact-status--' + kind);
+        };
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = (form.elements.name && form.elements.name.value || '').trim();
+          const email = (form.elements.email && form.elements.email.value || '').trim();
+          const message = (form.elements.message && form.elements.message.value || '').trim();
+          const website = (form.elements.website && form.elements.website.value || '').trim();
+          const subject = form.getAttribute('data-subject') || 'Contact from billtribble.com';
+
+          if (!email || !EMAIL_RE.test(email)) {
+            setStatus('Please enter a valid email address so I can reply.', 'error');
+            if (form.elements.email) form.elements.email.focus();
+            return;
+          }
+          if (message.length < 3) {
+            setStatus('Please write a short message before sending.', 'error');
+            if (form.elements.message) form.elements.message.focus();
+            return;
           }
 
-          window.location.href = href;
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+          }
+          setStatus('', '');
+
+          try {
+            const resp = await fetch(ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name,
+                email,
+                message,
+                subject,
+                source_page: window.location.pathname || '/contact',
+                website,
+                started_at_ms: startedAt,
+              }),
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (resp.ok && data && data.ok) {
+              form.reset();
+              setStatus('Message sent — thanks for getting in touch.', 'success');
+            } else {
+              setStatus(
+                (data && data.error) || 'Could not send right now — please try again in a moment.',
+                'error'
+              );
+            }
+          } catch (err) {
+            setStatus('Could not send right now — please try again in a moment.', 'error');
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Send message';
+            }
+          }
         });
       });
     })();

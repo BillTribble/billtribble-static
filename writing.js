@@ -57,7 +57,34 @@ module.exports = [
 <section class="dialogue-conclusion">
   <h2 class="section-title">Thoughts</h2>
   <p>This feels like a really interesting problem, and perhaps one of the more important ones that anyone working with AI faces. How much do we outsource our thinking to LLMs? How do we deal with them as thinking partners?</p>
-  <p>I&rsquo;d love to know how you&rsquo;re working with these challenges &mdash; please do <a href="../contact.html" class="contact-draft-link" data-subject="Huge range, zero instincts">get in touch</a>.</p>
+  <p>I&rsquo;d love to know how you&rsquo;re working with these challenges &mdash; drop me a note below.</p>
+</section>
+<section class="site-contact-card" aria-labelledby="post-contact-heading">
+  <h2 class="section-title" id="post-contact-heading">Get in touch</h2>
+  <form class="site-contact-form" data-subject="Huge range, zero instincts" novalidate>
+    <div class="site-contact-hp" aria-hidden="true">
+      <label for="post-contact-website">Website</label>
+      <input type="text" id="post-contact-website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="site-contact-row">
+      <div class="site-contact-field">
+        <label for="post-contact-name">Name <span class="site-contact-optional">(optional)</span></label>
+        <input type="text" id="post-contact-name" name="name" autocomplete="name" maxlength="120" placeholder="Your name" />
+      </div>
+      <div class="site-contact-field">
+        <label for="post-contact-email">Email</label>
+        <input type="email" id="post-contact-email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required />
+      </div>
+    </div>
+    <div class="site-contact-field">
+      <label for="post-contact-message">Message</label>
+      <textarea id="post-contact-message" name="message" rows="4" maxlength="4000" placeholder="Share how you're working with these challenges..." required></textarea>
+    </div>
+    <div class="site-contact-actions">
+      <button type="submit" class="site-contact-submit">Send message</button>
+      <p class="site-contact-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
 </section>`
   },
   {
