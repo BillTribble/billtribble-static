@@ -53,7 +53,12 @@ module.exports = [
   <p>That hits the nail right on the head. People rarely <em>enjoy</em> being pushed back on in the moment, yet we still bring half-baked ideas to other people precisely because they have an independent mind that might say <em>&ldquo;no, that doesn&rsquo;t hold up.&rdquo;</em> That involuntary friction is what keeps an idea tethered to reality.</p>
   <p>What makes LLMs so seductive isn&rsquo;t even the crude flattery &mdash; it&rsquo;s <strong>frictionless intellectual amplification</strong>. You drop in a loose hunch, and five seconds later it hands you back a crisp, well-structured, eloquent version of your own hunch. It <em>feels</em> like your idea just survived peer review and came out stronger, when really it just got run through a very good copy-editor that had no stake in whether you were right.</p>
   <p>That&rsquo;s where the modular synth metaphor gets a bit darker too: a synth has no taste and no ear. If you patch an output back into an input, it&rsquo;ll happily build a louder and louder feedback loop forever unless <em>you</em> notice the pitch climbing and pull the cable. Without real-world friction &mdash; actual tests, actual listeners, or stubborn humans who don&rsquo;t care about pleasing you &mdash; it&rsquo;s remarkably easy to build an articulate echo chamber of one.</p>
-</div>`
+</div>
+<section class="dialogue-conclusion">
+  <h2 class="section-title">Thoughts</h2>
+  <p>This feels like a really interesting problem, and perhaps one of the more important ones that anyone working with AI faces. How much do we outsource our thinking to them? How do we deal with them as thinking partners?</p>
+  <p>I&rsquo;d love to know how you&rsquo;re working with these challenges &mdash; please do <a href="../contact.html">get in touch</a>.</p>
+</section>`
   },
   {
     title: "How to get started with UX",
