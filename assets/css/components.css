@@ -281,6 +281,15 @@
   text-decoration-color: var(--color-on-background);
 }
 
+.contact-revealed {
+  color: var(--color-on-surface-variant);
+  font-size: 0.95em;
+}
+
+.contact-revealed a {
+  font-weight: 500;
+}
+
 /* Circular Icon Button (GM3 / billskill theme toggle) */
 .icon-circle-btn {
   display: inline-flex;

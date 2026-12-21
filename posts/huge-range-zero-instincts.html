@@ -54,7 +54,7 @@
 
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="../gm3-color-tokens.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=34">
+  <link rel="stylesheet" href="../assets/css/style.css?v=35">
   <script data-goatcounter="https://billtribble-com.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script defer src="../assets/js/dwell-beacon.js?v=20261130"></script>
 </head>
@@ -164,7 +164,7 @@
 <section class="dialogue-conclusion">
   <h2 class="section-title">Thoughts</h2>
   <p>This feels like a really interesting problem, and perhaps one of the more important ones that anyone working with AI faces. How much do we outsource our thinking to LLMs? How do we deal with them as thinking&nbsp;partners?</p>
-  <p>I&rsquo;d love to know how you&rsquo;re working with these challenges &mdash; please do <a href="../contact.html">get in&nbsp;touch</a>.</p>
+  <p>I&rsquo;d love to know how you&rsquo;re working with these challenges &mdash; please do <a href="../contact.html" class="contact-draft-link" data-subject="Huge range, zero instincts">get in&nbsp;touch</a>.</p>
 </section>
   </div>
   
@@ -259,6 +259,38 @@
           observer.observe(window.parent.document.documentElement, { attributes: true });
         }
       } catch (e) {}
+    })();
+  </script>
+
+  <!-- Scraper-safe contact draft & reveal links -->
+  <script>
+    (function () {
+      document.querySelectorAll('.contact-draft-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const u = String.fromCharCode(98, 105, 108, 108);
+          const d = String.fromCharCode(98, 116, 114, 105, 98, 98, 108, 101, 46, 99, 111, 109);
+          const scheme = String.fromCharCode(109, 97, 105, 108, 116, 111, 58);
+          const addr = u + String.fromCharCode(64) + d;
+          const subject = link.getAttribute('data-subject') || '';
+          const href = scheme + addr + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+
+          if (!link.dataset.revealed) {
+            link.dataset.revealed = '1';
+            const wrap = document.createElement('span');
+            wrap.className = 'contact-revealed';
+            wrap.appendChild(document.createTextNode(' ('));
+            const emailLink = document.createElement('a');
+            emailLink.href = href;
+            emailLink.textContent = addr;
+            wrap.appendChild(emailLink);
+            wrap.appendChild(document.createTextNode(')'));
+            link.parentNode.insertBefore(wrap, link.nextSibling);
+          }
+
+          window.location.href = href;
+        });
+      });
     })();
   </script>
 </body>

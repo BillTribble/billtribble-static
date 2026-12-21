@@ -57,7 +57,7 @@ module.exports = [
 <section class="dialogue-conclusion">
   <h2 class="section-title">Thoughts</h2>
   <p>This feels like a really interesting problem, and perhaps one of the more important ones that anyone working with AI faces. How much do we outsource our thinking to LLMs? How do we deal with them as thinking partners?</p>
-  <p>I&rsquo;d love to know how you&rsquo;re working with these challenges &mdash; please do <a href="../contact.html">get in touch</a>.</p>
+  <p>I&rsquo;d love to know how you&rsquo;re working with these challenges &mdash; please do <a href="../contact.html" class="contact-draft-link" data-subject="Huge range, zero instincts">get in touch</a>.</p>
 </section>`
   },
   {
