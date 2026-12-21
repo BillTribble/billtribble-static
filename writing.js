@@ -11,7 +11,7 @@ module.exports = [
     content: `<img src="../assets/images/writing/huge-range-zero-instincts/img-1.jpg" class="post-featured-image" alt="Contemplative thinker seated before a self-patched modular synthesizer with circular looping patch cables" />
 <div class="dialogue-turn dialogue-turn--bill">
   <div class="dialogue-speaker">Bill</div>
-  <p>It&rsquo;s a strange thing working with an LLM. Sometimes I feel like you understand everything very clearly. And then other times completely miss the point like your logic is back to front. Not in this conversation, but I&rsquo;m just talking in general.</p>
+  <p>It&rsquo;s a strange thing working with an LLM. Sometimes I feel like you understand everything very clearly. And then other times completely miss the point like your logic is back to front.</p>
 </div>
 <div class="dialogue-turn dialogue-turn--ai">
   <div class="dialogue-speaker">Gemini Neon</div>
