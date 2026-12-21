@@ -33,6 +33,10 @@
   flex-shrink: 0;
 }
 
+[data-theme='light'] .link-btn .btn-icon:not(.logo-icon) {
+  filter: brightness(0) saturate(100%) opacity(0.85);
+}
+
 .logo-icon {
   width: 28px;
   height: 28px;
@@ -208,4 +212,82 @@
     width: 20px;
     height: 20px;
   }
+}
+
+/* Editorial Dialogue Posts */
+.dialogue-intro {
+  color: var(--color-on-surface-variant);
+  font-style: italic;
+  margin: 0 0 8px;
+}
+
+.dialogue-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 16px;
+}
+
+.dialogue-turn--bill {
+  background-color: var(--color-surface-container);
+  padding: 24px;
+}
+
+.dialogue-turn--ai {
+  padding: 8px 0 16px;
+}
+
+.dialogue-speaker {
+  font-family: var(--font-heading);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+}
+
+.dialogue-turn--bill .dialogue-speaker {
+  color: var(--color-primary);
+}
+
+.dialogue-turn p {
+  margin: 0;
+}
+
+/* Circular Icon Button (GM3 / billskill theme toggle) */
+.icon-circle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.icon-circle-btn:hover {
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-surface);
+}
+
+.icon-circle-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.icon-circle-btn svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.icon-circle-btn svg[hidden] {
+  display: none;
 }

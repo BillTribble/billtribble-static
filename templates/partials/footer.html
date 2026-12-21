@@ -6,40 +6,85 @@
     </footer>
   </div>
 
-  <!-- Theme Synchronization Script -->
+  <!-- Theme Controller Script (defaults to dark; cycles dark -> light -> auto) -->
   <script>
-    // Sync theme with container / parent window if data-theme exists there,
-    // otherwise fallback to auto (system preference)
-    const updateTheme = () => {
-      try {
-        const parentTheme = window.parent.document.documentElement.getAttribute('data-theme') 
-                         || window.parent.document.body.getAttribute('data-theme');
-        if (parentTheme) {
-          document.documentElement.setAttribute('data-theme', parentTheme);
-          return;
-        }
-      } catch (e) {
-        // CORS restriction or standard standalone tab
-      }
-      
-      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', systemDark ? 'dark' : 'light');
-    };
+    (function () {
+      const STORAGE_KEY = 'billtribble-theme';
+      const MODES = ['dark', 'light', 'auto'];
+      const NEXT_LABEL = { dark: 'Light', light: 'Auto', auto: 'Dark' };
+      const MODE_LABEL = { dark: 'Dark', light: 'Light', auto: 'Auto' };
+      const btn = document.getElementById('theme-toggle-btn');
 
-    updateTheme();
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTheme);
+      const readMode = () => {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (MODES.includes(saved)) return saved;
+        } catch (e) {}
+        return 'dark';
+      };
 
-    // Watch parent Helix window for mutations
-    try {
-      const observer = new MutationObserver((mutations) => {
-        mutations.forEach((mutation) => {
-          if (mutation.attributeName === 'data-theme') {
-            updateTheme();
+      const resolveEffective = (mode) => {
+        if (mode === 'dark' || mode === 'light') return mode;
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute('data-theme')
+                             || window.parent.document.body.getAttribute('data-theme');
+            if (parentTheme === 'dark' || parentTheme === 'light') return parentTheme;
           }
+        } catch (e) {}
+        return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      };
+
+      const applyTheme = (mode) => {
+        document.documentElement.setAttribute('data-theme', resolveEffective(mode));
+        if (!btn) return;
+        MODES.forEach((m) => {
+          const icon = btn.querySelector('.theme-icon-' + m);
+          if (!icon) return;
+          if (m === mode) icon.removeAttribute('hidden');
+          else icon.setAttribute('hidden', '');
         });
-      });
-      observer.observe(window.parent.document.documentElement, { attributes: true });
-    } catch(e) {}
+        const label = 'Theme: ' + MODE_LABEL[mode] + ' (click for ' + NEXT_LABEL[mode] + ')';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      };
+
+      let currentMode = readMode();
+      applyTheme(currentMode);
+
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const nextMode = MODES[(MODES.indexOf(currentMode) + 1) % MODES.length];
+          currentMode = nextMode;
+          try {
+            localStorage.setItem(STORAGE_KEY, currentMode);
+          } catch (e) {}
+          applyTheme(currentMode);
+        });
+      }
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onSystemChange = () => {
+          if (currentMode === 'auto') applyTheme('auto');
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+        else if (mq.addListener) mq.addListener(onSystemChange);
+      }
+
+      // Watch parent Helix window for mutations (only relevant in auto mode)
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const observer = new MutationObserver((mutations) => {
+            if (currentMode !== 'auto') return;
+            if (mutations.some((m) => m.attributeName === 'data-theme')) {
+              applyTheme('auto');
+            }
+          });
+          observer.observe(window.parent.document.documentElement, { attributes: true });
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>

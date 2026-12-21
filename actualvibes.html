@@ -26,9 +26,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Syne:wght@400..800&display=swap" rel="stylesheet">
 
+  <!-- Early Theme Init (defaults to dark, avoids flash) -->
+  <script>
+    (function () {
+      var mode = 'dark';
+      try {
+        var saved = localStorage.getItem('billtribble-theme');
+        if (saved === 'dark' || saved === 'light' || saved === 'auto') mode = saved;
+      } catch (e) {}
+      var effective = mode;
+      if (mode === 'auto') {
+        var parentTheme = null;
+        try {
+          parentTheme = window.parent && window.parent !== window && window.parent.document
+            ? (window.parent.document.documentElement.getAttribute('data-theme') || window.parent.document.body.getAttribute('data-theme'))
+            : null;
+        } catch (e) {}
+        if (parentTheme === 'dark' || parentTheme === 'light') {
+          effective = parentTheme;
+        } else {
+          effective = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+      }
+      document.documentElement.setAttribute('data-theme', effective);
+    })();
+  </script>
+
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="./gm3-color-tokens.css">
-  <link rel="stylesheet" href="./assets/css/style.css?v=26">
+  <link rel="stylesheet" href="./assets/css/style.css?v=30">
   <script data-goatcounter="https://billtribble-com.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script defer src="./assets/js/dwell-beacon.js?v=20261130"></script>
 </head>
@@ -63,6 +89,17 @@
               </svg>
             </a>
           </div>
+          <button type="button" id="theme-toggle-btn" class="icon-circle-btn" aria-label="Theme: dark. Click to switch to light." title="Theme: Dark (click for Light)">
+            <svg class="theme-icon theme-icon-dark" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+            </svg>
+            <svg class="theme-icon theme-icon-light" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+              <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.22 5.64a1 1 0 0 1 1.42-1.42l1.41 1.41a1 1 0 0 1-1.41 1.42L4.22 5.64zm12.73 12.73a1 1 0 0 1 1.41-1.42l1.42 1.42a1 1 0 0 1-1.42 1.41l-1.41-1.41zM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm17 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM5.64 19.78a1 1 0 0 1-1.42-1.41l1.42-1.42a1 1 0 0 1 1.41 1.42l-1.41 1.41zm12.73-12.73a1 1 0 0 1-1.42-1.42l1.41-1.41a1 1 0 1 1 1.42 1.41l-1.41 1.42z"/>
+            </svg>
+            <svg class="theme-icon theme-icon-auto" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+              <path d="M10.85 12.65h2.3L12 9l-1.15 3.65zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM14.3 16l-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9h-1.9z"/>
+            </svg>
+          </button>
         </div>
       </div>
     </header>
@@ -183,40 +220,85 @@
     </footer>
   </div>
 
-  <!-- Theme Synchronization Script -->
+  <!-- Theme Controller Script (defaults to dark; cycles dark -> light -> auto) -->
   <script>
-    // Sync theme with container / parent window if data-theme exists there,
-    // otherwise fallback to auto (system preference)
-    const updateTheme = () => {
-      try {
-        const parentTheme = window.parent.document.documentElement.getAttribute('data-theme') 
-                         || window.parent.document.body.getAttribute('data-theme');
-        if (parentTheme) {
-          document.documentElement.setAttribute('data-theme', parentTheme);
-          return;
-        }
-      } catch (e) {
-        // CORS restriction or standard standalone tab
-      }
-      
-      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', systemDark ? 'dark' : 'light');
-    };
+    (function () {
+      const STORAGE_KEY = 'billtribble-theme';
+      const MODES = ['dark', 'light', 'auto'];
+      const NEXT_LABEL = { dark: 'Light', light: 'Auto', auto: 'Dark' };
+      const MODE_LABEL = { dark: 'Dark', light: 'Light', auto: 'Auto' };
+      const btn = document.getElementById('theme-toggle-btn');
 
-    updateTheme();
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTheme);
+      const readMode = () => {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (MODES.includes(saved)) return saved;
+        } catch (e) {}
+        return 'dark';
+      };
 
-    // Watch parent Helix window for mutations
-    try {
-      const observer = new MutationObserver((mutations) => {
-        mutations.forEach((mutation) => {
-          if (mutation.attributeName === 'data-theme') {
-            updateTheme();
+      const resolveEffective = (mode) => {
+        if (mode === 'dark' || mode === 'light') return mode;
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute('data-theme')
+                             || window.parent.document.body.getAttribute('data-theme');
+            if (parentTheme === 'dark' || parentTheme === 'light') return parentTheme;
           }
+        } catch (e) {}
+        return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      };
+
+      const applyTheme = (mode) => {
+        document.documentElement.setAttribute('data-theme', resolveEffective(mode));
+        if (!btn) return;
+        MODES.forEach((m) => {
+          const icon = btn.querySelector('.theme-icon-' + m);
+          if (!icon) return;
+          if (m === mode) icon.removeAttribute('hidden');
+          else icon.setAttribute('hidden', '');
         });
-      });
-      observer.observe(window.parent.document.documentElement, { attributes: true });
-    } catch(e) {}
+        const label = 'Theme: ' + MODE_LABEL[mode] + ' (click for ' + NEXT_LABEL[mode] + ')';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      };
+
+      let currentMode = readMode();
+      applyTheme(currentMode);
+
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const nextMode = MODES[(MODES.indexOf(currentMode) + 1) % MODES.length];
+          currentMode = nextMode;
+          try {
+            localStorage.setItem(STORAGE_KEY, currentMode);
+          } catch (e) {}
+          applyTheme(currentMode);
+        });
+      }
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onSystemChange = () => {
+          if (currentMode === 'auto') applyTheme('auto');
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+        else if (mq.addListener) mq.addListener(onSystemChange);
+      }
+
+      // Watch parent Helix window for mutations (only relevant in auto mode)
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const observer = new MutationObserver((mutations) => {
+            if (currentMode !== 'auto') return;
+            if (mutations.some((m) => m.attributeName === 'data-theme')) {
+              applyTheme('auto');
+            }
+          });
+          observer.observe(window.parent.document.documentElement, { attributes: true });
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>

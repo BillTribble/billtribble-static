@@ -204,10 +204,10 @@
 }
 
 .entry-title {
-  font-family: 'val-stencil-bold', sans-serif;
+  font-family: var(--font-heading);
   font-size: var(--md-sys-typescale-display-medium-size);
   line-height: var(--md-sys-typescale-display-medium-line-height);
-  font-weight: 400 !important;
+  font-weight: 700 !important;
 }
 
 .post-item .entry-title {
@@ -373,12 +373,11 @@
 }
 
 .category-page-title {
-  font-family: 'val-stencil-bold', sans-serif;
+  font-family: var(--font-heading);
   font-size: var(--md-sys-typescale-display-large-size);
   line-height: var(--md-sys-typescale-display-large-line-height);
-  text-transform: lowercase; /* Matches style */
   margin-bottom: 8px;
-  font-weight: 400 !important;
+  font-weight: 700 !important;
 }
 
 .category-subtitle {
@@ -588,10 +587,10 @@
 
 /* Hero Title Styling */
 .hero-title {
-  font-family: 'val-stencil-bold', sans-serif;
+  font-family: var(--font-heading);
   font-size: 8vw;
-  line-height: 0.9;
-  font-weight: 400 !important;
+  line-height: 0.95;
+  font-weight: 700 !important;
   margin-bottom: 8px;
 }
 

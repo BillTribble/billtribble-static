@@ -16,7 +16,7 @@ const PROPER_NOUNS = new Set([
   'scriptures', 'lucifer', 'kenneth', 'anger', 'garage', 'hermétique', 'holy',
   'portal', 'records', 'tpj', 'theau', 'badrico', 'million', 'movers',
   'crystal', 'temple', 'guides', 'forever', 'nihon', 'actual', 'vibes',
-  'ux', 'hopin', 'unmind', 'google', 'adobe', 'canon', 'endlesss', 'deepmind', 'im', 'hybridizer'
+  'ux', 'hopin', 'unmind', 'google', 'adobe', 'canon', 'endlesss', 'deepmind', 'im', 'hybridizer', 'ai', 'llm', 'llms'
 ]);
 
 function toSentenceCase(str) {
@@ -37,6 +37,8 @@ function toSentenceCase(str) {
       if (cleanWord === 'dj') return 'DJ';
       if (cleanWord === 'ux') return 'UX';
       if (cleanWord === 'ai') return 'AI';
+      if (cleanWord === 'llm') return 'LLM';
+      if (cleanWord === 'llms') return 'LLMs';
       if (cleanWord === 'im') return "I'm";
       return cleanWord.charAt(0).toUpperCase() + cleanWord.slice(1);
     }
