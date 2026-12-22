@@ -29,4 +29,53 @@
       <image:title>Contact – Bill Tribble</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://billtribble.com/posts/lucid-crystal-temple</loc>
+    <image:image>
+      <image:loc>https://billtribble.com/assets/images/releases/lucid-crystal-temple.jpg</image:loc>
+      <image:title>Lucid Crystal Temple – Bill Tribble</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://billtribble.com/posts/spirit-guides</loc>
+    <image:image>
+      <image:loc>https://billtribble.com/assets/images/releases/spirit-guides.jpg</image:loc>
+      <image:title>Spirit Guides – Bill Tribble</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://billtribble.com/posts/le-garage-hermetique</loc>
+    <image:image>
+      <image:loc>https://billtribble.com/assets/images/releases/le-garage-hermetique.jpg</image:loc>
+      <image:title>Le Garage hermétique – Bill Tribble</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://billtribble.com/posts/psychedailies</loc>
+    <image:image>
+      <image:loc>https://billtribble.com/assets/images/releases/psychedailies.jpg</image:loc>
+      <image:title>Psychedailies – Bill Tribble</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://billtribble.com/posts/nihon-forever</loc>
+    <image:image>
+      <image:loc>https://billtribble.com/assets/images/releases/nihon-forever.jpg</image:loc>
+      <image:title>Nihon Forever – Bill Tribble</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://billtribble.com/posts/huge-range-zero-instincts</loc>
+    <image:image>
+      <image:loc>https://billtribble.com/assets/images/writing/huge-range-zero-instincts/img-1.jpg</image:loc>
+      <image:title>Huge range, zero instincts – Bill Tribble</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://billtribble.com/posts/how-to-get-started-with-ux</loc>
+    <image:image>
+      <image:loc>https://billtribble.com/assets/images/writing/how-to-get-started-with-ux/img-1.jpg</image:loc>
+      <image:title>How to get started with UX – Bill Tribble</image:title>
+    </image:image>
+  </url>
 </urlset>

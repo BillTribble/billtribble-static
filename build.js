@@ -313,12 +313,20 @@ function compilePage(templateName, title, description, contentReplacements = {},
 
 function build() {
   console.log('Compiling static pages...');
+  const sitemapEntries = [];
+  const toAbsoluteUrl = (imgPath) => /^https?:\/\//i.test(imgPath)
+    ? imgPath
+    : `${SITE_ORIGIN}/${imgPath.replace(/^\.?\//, '')}`;
+  const addSitemapEntry = (url, image, title) => {
+    sitemapEntries.push({ url, image: toAbsoluteUrl(image), title });
+  };
 
   // 1. Compile Homepage
   const homeHtml = compilePage('home', 'Home', 'Musician, DJ, and facilitator.', {}, false, {
     url: `${SITE_ORIGIN}/`
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'index.html'), homeHtml);
+  addSitemapEntry(`${SITE_ORIGIN}/`, DEFAULT_OG_IMAGE, 'Bill Tribble — Musician, Creative Technologist & Designer');
   console.log('Compiled: index.html');
 
   // 2. Compile Contact Page
@@ -381,6 +389,9 @@ function build() {
     imageAlt: 'Bill Tribble — Designer and creative technologist portfolio'
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'design.html'), designHtml);
+  addSitemapEntry(`${SITE_ORIGIN}/design`, 'og-design-preview.png', 'Designer & creative technologist – Bill Tribble');
+  addSitemapEntry(`${SITE_ORIGIN}/actualvibes`, 'og-actualvibes-preview.png', 'Actual vibes records – Bill Tribble');
+  addSitemapEntry(`${SITE_ORIGIN}/contact`, 'og-contact-preview.png', 'Contact – Bill Tribble');
   console.log('Compiled: design.html');
 
   // 6. Compile Individual Post Pages
@@ -392,17 +403,20 @@ function build() {
     const ytId = extractYoutubeVideoId(post);
     const ogImage = post.ogImage || post.featuredImage || findReleaseImage(post.slug) ||
       (ytId ? `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg` : DEFAULT_OG_IMAGE);
+    const postUrl = `${SITE_ORIGIN}/posts/${post.slug}`;
+    const formattedTitle = toSentenceCase(post.title);
     const postHtml = compilePage('post', post.title, `Story and media for ${post.title}`, {
-      '{{post_title}}': toSentenceCase(post.title),
+      '{{post_title}}': formattedTitle,
       '{{post_date}}': post.date,
       '{{post_content}}': postFeaturedImageHtml + renderPostContent(post)
     }, true, {
       type: 'article',
-      url: `${SITE_ORIGIN}/posts/${post.slug}`,
+      url: postUrl,
       image: ogImage,
-      imageAlt: post.featuredImageAlt || `${toSentenceCase(post.title)} – Bill Tribble`
+      imageAlt: post.featuredImageAlt || `${formattedTitle} – Bill Tribble`
     });
     fs.writeFileSync(path.join(POSTS_OUTPUT_DIR, `${post.slug}.html`), postHtml);
+    addSitemapEntry(postUrl, ogImage, `${formattedTitle} – Bill Tribble`);
     console.log(`Compiled: posts/${post.slug}.html`);
   });
 
@@ -411,21 +425,44 @@ function build() {
     const description = post.excerpt || `${post.title} – writing by Bill Tribble`;
     const ogImage = post.ogImage || post.featuredImage || findWritingFeaturedImage(post.slug) || DEFAULT_OG_IMAGE;
     const imageAlt = post.featuredImageAlt || extractImageAltFromHtml(post.content, ogImage) || toSentenceCase(post.title);
+    const postUrl = `${SITE_ORIGIN}/posts/${post.slug}`;
+    const formattedTitle = toSentenceCase(post.title);
     let postHtml = compilePage('writing-post', post.title, description, {
-      '{{post_title}}': toSentenceCase(post.title),
+      '{{post_title}}': formattedTitle,
       '{{post_date}}': post.date || '<!-- no date -->',
       '{{post_content}}': post.content
     }, true, {
       type: 'article',
-      url: `${SITE_ORIGIN}/posts/${post.slug}`,
+      url: postUrl,
       image: ogImage,
       imageAlt
     });
     // Strip the empty post-meta block when the writing post has no date
     postHtml = postHtml.replace(/<div class="post-meta">\s*(?:<span class="post-date">)?\s*<!-- no date -->\s*(?:<\/span>)?\s*<\/div>\s*/g, '');
     fs.writeFileSync(path.join(POSTS_OUTPUT_DIR, `${post.slug}.html`), postHtml);
+    addSitemapEntry(postUrl, ogImage, `${formattedTitle} – Bill Tribble`);
     console.log(`Compiled: posts/${post.slug}.html (writing)`);
   });
+
+  // 8. Generate sitemap.xml (public pages and posts only)
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+    '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...sitemapEntries.map(entry => [
+      '  <url>',
+      `    <loc>${escapeHtmlAttr(entry.url)}</loc>`,
+      '    <image:image>',
+      `      <image:loc>${escapeHtmlAttr(entry.image)}</image:loc>`,
+      `      <image:title>${escapeHtmlAttr(entry.title)}</image:title>`,
+      '    </image:image>',
+      '  </url>'
+    ].join('\n')),
+    '</urlset>',
+    ''
+  ].join('\n');
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'sitemap.xml'), sitemapXml);
+  console.log(`Compiled: sitemap.xml (${sitemapEntries.length} public URLs)`);
 
   console.log('Build completed successfully!');
 }
