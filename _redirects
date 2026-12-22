@@ -31,3 +31,9 @@
 /Hybridizer https://lab.btribble.com/hybridizer/ 301
 /stats/* https://lab.btribble.com/stats/:splat 301
 /stats https://lab.btribble.com/stats/ 301
+/millionmovers / 301
+/millionmovers.html / 301
+/map / 301
+/map.html / 301
+/mm-map / 301
+/mm-map.html / 301

@@ -323,24 +323,12 @@ function build() {
 
   // 2. Compile Contact Page
   const contactHtml = compilePage('contact', 'Contact', 'Get in touch with Bill Tribble.', {}, false, {
-    url: `${SITE_ORIGIN}/contact`
+    url: `${SITE_ORIGIN}/contact`,
+    image: 'og-contact-preview.png',
+    imageAlt: 'Contact Bill Tribble'
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'contact.html'), contactHtml);
   console.log('Compiled: contact.html');
-
-  // 3. Compile Million Movers Page
-  const moversHtml = compilePage('millionmovers', '1 Million Movers', 'Join our global dance facilitator map.', {}, false, {
-    url: `${SITE_ORIGIN}/millionmovers`
-  });
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'millionmovers.html'), moversHtml);
-  console.log('Compiled: millionmovers.html');
-
-  // 4. Compile Map Page
-  const mapHtml = compilePage('map', 'Map', 'Global facilitator interactive map.', {}, false, {
-    url: `${SITE_ORIGIN}/map`
-  });
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'map.html'), mapHtml);
-  console.log('Compiled: map.html');
 
   const postsLoopHtml = posts.map(post => {
     const featuredImageHtml = post.featuredImage 
@@ -361,7 +349,9 @@ function build() {
   const actualvibesHtml = compilePage('actualvibes', 'Actual vibes records', 'Release catalogue and ambient experiments.', {
     '{{posts_loop}}': postsLoopHtml
   }, false, {
-    url: `${SITE_ORIGIN}/actualvibes`
+    url: `${SITE_ORIGIN}/actualvibes`,
+    image: 'og-actualvibes-preview.png',
+    imageAlt: 'Actual Vibes Records — Music for conscious dance and deep listening'
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'actualvibes.html'), actualvibesHtml);
   console.log('Compiled: actualvibes.html');

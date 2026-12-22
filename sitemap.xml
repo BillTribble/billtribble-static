@@ -15,4 +15,18 @@
       <image:title>Designer &amp; creative technologist – Bill Tribble</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://billtribble.com/actualvibes</loc>
+    <image:image>
+      <image:loc>https://billtribble.com/og-actualvibes-preview.png</image:loc>
+      <image:title>Actual vibes records – Bill Tribble</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://billtribble.com/contact</loc>
+    <image:image>
+      <image:loc>https://billtribble.com/og-contact-preview.png</image:loc>
+      <image:title>Contact – Bill Tribble</image:title>
+    </image:image>
+  </url>
 </urlset>
