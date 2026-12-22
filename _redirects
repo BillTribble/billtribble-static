@@ -37,3 +37,11 @@
 /map.html / 301
 /mm-map / 301
 /mm-map.html / 301
+/legacy-btribble/* /design 301
+/legacy-btribble /design 301
+/posts/what-will-be-scarce /design 301
+/posts/what-will-be-scarce.html /design 301
+/posts/interaction-models /design 301
+/posts/interaction-models.html /design 301
+/posts/the-human-demotion /design 301
+/posts/the-human-demotion.html /design 301
