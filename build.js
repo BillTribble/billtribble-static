@@ -7,6 +7,114 @@ const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const OUTPUT_DIR = __dirname;
 const POSTS_OUTPUT_DIR = path.join(__dirname, 'posts');
 
+const SITE_ORIGIN = 'https://billtribble.com';
+const DEFAULT_OG_IMAGE = 'og-preview.png';
+const DEFAULT_OG_ALT = 'Bill Tribble — Musician, creative technologist, designer, DJ, and facilitator';
+
+function escapeHtmlAttr(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function getImageMetadata(relPath) {
+  const fullPath = path.join(__dirname, relPath);
+  const ext = path.extname(relPath).toLowerCase();
+  let type = null;
+  if (ext === '.png') type = 'image/png';
+  else if (ext === '.jpg' || ext === '.jpeg') type = 'image/jpeg';
+  else if (ext === '.webp') type = 'image/webp';
+
+  let width = null;
+  let height = null;
+  if (fs.existsSync(fullPath)) {
+    const buf = fs.readFileSync(fullPath);
+    if (type === 'image/png' && buf.length >= 24 &&
+        buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47) {
+      width = buf.readUInt32BE(16);
+      height = buf.readUInt32BE(20);
+    } else if (type === 'image/jpeg' && buf.length >= 4 &&
+               buf[0] === 0xFF && buf[1] === 0xD8) {
+      let offset = 2;
+      while (offset < buf.length) {
+        if (buf[offset] !== 0xFF) break;
+        while (offset < buf.length && buf[offset] === 0xFF) offset++;
+        if (offset >= buf.length) break;
+        const marker = buf[offset];
+        offset++;
+        if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD9)) {
+          continue;
+        }
+        if (marker === 0xDA) {
+          break;
+        }
+        if (offset + 2 > buf.length) break;
+        const segLen = buf.readUInt16BE(offset);
+        const isSof = (marker >= 0xC0 && marker <= 0xC3) ||
+                      (marker >= 0xC5 && marker <= 0xC7) ||
+                      (marker >= 0xC9 && marker <= 0xCB) ||
+                      (marker >= 0xCD && marker <= 0xCF);
+        if (isSof && offset + 7 <= buf.length) {
+          height = buf.readUInt16BE(offset + 3);
+          width = buf.readUInt16BE(offset + 5);
+          break;
+        }
+        offset += segLen;
+      }
+    }
+  }
+  return { type, width, height };
+}
+
+function findWritingFeaturedImage(slug) {
+  const dir = path.join(__dirname, 'assets', 'images', 'writing', slug);
+  if (!fs.existsSync(dir)) return null;
+  const candidate = fs.readdirSync(dir).find(f => f.startsWith('img-1.'));
+  return candidate ? `assets/images/writing/${slug}/${candidate}` : null;
+}
+
+function findReleaseImage(slug) {
+  const dir = path.join(__dirname, 'assets', 'images', 'releases');
+  if (!fs.existsSync(dir)) return null;
+  const exts = ['.jpg', '.jpeg', '.png', '.webp'];
+  for (const ext of exts) {
+    const filename = `${slug}${ext}`;
+    if (fs.existsSync(path.join(dir, filename))) {
+      return `assets/images/releases/${filename}`;
+    }
+  }
+  return null;
+}
+
+function extractImageAltFromHtml(html, relImagePath) {
+  if (!html || !relImagePath) return null;
+  const basename = path.basename(relImagePath);
+  const imgRegex = /<img\b[^>]*>/gi;
+  let match;
+  while ((match = imgRegex.exec(html)) !== null) {
+    const tag = match[0];
+    if (tag.includes(basename)) {
+      const altMatch = tag.match(/\balt="([^"]*)"/i) || tag.match(/\balt='([^']*)'/i);
+      if (altMatch && altMatch[1].trim()) {
+        return altMatch[1].trim();
+      }
+      return null;
+    }
+  }
+  return null;
+}
+
+function extractYoutubeVideoId(post) {
+  const sources = [post.youtubeUrl || '', post.content || ''];
+  for (const src of sources) {
+    const match = src.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})\b/);
+    if (match) return match[1];
+  }
+  return null;
+}
+
 // Proper nouns list to preserve capitalization in sentence case conversion
 const PROPER_NOUNS = new Set([
   'japan', 'tokyo', 'vimeo', 'youtube', 'soundcloud', 'tiktok', 'sangha', 'samsara', 'looper', 'spotify',
@@ -124,12 +232,48 @@ function loadTemplate(name) {
   return fs.readFileSync(path.join(TEMPLATES_DIR, `${name}.html`), 'utf8');
 }
 
-function compilePage(templateName, title, description, contentReplacements = {}, isNested = false) {
+function compilePage(templateName, title, description, contentReplacements = {}, isNested = false, ogOptions = {}) {
   const baseUrl = isNested ? '../' : './';
-  
+  const formattedTitle = toSentenceCase(title);
+  const ogType = ogOptions.type || 'website';
+  const ogUrl = ogOptions.url || `${SITE_ORIGIN}/`;
+  const rawImage = ogOptions.image || DEFAULT_OG_IMAGE;
+  const ogImageAlt = ogOptions.imageAlt || DEFAULT_OG_ALT;
+
+  let ogImage;
+  let meta;
+  if (/^https?:\/\//i.test(rawImage)) {
+    ogImage = rawImage;
+    meta = {
+      type: ogOptions.imageType || null,
+      width: ogOptions.imageWidth || null,
+      height: ogOptions.imageHeight || null
+    };
+  } else {
+    const cleanPath = rawImage.replace(/^\.?\//, '');
+    ogImage = `${SITE_ORIGIN}/${cleanPath}`;
+    meta = getImageMetadata(cleanPath);
+  }
+
+  const ogImageMetaLines = [];
+  if (meta.type) {
+    ogImageMetaLines.push(`  <meta property="og:image:type" content="${meta.type}">`);
+  }
+  if (meta.width && meta.height) {
+    ogImageMetaLines.push(`  <meta property="og:image:width" content="${meta.width}">`);
+    ogImageMetaLines.push(`  <meta property="og:image:height" content="${meta.height}">`);
+  }
+  ogImageMetaLines.push(`  <meta property="og:image:alt" content="${escapeHtmlAttr(ogImageAlt)}">`);
+
   const header = loadTemplate('partials/header')
-    .replaceAll('{{title}}', toSentenceCase(title))
-    .replaceAll('{{description}}', description);
+    .replaceAll('{{title}}', formattedTitle)
+    .replaceAll('{{title_attr}}', escapeHtmlAttr(formattedTitle))
+    .replaceAll('{{description_attr}}', escapeHtmlAttr(description))
+    .replaceAll('{{og_type}}', ogType)
+    .replaceAll('{{og_url}}', ogUrl)
+    .replaceAll('{{og_image}}', ogImage)
+    .replace('{{og_image_meta}}', ogImageMetaLines.join('\n'))
+    .replaceAll('{{og_image_alt}}', escapeHtmlAttr(ogImageAlt));
   const footer = loadTemplate('partials/footer');
 
   let pageTemplate = loadTemplate(templateName)
@@ -171,22 +315,30 @@ function build() {
   console.log('Compiling static pages...');
 
   // 1. Compile Homepage
-  const homeHtml = compilePage('home', 'Home', 'Musician, DJ, and facilitator.');
+  const homeHtml = compilePage('home', 'Home', 'Musician, DJ, and facilitator.', {}, false, {
+    url: `${SITE_ORIGIN}/`
+  });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'index.html'), homeHtml);
   console.log('Compiled: index.html');
 
   // 2. Compile Contact Page
-  const contactHtml = compilePage('contact', 'Contact', 'Get in touch with Bill Tribble.');
+  const contactHtml = compilePage('contact', 'Contact', 'Get in touch with Bill Tribble.', {}, false, {
+    url: `${SITE_ORIGIN}/contact`
+  });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'contact.html'), contactHtml);
   console.log('Compiled: contact.html');
 
   // 3. Compile Million Movers Page
-  const moversHtml = compilePage('millionmovers', '1 Million Movers', 'Join our global dance facilitator map.');
+  const moversHtml = compilePage('millionmovers', '1 Million Movers', 'Join our global dance facilitator map.', {}, false, {
+    url: `${SITE_ORIGIN}/millionmovers`
+  });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'millionmovers.html'), moversHtml);
   console.log('Compiled: millionmovers.html');
 
   // 4. Compile Map Page
-  const mapHtml = compilePage('map', 'Map', 'Global facilitator interactive map.');
+  const mapHtml = compilePage('map', 'Map', 'Global facilitator interactive map.', {}, false, {
+    url: `${SITE_ORIGIN}/map`
+  });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'map.html'), mapHtml);
   console.log('Compiled: map.html');
 
@@ -208,19 +360,15 @@ function build() {
 
   const actualvibesHtml = compilePage('actualvibes', 'Actual vibes records', 'Release catalogue and ambient experiments.', {
     '{{posts_loop}}': postsLoopHtml
+  }, false, {
+    url: `${SITE_ORIGIN}/actualvibes`
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'actualvibes.html'), actualvibesHtml);
   console.log('Compiled: actualvibes.html');
 
   // 5. Compile Design & Portfolio Page
-  const findFeaturedImage = slug => {
-    const dir = path.join(__dirname, 'assets', 'images', 'writing', slug);
-    if (!fs.existsSync(dir)) return null;
-    const candidate = fs.readdirSync(dir).find(f => f.startsWith('img-1.'));
-    return candidate ? `assets/images/writing/${slug}/${candidate}` : null;
-  };
   const writingLoopHtml = writing.map(post => {
-    const img = findFeaturedImage(post.slug);
+    const img = findWritingFeaturedImage(post.slug);
     const featuredImageHtml = img
       ? `<a class="post-featured-image-link" href="./posts/${post.slug}.html">
            <img src="${img}" class="post-featured-image" alt="${post.title}" />
@@ -237,6 +385,10 @@ function build() {
 
   const designHtml = compilePage('design', 'Designer & creative technologist', 'Design, writing and creative technology projects by Bill Tribble.', {
     '{{writing_loop}}': writingLoopHtml
+  }, false, {
+    url: `${SITE_ORIGIN}/design`,
+    image: 'og-design-preview.png',
+    imageAlt: 'Bill Tribble — Designer and creative technologist portfolio'
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'design.html'), designHtml);
   console.log('Compiled: design.html');
@@ -247,22 +399,38 @@ function build() {
     const postFeaturedImageHtml = post.featuredImage
       ? `<img src="../${post.featuredImage}" class="post-featured-image" alt="${post.title}" />\n`
       : '';
+    const ytId = extractYoutubeVideoId(post);
+    const ogImage = post.ogImage || post.featuredImage || findReleaseImage(post.slug) ||
+      (ytId ? `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg` : DEFAULT_OG_IMAGE);
     const postHtml = compilePage('post', post.title, `Story and media for ${post.title}`, {
       '{{post_title}}': toSentenceCase(post.title),
       '{{post_date}}': post.date,
       '{{post_content}}': postFeaturedImageHtml + renderPostContent(post)
-    }, true);
+    }, true, {
+      type: 'article',
+      url: `${SITE_ORIGIN}/posts/${post.slug}`,
+      image: ogImage,
+      imageAlt: post.featuredImageAlt || `${toSentenceCase(post.title)} – Bill Tribble`
+    });
     fs.writeFileSync(path.join(POSTS_OUTPUT_DIR, `${post.slug}.html`), postHtml);
     console.log(`Compiled: posts/${post.slug}.html`);
   });
 
   // 7. Compile Writing Post Pages
   writing.forEach(post => {
-    let postHtml = compilePage('writing-post', post.title, `${post.title} – writing by Bill Tribble`, {
+    const description = post.excerpt || `${post.title} – writing by Bill Tribble`;
+    const ogImage = post.ogImage || post.featuredImage || findWritingFeaturedImage(post.slug) || DEFAULT_OG_IMAGE;
+    const imageAlt = post.featuredImageAlt || extractImageAltFromHtml(post.content, ogImage) || toSentenceCase(post.title);
+    let postHtml = compilePage('writing-post', post.title, description, {
       '{{post_title}}': toSentenceCase(post.title),
       '{{post_date}}': post.date || '<!-- no date -->',
       '{{post_content}}': post.content
-    }, true);
+    }, true, {
+      type: 'article',
+      url: `${SITE_ORIGIN}/posts/${post.slug}`,
+      image: ogImage,
+      imageAlt
+    });
     // Strip the empty post-meta block when the writing post has no date
     postHtml = postHtml.replace(/<div class="post-meta">\s*(?:<span class="post-date">)?\s*<!-- no date -->\s*(?:<\/span>)?\s*<\/div>\s*/g, '');
     fs.writeFileSync(path.join(POSTS_OUTPUT_DIR, `${post.slug}.html`), postHtml);
