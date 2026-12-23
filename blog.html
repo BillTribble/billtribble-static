@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog – Bill Tribble</title>
+  <link rel="canonical" href="https://billtribble.com/blog">
+  <link rel="image_src" href="https://billtribble.com/assets/images/writing/huge-range-zero-instincts/img-1.jpg">
+  <meta name="description" content="Writing on AI, design, and creative technology by Bill Tribble.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bill Tribble">
+  <meta property="og:url" content="https://billtribble.com/blog">
+  <meta property="og:title" content="Blog – Bill Tribble">
+  <meta property="og:description" content="Writing on AI, design, and creative technology by Bill Tribble.">
+  <meta property="og:image" content="https://billtribble.com/assets/images/writing/huge-range-zero-instincts/img-1.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Blog – Bill Tribble">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog – Bill Tribble">
+  <meta name="twitter:description" content="Writing on AI, design, and creative technology by Bill Tribble.">
+  <meta name="twitter:image" content="https://billtribble.com/assets/images/writing/huge-range-zero-instincts/img-1.jpg">
+  <meta name="twitter:image:alt" content="Blog – Bill Tribble">
+  
+  <!-- Favicon using Sangha Logo -->
+  <link rel="icon" type="image/png" href="./assets/images/sangha-logo-white.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+
+  <!-- Early Theme Init (defaults to dark, avoids flash) -->
+  <script>
+    (function () {
+      var mode = 'dark';
+      try {
+        var saved = localStorage.getItem('billtribble-theme');
+        if (saved === 'dark' || saved === 'light' || saved === 'auto') mode = saved;
+      } catch (e) {}
+      var effective = mode;
+      if (mode === 'auto') {
+        var parentTheme = null;
+        try {
+          parentTheme = window.parent && window.parent !== window && window.parent.document
+            ? (window.parent.document.documentElement.getAttribute('data-theme') || window.parent.document.body.getAttribute('data-theme'))
+            : null;
+        } catch (e) {}
+        if (parentTheme === 'dark' || parentTheme === 'light') {
+          effective = parentTheme;
+        } else {
+          effective = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+      }
+      document.documentElement.setAttribute('data-theme', effective);
+    })();
+  </script>
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./gm3-color-tokens.css">
+  <link rel="stylesheet" href="./assets/css/style.css?v=36">
+  <script data-goatcounter="https://billtribble-com.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script defer src="./assets/js/dwell-beacon.js?v=20261130"></script>
+</head>
+<body>
+  <div class="site-container">
+    <header class="site-header">
+      <div class="header-content">
+        <div class="site-branding">
+          <a href="./index.html" class="site-title">Bill&nbsp;Tribble</a>
+        </div>
+        <div class="header-right">
+          <div class="header-socials">
+            <a href="https://www.instagram.com/bill_tribble/" target="_blank" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10,15c-2.8,0-5-2.2-5-5s2.2-5,5-5s5,2.2,5,5S12.8,15,10,15z M10,6.7c-1.8,0-3.3,1.5-3.3,3.3s1.5,3.3,3.3,3.3s3.3-1.5,3.3-3.3S11.8,6.7,10,6.7z"/>
+                <path d="M14.2,0H5.8C2.6,0,0,2.6,0,5.8v8.3C0,17.4,2.6,20,5.8,20h8.3c3.2,0,5.8-2.6,5.8-5.8V5.8C20,2.6,17.4,0,14.2,0z M18.3,14.2c0,2.3-1.9,4.2-4.2,4.2H5.8c-2.3,0-4.2-1.9-4.2-4.2V5.8c0-2.3,1.9-4.2,4.2-4.2h8.3c2.3,0,4.2,1.9,4.2,4.2V14.2z M15.8,5c-0.4,0-0.8-0.4-0.8-0.8s0.4-0.8,0.8-0.8s0.8,0.4,0.8,0.8S16.3,5,15.8,5z"/>
+              </svg>
+            </a>
+            <a href="https://www.tiktok.com/@bill_tribble" target="_blank" aria-label="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+              </svg>
+            </a>
+            <a href="https://soundcloud.com/bill_tribble" target="_blank" aria-label="SoundCloud">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M20,12.7c0,1.5-1.2,2.7-2.7,2.7h-6c-0.4,0-0.7-0.3-0.7-0.7V5.3c0-0.4,0.3-0.7,0.7-0.7h0.7c3.3,0,6,2.7,4.7,5.3h0.7C18.8,10,20,11.2,20,12.7z M0.7,9.9c-0.4,0-0.7,0.3-0.7,0.7v4.1c0,0.4,0.3,0.7,0.7,0.7c0.4,0,0.7-0.3,0.7-0.7v-4.1C1.3,10.2,1,9.9,0.7,9.9z M6,5.3c-0.4,0-0.7,0.3-0.7,0.7v8.7c0,0.4,0.3,0.7,0.7,0.7s0.7-0.3,0.7-0.7V6C6.7,5.6,6.4,5.3,6,5.3z M8.7,7.3c-0.4,0-0.7,0.3-0.7,0.7v6.7c0,0.4,0.3,0.7,0.7,0.7c0.4,0,0.7-0.3,0.7-0.7V8C9.3,7.6,9,7.3,8.7,7.3z M3.3,8c-0.3,0-0.6,0.3-0.6,0.7v6c0,0.4,0.3,0.7,0.7,0.7c0.3-0.1,0.6-0.4,0.6-0.7v-6C4,8.3,3.7,8,3.3,8z"/>
+              </svg>
+            </a>
+            <a href="https://www.youtube.com/c/BillTribble" target="_blank" aria-label="YouTube">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M15,0H5C2.2,0,0,2.2,0,5v10c0,2.8,2.2,5,5,5h10c2.8,0,5-2.2,5-5V5C20,2.2,17.8,0,15,0z M14.5,10.9l-6.8,3.8c-0.1,0.1-0.3,0.1-0.5,0.1c-0.5,0-1-0.4-1-1l0,0V6.2c0-0.5,0.4-1,1-1c0.2,0,0.3,0,0.5,0.1l6.8,3.8c0.5,0.3,0.7,0.8,0.4,1.3C14.8,10.6,14.6,10.8,14.5,10.9z"/>
+              </svg>
+            </a>
+          </div>
+          <button type="button" id="theme-toggle-btn" class="icon-circle-btn" aria-label="Theme: dark. Click to switch to light." title="Theme: Dark (click for Light)">
+            <svg class="theme-icon theme-icon-dark" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+            </svg>
+            <svg class="theme-icon theme-icon-light" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+              <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.22 5.64a1 1 0 0 1 1.42-1.42l1.41 1.41a1 1 0 0 1-1.41 1.42L4.22 5.64zm12.73 12.73a1 1 0 0 1 1.41-1.42l1.42 1.42a1 1 0 0 1-1.42 1.41l-1.41-1.41zM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm17 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM5.64 19.78a1 1 0 0 1-1.42-1.41l1.42-1.42a1 1 0 0 1 1.41 1.42l-1.41 1.41zm12.73-12.73a1 1 0 0 1-1.42-1.42l1.41-1.41a1 1 0 1 1 1.42 1.41l-1.41 1.42z"/>
+            </svg>
+            <svg class="theme-icon theme-icon-auto" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+              <path d="M10.85 12.65h2.3L12 9l-1.15 3.65zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM14.3 16l-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9h-1.9z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="site-main">
+
+
+<div class="single-post-container">
+  <header class="post-header">
+    <h1 class="entry-title">Blog</h1>
+    <p class="category-subtitle">Writing on AI, design, and creative&nbsp;technology.</p>
+  </header>
+  <div class="design-writing-grid">
+    
+      <div class="post-item">
+        <h2 class="entry-title"><a href="./posts/huge-range-zero-instincts.html">Huge range, zero&nbsp;instincts</a></h2>
+        <a class="post-featured-image-link" href="./posts/huge-range-zero-instincts.html">
+           <img src="assets/images/writing/huge-range-zero-instincts/img-1.jpg" class="post-featured-image" alt="Huge range, zero instincts" />
+         </a>
+        <p>A conversation with Gemini Neon on the seductive pull of&nbsp;LLMs.</p>
+      </div>
+    
+
+      <div class="post-item">
+        <h2 class="entry-title"><a href="./posts/how-to-get-started-with-ux.html">How to get started with&nbsp;UX</a></h2>
+        <a class="post-featured-image-link" href="./posts/how-to-get-started-with-ux.html">
+           <img src="assets/images/writing/how-to-get-started-with-ux/img-1.jpg" class="post-featured-image" alt="How to get started with UX" />
+         </a>
+        <p>And what UX really&nbsp;means.</p>
+      </div>
+    
+  </div>
+</div>
+
+    </main>
+    <footer class="site-footer">
+      <div class="footer-content">
+        <p class="copyright-text">Copyleft cc-by-nc-sa 2026 Bill&nbsp;Tribble</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Theme Controller Script (defaults to dark; cycles dark -> light -> auto) -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'billtribble-theme';
+      const MODES = ['dark', 'light', 'auto'];
+      const NEXT_LABEL = { dark: 'Light', light: 'Auto', auto: 'Dark' };
+      const MODE_LABEL = { dark: 'Dark', light: 'Light', auto: 'Auto' };
+      const btn = document.getElementById('theme-toggle-btn');
+
+      const readMode = () => {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (MODES.includes(saved)) return saved;
+        } catch (e) {}
+        return 'dark';
+      };
+
+      const resolveEffective = (mode) => {
+        if (mode === 'dark' || mode === 'light') return mode;
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute('data-theme')
+                             || window.parent.document.body.getAttribute('data-theme');
+            if (parentTheme === 'dark' || parentTheme === 'light') return parentTheme;
+          }
+        } catch (e) {}
+        return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      };
+
+      const applyTheme = (mode) => {
+        document.documentElement.setAttribute('data-theme', resolveEffective(mode));
+        if (!btn) return;
+        MODES.forEach((m) => {
+          const icon = btn.querySelector('.theme-icon-' + m);
+          if (!icon) return;
+          if (m === mode) icon.removeAttribute('hidden');
+          else icon.setAttribute('hidden', '');
+        });
+        const label = 'Theme: ' + MODE_LABEL[mode] + ' (click for ' + NEXT_LABEL[mode] + ')';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      };
+
+      let currentMode = readMode();
+      applyTheme(currentMode);
+
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const nextMode = MODES[(MODES.indexOf(currentMode) + 1) % MODES.length];
+          currentMode = nextMode;
+          try {
+            localStorage.setItem(STORAGE_KEY, currentMode);
+          } catch (e) {}
+          applyTheme(currentMode);
+        });
+      }
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onSystemChange = () => {
+          if (currentMode === 'auto') applyTheme('auto');
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+        else if (mq.addListener) mq.addListener(onSystemChange);
+      }
+
+      // Watch parent Helix window for mutations (only relevant in auto mode)
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const observer = new MutationObserver((mutations) => {
+            if (currentMode !== 'auto') return;
+            if (mutations.some((m) => m.attributeName === 'data-theme')) {
+              applyTheme('auto');
+            }
+          });
+          observer.observe(window.parent.document.documentElement, { attributes: true });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Private server-side contact form handler (zero email address in page source) -->
+  <script>
+    (function () {
+      const ENDPOINT = 'https://music-map-events.billtribble.workers.dev/api/contact';
+      const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+      document.querySelectorAll('.site-contact-form').forEach((form) => {
+        const startedAt = Date.now();
+        const statusEl = form.querySelector('.site-contact-status');
+        const submitBtn = form.querySelector('.site-contact-submit');
+
+        const setStatus = (text, kind) => {
+          if (!statusEl) return;
+          statusEl.textContent = text;
+          statusEl.classList.remove('site-contact-status--error', 'site-contact-status--success');
+          if (kind) statusEl.classList.add('site-contact-status--' + kind);
+        };
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = (form.elements.name && form.elements.name.value || '').trim();
+          const email = (form.elements.email && form.elements.email.value || '').trim();
+          const message = (form.elements.message && form.elements.message.value || '').trim();
+          const website = (form.elements.website && form.elements.website.value || '').trim();
+          const subject = form.getAttribute('data-subject') || 'Contact from billtribble.com';
+
+          if (!email || !EMAIL_RE.test(email)) {
+            setStatus('Please enter a valid email address so I can reply.', 'error');
+            if (form.elements.email) form.elements.email.focus();
+            return;
+          }
+          if (message.length < 3) {
+            setStatus('Please write a short message before sending.', 'error');
+            if (form.elements.message) form.elements.message.focus();
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+          }
+          setStatus('', '');
+
+          try {
+            const resp = await fetch(ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name,
+                email,
+                message,
+                subject,
+                source_page: window.location.pathname || '/contact',
+                website,
+                started_at_ms: startedAt,
+              }),
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (resp.ok && data && data.ok) {
+              form.reset();
+              setStatus('Message sent — thanks for getting in touch.', 'success');
+            } else {
+              setStatus(
+                (data && data.error) || 'Could not send right now — please try again in a moment.',
+                'error'
+              );
+            }
+          } catch (err) {
+            setStatus('Could not send right now — please try again in a moment.', 'error');
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Send message';
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+

@@ -30,6 +30,13 @@
     </image:image>
   </url>
   <url>
+    <loc>https://billtribble.com/blog</loc>
+    <image:image>
+      <image:loc>https://billtribble.com/assets/images/writing/huge-range-zero-instincts/img-1.jpg</image:loc>
+      <image:title>Blog – Bill Tribble</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://billtribble.com/posts/lucid-crystal-temple</loc>
     <image:image>
       <image:loc>https://billtribble.com/assets/images/releases/lucid-crystal-temple.jpg</image:loc>
