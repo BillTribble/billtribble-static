@@ -394,16 +394,15 @@ function build() {
   addSitemapEntry(`${SITE_ORIGIN}/contact`, 'og-contact-preview.png', 'Contact – Bill Tribble');
   console.log('Compiled: design.html');
 
-  const blogOgImage = (writing[0] && findWritingFeaturedImage(writing[0].slug)) || DEFAULT_OG_IMAGE;
   const blogHtml = compilePage('blog', 'Blog', 'Writing on AI, design, and creative technology by Bill Tribble.', {
     '{{writing_loop}}': writingLoopHtml
   }, false, {
     url: `${SITE_ORIGIN}/blog`,
-    image: blogOgImage,
-    imageAlt: 'Blog – Bill Tribble'
+    image: 'og-blog-preview.png',
+    imageAlt: 'Bill Tribble — Blog: writing on AI, design, and creative technology'
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'blog.html'), blogHtml);
-  addSitemapEntry(`${SITE_ORIGIN}/blog`, blogOgImage, 'Blog – Bill Tribble');
+  addSitemapEntry(`${SITE_ORIGIN}/blog`, 'og-blog-preview.png', 'Blog – Bill Tribble');
   console.log('Compiled: blog.html');
 
   // 6. Compile Individual Post Pages
