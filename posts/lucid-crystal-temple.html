@@ -59,7 +59,7 @@
 
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="../gm3-color-tokens.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=36">
+  <link rel="stylesheet" href="../assets/css/style.css?v=37">
   <script data-goatcounter="https://billtribble-com.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script defer src="../assets/js/dwell-beacon.js?v=20261130"></script>
 </head>
@@ -146,6 +146,89 @@
   </div>
 </article>
 
+      <!-- Mailing List Sign-up Panel -->
+      <section class="mailing-list-section" id="mailing-list" aria-labelledby="mailing-list-heading">
+        <div class="mailing-card">
+          <div id="mailing-step-form" class="mailing-step">
+            <h2 class="mailing-title" id="mailing-list-heading">Stay in the&nbsp;loop</h2>
+            <p class="mailing-desc">Get a note when I release new musical apps or announce upcoming&nbsp;gigs.</p>
+
+            <form id="mailing-list-form" class="mailing-form" novalidate>
+              <div class="mailing-hp" aria-hidden="true">
+                <label for="mailing-website">Website</label>
+                <input type="text" id="mailing-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="mailing-topics-block">
+                <div class="mailing-topics-header">
+                  <span class="mailing-topics-prompt">What would you like to hear about?</span>
+                  <span class="mailing-topics-hint">Pick one or both</span>
+                </div>
+                <div class="mailing-topics-options" role="group" aria-label="Mailing list topics">
+                  <button type="button" class="mailing-topic-btn is-selected" data-topic="apps" aria-pressed="true">
+                    <span class="mailing-topic-top">
+                      <span class="mailing-topic-name">Musical apps</span>
+                      <span class="mailing-topic-check" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                          <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.25 7.25a1 1 0 01-1.414 0l-3.25-3.25a1 1 0 111.414-1.42l2.543 2.544 6.543-6.544a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                      </span>
+                    </span>
+                    <span class="mailing-topic-desc">Sangha Looper, Groove Explorer &amp; new tools</span>
+                  </button>
+                  <button type="button" class="mailing-topic-btn is-selected" data-topic="gigs" aria-pressed="true">
+                    <span class="mailing-topic-top">
+                      <span class="mailing-topic-name">Gigs</span>
+                      <span class="mailing-topic-check" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                          <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.25 7.25a1 1 0 01-1.414 0l-3.25-3.25a1 1 0 111.414-1.42l2.543 2.544 6.543-6.544a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                      </span>
+                    </span>
+                    <span class="mailing-topic-desc">Upcoming DJ sets, dances &amp; live events</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mailing-field-row">
+                <label for="mailing-email" class="sr-only">Email address</label>
+                <input
+                  type="email"
+                  id="mailing-email"
+                  name="email"
+                  class="mailing-input"
+                  placeholder="you@domain.com"
+                  autocomplete="email"
+                  inputmode="email"
+                  spellcheck="false"
+                  maxlength="254"
+                  required>
+                <button type="submit" id="mailing-submit" class="mailing-submit">
+                  <span id="mailing-submit-label">Subscribe</span>
+                  <svg class="mailing-submit-arrow" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M3 10a1 1 0 011-1h9.586l-3.293-3.293a1 1 0 111.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L13.586 11H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+              </div>
+
+              <p id="mailing-feedback" class="mailing-note" role="status" aria-live="polite">Occasional updates only — no spam, unsubscribe&nbsp;anytime.</p>
+            </form>
+          </div>
+
+          <div id="mailing-step-confirm" class="mailing-confirm" hidden aria-live="polite">
+            <div class="mailing-confirm-head">
+              <span class="mailing-confirm-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+              </span>
+              <h2 class="mailing-title" id="mailing-confirm-title">You're on the&nbsp;list</h2>
+            </div>
+            <p class="mailing-desc" id="mailing-confirm-desc"></p>
+            <button type="button" id="mailing-edit-btn" class="mailing-edit-btn">Update preferences</button>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="site-footer">
       <div class="footer-content">
@@ -310,6 +393,200 @@
             }
           }
         });
+      });
+    })();
+  </script>
+
+  <!-- Mailing list sign-up handler -->
+  <script>
+    (function () {
+      const ENDPOINT = 'https://music-map-events.billtribble.workers.dev/api/mailing-list';
+      const EMAIL_RE = /^[^\s@<>,"';:\\]+@[^\s@<>,"';:\\]+\.[a-zA-Z]{2,}$/;
+      const DEFAULT_NOTE = 'Occasional updates only — no spam, unsubscribe anytime.';
+
+      const form = document.getElementById('mailing-list-form');
+      const emailInput = document.getElementById('mailing-email');
+      const hpInput = document.getElementById('mailing-website');
+      const submitBtn = document.getElementById('mailing-submit');
+      const submitLabel = document.getElementById('mailing-submit-label');
+      const feedbackEl = document.getElementById('mailing-feedback');
+      const stepForm = document.getElementById('mailing-step-form');
+      const stepConfirm = document.getElementById('mailing-step-confirm');
+      const confirmTitleEl = document.getElementById('mailing-confirm-title');
+      const confirmDescEl = document.getElementById('mailing-confirm-desc');
+      const editBtn = document.getElementById('mailing-edit-btn');
+      const topicBtns = form ? form.querySelectorAll('.mailing-topic-btn') : [];
+
+      if (!form || !emailInput || !submitBtn) return;
+
+      const selected = new Set(['apps', 'gigs']);
+      let submitting = false;
+
+      function getOrCreateVisitorSeed() {
+        try {
+          const existing = localStorage.getItem('btmm.visitor_seed');
+          if (existing && existing.length >= 16) return existing;
+          const arr = new Uint8Array(16);
+          if (window.crypto && window.crypto.getRandomValues) {
+            window.crypto.getRandomValues(arr);
+          } else {
+            for (let i = 0; i < 16; i++) arr[i] = Math.floor(Math.random() * 256);
+          }
+          const seed = Array.from(arr).map((b) => b.toString(16).padStart(2, '0')).join('');
+          localStorage.setItem('btmm.visitor_seed', seed);
+          return seed;
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function isOwnerDevice() {
+        try {
+          if (localStorage.getItem('bt_ignore_analytics') === '1' || localStorage.getItem('skipgc') === 't') {
+            return true;
+          }
+        } catch (_) {}
+        return Boolean(window.__BT_SKIP_GC__ === true);
+      }
+
+      function formatTopicsLabel(list) {
+        const names = [];
+        if (list.includes('apps')) names.push('musical apps');
+        if (list.includes('gigs')) names.push('gigs');
+        return names.join(' & ') || 'updates';
+      }
+
+      function setError(msg) {
+        emailInput.classList.add('is-invalid');
+        if (feedbackEl) {
+          feedbackEl.textContent = msg;
+          feedbackEl.classList.add('is-error');
+        }
+      }
+
+      function clearError() {
+        emailInput.classList.remove('is-invalid');
+        if (feedbackEl) {
+          feedbackEl.textContent = DEFAULT_NOTE;
+          feedbackEl.classList.remove('is-error');
+        }
+      }
+
+      topicBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const topic = btn.getAttribute('data-topic');
+          if (!topic) return;
+          if (selected.has(topic)) {
+            selected.delete(topic);
+            btn.classList.remove('is-selected');
+            btn.setAttribute('aria-pressed', 'false');
+          } else {
+            selected.add(topic);
+            btn.classList.add('is-selected');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+          if (selected.size > 0 && feedbackEl && feedbackEl.classList.contains('is-error')) {
+            clearError();
+          }
+        });
+      });
+
+      emailInput.addEventListener('input', () => {
+        if (emailInput.classList.contains('is-invalid')) {
+          clearError();
+        }
+      });
+
+      if (editBtn) {
+        editBtn.addEventListener('click', () => {
+          if (stepConfirm) stepConfirm.hidden = true;
+          if (stepForm) stepForm.hidden = false;
+          emailInput.focus();
+        });
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (submitting) return;
+
+        const topics = ['apps', 'gigs'].filter((t) => selected.has(t));
+        if (topics.length === 0) {
+          if (feedbackEl) {
+            feedbackEl.textContent = 'Please pick at least one option above.';
+            feedbackEl.classList.add('is-error');
+          }
+          return;
+        }
+
+        const rawEmail = emailInput.value.trim();
+        const domain = rawEmail.split('@')[1] || '';
+        if (
+          !rawEmail ||
+          rawEmail.length > 254 ||
+          !EMAIL_RE.test(rawEmail) ||
+          domain.includes('..') ||
+          domain.startsWith('.') ||
+          domain.endsWith('.')
+        ) {
+          setError('Please enter a valid email address.');
+          emailInput.focus();
+          return;
+        }
+
+        clearError();
+        submitting = true;
+        submitBtn.disabled = true;
+        if (submitLabel) submitLabel.textContent = 'Saving…';
+
+        try {
+          const resp = await fetch(ENDPOINT, {
+            method: 'POST',
+            mode: 'cors',
+            credentials: 'omit',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: rawEmail,
+              topics,
+              source: 'billtribble.com',
+              website: hpInput ? hpInput.value : '',
+              session_id: getOrCreateVisitorSeed(),
+              is_owner: isOwnerDevice(),
+            }),
+          });
+
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            throw new Error((data && data.error) || 'Could not save right now. Please try again in a moment.');
+          }
+
+          const savedTopics = Array.isArray(data.topics) && data.topics.length ? data.topics : topics;
+          const isUpdate = data.status === 'updated';
+
+          if (confirmTitleEl) {
+            confirmTitleEl.textContent = isUpdate ? 'Preferences updated' : "You're on the list";
+          }
+
+          if (confirmDescEl) {
+            confirmDescEl.textContent = '';
+            confirmDescEl.appendChild(document.createTextNode(isUpdate ? 'Updated ' : "We've saved "));
+            const strong = document.createElement('strong');
+            strong.className = 'mailing-email-echo';
+            strong.textContent = rawEmail;
+            confirmDescEl.appendChild(strong);
+            confirmDescEl.appendChild(
+              document.createTextNode(` for ${formatTopicsLabel(savedTopics)} updates.`)
+            );
+          }
+
+          if (stepForm) stepForm.hidden = true;
+          if (stepConfirm) stepConfirm.hidden = false;
+        } catch (err) {
+          setError((err && err.message) || 'Could not save right now. Please try again in a moment.');
+        } finally {
+          submitting = false;
+          submitBtn.disabled = false;
+          if (submitLabel) submitLabel.textContent = 'Subscribe';
+        }
       });
     })();
   </script>
