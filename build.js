@@ -163,7 +163,7 @@ function preventWidows(html) {
   // Replace the last space before the last word of any tag with flat text content
   // Matches tags like <p>, <h1>-<h6>, <li>, <a> with text content containing no nested HTML
   return html.replace(/(<(p|h[1-6]|li|a)[^>]*>)([^<]+)(<\/\2>)/gi, (match, openTag, tagName, text, closeTag) => {
-    const trimmed = text.trim();
+    const trimmed = text.trim().replace(/\s+/g, ' ');
     const lastSpaceIndex = trimmed.lastIndexOf(' ');
     if (lastSpaceIndex !== -1) {
       const newText = trimmed.substring(0, lastSpaceIndex) + '&nbsp;' + trimmed.substring(lastSpaceIndex + 1);
