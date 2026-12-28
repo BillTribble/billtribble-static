@@ -280,13 +280,18 @@ function compilePage(templateName, title, description, contentReplacements = {},
     .replace('{{header}}', header)
     .replace('{{footer}}', footer);
 
-  // Replace base_url placeholder
-  pageTemplate = pageTemplate.split('{{base_url}}').join(baseUrl);
-
-  // Apply custom content replacements
-  for (const [key, value] of Object.entries(contentReplacements)) {
+  // Apply custom content replacements first so {{base_url}} resolves inside injected sections too
+  let mergedReplacements = {
+    '{{extra_head}}': '',
+    '{{after_mailing_list}}': '',
+    ...contentReplacements
+  };
+  for (const [key, value] of Object.entries(mergedReplacements)) {
     pageTemplate = pageTemplate.split(key).join(value);
   }
+
+  // Replace base_url placeholder
+  pageTemplate = pageTemplate.split('{{base_url}}').join(baseUrl);
 
   // Convert header title tags to sentence case
   let finalHtml = pageTemplate.replace(/<h1 class="entry-title">([^<]+)<\/h1>/gi, (match, hText) => {
@@ -432,16 +437,54 @@ function build() {
   });
 
   // 7. Compile Writing Post Pages
+  const WRITING_FONTS_HEAD = `  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">`;
+
   writing.forEach(post => {
     const description = post.excerpt || `${post.title} – writing by Bill Tribble`;
     const ogImage = post.ogImage || post.featuredImage || findWritingFeaturedImage(post.slug) || DEFAULT_OG_IMAGE;
     const imageAlt = post.featuredImageAlt || extractImageAltFromHtml(post.content, ogImage) || toSentenceCase(post.title);
     const postUrl = `${SITE_ORIGIN}/posts/${post.slug}`;
     const formattedTitle = toSentenceCase(post.title);
+
+    const relatedPosts = post.category === 'ai'
+      ? writing.filter(w => w.slug !== post.slug && w.category === 'ai')
+      : writing.filter(w => w.slug !== post.slug).slice(0, 2);
+
+    let relatedHtml = '';
+    if (relatedPosts.length > 0) {
+      const cardsHtml = relatedPosts.map(other => {
+        const otherImg = other.featuredImage || findWritingFeaturedImage(other.slug);
+        const otherTitle = toSentenceCase(other.title);
+        const otherDate = other.date ? `<span class="related-post-date">${other.date}</span>` : '';
+        const otherExcerpt = other.excerpt ? `<p class="related-post-excerpt">${other.excerpt}</p>` : '';
+        const otherThumb = otherImg
+          ? `<div class="related-post-media"><img src="../${otherImg}" alt="${escapeHtmlAttr(other.featuredImageAlt || otherTitle)}" loading="lazy" /></div>`
+          : '';
+        return `          <a class="related-post-card" href="./${other.slug}.html">
+            ${otherThumb}
+            <div class="related-post-body">
+              ${otherDate}
+              <h3 class="related-post-title">${otherTitle}</h3>
+              ${otherExcerpt}
+            </div>
+          </a>`;
+      }).join('\n');
+
+      const singleClass = relatedPosts.length === 1 ? ' is-single' : '';
+      relatedHtml = `      <section class="related-posts-section" aria-labelledby="related-posts-heading">
+        <h2 class="section-title" id="related-posts-heading">You might also like</h2>
+        <div class="related-posts-grid${singleClass}">
+${cardsHtml}
+        </div>
+      </section>`;
+    }
+
     let postHtml = compilePage('writing-post', post.title, description, {
       '{{post_title}}': formattedTitle,
       '{{post_date}}': post.date || '<!-- no date -->',
-      '{{post_content}}': post.content
+      '{{post_content}}': post.content,
+      '{{extra_head}}': WRITING_FONTS_HEAD,
+      '{{after_mailing_list}}': relatedHtml
     }, true, {
       type: 'article',
       url: postUrl,

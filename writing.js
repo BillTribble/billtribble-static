@@ -6,6 +6,7 @@ module.exports = [
   {
     title: "Huge range, zero instincts",
     slug: "huge-range-zero-instincts",
+    category: "ai",
     date: "December 21, 2026",
     excerpt: "A conversation with Gemini Neon on the seductive pull of LLMs.",
     content: `<img src="../assets/images/writing/huge-range-zero-instincts/img-1.jpg" class="post-featured-image" alt="Contemplative thinker seated before a self-patched modular synthesizer with circular looping patch cables" />
@@ -90,6 +91,7 @@ module.exports = [
   {
     title: "How to get started with UX",
     slug: "how-to-get-started-with-ux",
+    category: "design",
     excerpt: "And what UX really means.",
     content: `<h4 class="wp-block-heading" id="and-what-ux-really-means">AND WHAT ‘UX’ REALLY MEANS</h4><p class="wp-block-paragraph">What <em>is</em> UX?</p><p class="wp-block-paragraph">How can I get into UX?</p><p class="wp-block-paragraph">What does the day to day involve?</p><p class="wp-block-paragraph">I get asked these questions a lot.</p><p class="wp-block-paragraph">Many
  people, even designers, don’t really have a clue what UX actually 
