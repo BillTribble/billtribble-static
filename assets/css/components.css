@@ -970,16 +970,158 @@
   }
 }
 
-/* Editorial body reading font (writing posts only) */
+/* Editorial Medium-inspired reading layout & typography (writing posts only) */
+.writing-post-article {
+  max-width: 680px;
+}
+
+.writing-post-article .post-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.post-meta-sep {
+  opacity: 0.55;
+}
+
 .writing-post-article .entry-content :is(p, li, blockquote):not(.site-contact-status):not(.post-embed-caption) {
   font-family: 'Source Serif 4', Georgia, serif;
-  font-size: 19px;
-  line-height: 1.7;
+  font-size: 20px;
+  line-height: 1.65;
   font-optical-sizing: auto;
+}
+
+/* Heading rhythm: generous space above, tighter to paragraph below */
+.writing-post-article .entry-content :is(h2, h3, h4):not(.section-title) {
+  font-family: var(--font-heading);
+  color: var(--color-on-background);
+}
+
+.writing-post-article .entry-content h2:not(.section-title) {
+  font-size: 28px;
+  line-height: 1.25;
+  margin-top: 28px;
+  margin-bottom: -10px;
+}
+
+.writing-post-article .entry-content h3:not(.section-title) {
+  font-size: 23px;
+  line-height: 1.3;
+  margin-top: 24px;
+  margin-bottom: -12px;
+}
+
+.writing-post-article .entry-content h4:not(.section-title) {
+  font-size: 19px;
+  line-height: 1.35;
+  margin-top: 20px;
+  margin-bottom: -12px;
+}
+
+.writing-post-article .entry-content > :is(h2, h3, h4):first-child,
+.writing-post-article .entry-content .wp-block-group > :is(h2, h3, h4):first-child {
+  margin-top: 0;
+}
+
+.writing-post-article .entry-content .wp-block-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Medium-style blockquotes & pullquotes */
+.writing-post-article .entry-content blockquote {
+  margin: 8px 0;
+  padding: 4px 0 4px 24px;
+  border-left: 3px solid color-mix(in srgb, var(--color-on-surface) 75%, transparent);
+  font-style: italic;
+  color: var(--color-on-surface);
+}
+
+.writing-post-article .entry-content blockquote p {
+  margin: 0;
+}
+
+.writing-post-article .entry-content blockquote p + p {
+  margin-top: 12px;
+}
+
+.writing-post-article .entry-content .wp-block-pullquote {
+  margin: 16px 0;
+  padding: 8px 24px;
+  text-align: center;
+}
+
+.writing-post-article .entry-content .wp-block-pullquote blockquote {
+  border-left: none;
+  padding: 0;
+  font-size: 26px;
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--color-on-surface);
+}
+
+/* Medium-style lists */
+.writing-post-article .entry-content :is(ul, ol) {
+  margin: 4px 0;
+  padding-left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.writing-post-article .entry-content ul {
+  list-style: disc;
+}
+
+.writing-post-article .entry-content ol {
+  list-style: decimal;
+}
+
+.writing-post-article .entry-content li::marker {
+  color: var(--color-on-surface-variant);
+}
+
+/* Image figures & captions */
+.writing-post-article .entry-content figure {
+  margin: 8px 0;
+}
+
+.writing-post-article .entry-content figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-on-surface-variant);
 }
 
 @media (max-width: 640px) {
   .writing-post-article .entry-content :is(p, li, blockquote):not(.site-contact-status):not(.post-embed-caption) {
-    font-size: 17.5px;
+    font-size: 18px;
+  }
+
+  .writing-post-article .entry-content h2:not(.section-title) {
+    font-size: 24px;
+    margin-top: 22px;
+    margin-bottom: -10px;
+  }
+
+  .writing-post-article .entry-content h3:not(.section-title) {
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: -10px;
+  }
+
+  .writing-post-article .entry-content h4:not(.section-title) {
+    font-size: 17px;
+    margin-top: 16px;
+    margin-bottom: -10px;
+  }
+
+  .writing-post-article .entry-content .wp-block-pullquote blockquote {
+    font-size: 22px;
   }
 }

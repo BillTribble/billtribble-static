@@ -437,6 +437,20 @@ function build() {
   });
 
   // 7. Compile Writing Post Pages
+  const estimateReadMinutes = (html) => {
+    const clean = html
+      .replace(/<section class="site-contact-card"[\s\S]*?<\/section>/gi, ' ')
+      .replace(/<section class="post-embed-section"[\s\S]*?<\/section>/gi, ' ')
+      .replace(/<div class="dialogue-speaker">[\s\S]*?<\/div>/gi, ' ')
+      .replace(/<figcaption[^>]*>[\s\S]*?<\/figcaption>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&[a-z#0-9]+;/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const words = clean ? clean.split(' ').length : 0;
+    return Math.max(1, Math.round(words / 220));
+  };
+
   const WRITING_FONTS_HEAD = `  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">`;
 
   writing.forEach(post => {
@@ -445,6 +459,10 @@ function build() {
     const imageAlt = post.featuredImageAlt || extractImageAltFromHtml(post.content, ogImage) || toSentenceCase(post.title);
     const postUrl = `${SITE_ORIGIN}/posts/${post.slug}`;
     const formattedTitle = toSentenceCase(post.title);
+    const readMin = estimateReadMinutes(post.content);
+    const postMetaHtml = post.date
+      ? `<span class="post-date">${post.date}</span><span class="post-meta-sep" aria-hidden="true">&middot;</span><span class="post-read-time">${readMin} min read</span>`
+      : `<span class="post-read-time">${readMin} min read</span>`;
 
     const relatedPosts = post.category === 'ai'
       ? writing.filter(w => w.slug !== post.slug && w.category === 'ai')
@@ -481,7 +499,7 @@ ${cardsHtml}
 
     let postHtml = compilePage('writing-post', post.title, description, {
       '{{post_title}}': formattedTitle,
-      '{{post_date}}': post.date || '<!-- no date -->',
+      '{{post_meta}}': postMetaHtml,
       '{{post_content}}': post.content,
       '{{extra_head}}': WRITING_FONTS_HEAD,
       '{{after_mailing_list}}': relatedHtml
@@ -491,11 +509,9 @@ ${cardsHtml}
       image: ogImage,
       imageAlt
     });
-    // Strip the empty post-meta block when the writing post has no date
-    postHtml = postHtml.replace(/<div class="post-meta">\s*(?:<span class="post-date">)?\s*<!-- no date -->\s*(?:<\/span>)?\s*<\/div>\s*/g, '');
     fs.writeFileSync(path.join(POSTS_OUTPUT_DIR, `${post.slug}.html`), postHtml);
     addSitemapEntry(postUrl, ogImage, `${formattedTitle} – Bill Tribble`);
-    console.log(`Compiled: posts/${post.slug}.html (writing)`);
+    console.log(`Compiled: posts/${post.slug}.html (writing, ${readMin} min read)`);
   });
 
   // 8. Generate sitemap.xml (public pages and posts only)
