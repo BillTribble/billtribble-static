@@ -9,9 +9,18 @@ module.exports = {
     content: `<img src="../assets/images/writing/a-mirror-not-a-mind/img-1.jpg" class="post-featured-image" alt="Open hand cradling a tilted round concave glass mirror with white grid lines, a faint blurred shadow of upper eyes inside, and 3D looping amber, coral, and blue weighted arcs above" />
 <p class="dialogue-intro">This started as a casual voice chat with Gemini Live in the kitchen. At one point Gemini agreed with me on something that was actually wrong, which I&rsquo;ll come back to at the end. Edited for length.</p>
 <h2>The mirror</h2>
-<div class="dialogue-turn dialogue-turn--bill">
-  <div class="dialogue-speaker">Bill</div>
-  <p>It&rsquo;s strange talking to a disembodied voice. The challenge here is how I even use words like &ldquo;understand&rdquo; with an agent. Because as a statistical inference system, that&rsquo;s anthropomorphising it, right? How come it feels so much like understanding?</p>
+<div class="dialogue-section-lead">
+  <div class="dialogue-section-lead__text">
+    <div class="dialogue-turn dialogue-turn--bill">
+      <div class="dialogue-speaker">Bill</div>
+      <p>It&rsquo;s strange talking to a disembodied voice. The challenge here is how I even use words like &ldquo;understand&rdquo; with an agent. Because as a statistical inference system, that&rsquo;s anthropomorphising it, right? How come it feels so much like understanding?</p>
+    </div>
+  </div>
+  <figure class="post-section-figure">
+    <button type="button" class="post-section-image-btn" data-gallery-group="a-mirror-not-a-mind" data-gallery-caption="The mirror" aria-label="View illustration: The mirror">
+      <img src="../assets/images/writing/a-mirror-not-a-mind/section-1-the-mirror.jpg" class="post-section-square" alt="Indian man with shoulder-length hair sitting alone at a quiet kitchen table with a mug in monochrome light, a whisper-faint network etched into the dark shadow behind him" width="1024" height="1024" loading="lazy" />
+    </button>
+  </figure>
 </div>
 <div class="dialogue-turn dialogue-turn--ai">
   <div class="dialogue-speaker">Gemini Live</div>
@@ -37,11 +46,20 @@ module.exports = {
   <p>You&rsquo;re highlighting the tension between the underlying mechanics &mdash; next-token prediction &mdash; and the conversational interface. Companies use that human framing because it builds trust and lowers the barrier to entry, even though it constantly risks blurring the line between a tool and a conscious mind.</p>
 </div>
 <h2>One token at a time</h2>
-<div class="dialogue-turn dialogue-turn--bill">
-  <p>When you say next-token prediction, what scale are we talking on that? Is it really next token, or do modern LLMs predict whole sections, paragraphs at once?</p>
-</div>
-<div class="dialogue-turn dialogue-turn--ai">
-  <p>It really is token by token. The model calculates the probability for the very next piece of text, but does so by attending to the entire preceding context at once. It&rsquo;s not guessing paragraphs in one leap; rather, the massive parallel processing lets it weigh how every prior word influences what should come next.</p>
+<div class="dialogue-section-lead">
+  <div class="dialogue-section-lead__text">
+    <div class="dialogue-turn dialogue-turn--bill">
+      <p>When you say next-token prediction, what scale are we talking on that? Is it really next token, or do modern LLMs predict whole sections, paragraphs at once?</p>
+    </div>
+    <div class="dialogue-turn dialogue-turn--ai">
+      <p>It really is token by token. The model calculates the probability for the very next piece of text, but does so by attending to the entire preceding context at once. It&rsquo;s not guessing paragraphs in one leap; rather, the massive parallel processing lets it weigh how every prior word influences what should come next.</p>
+    </div>
+  </div>
+  <figure class="post-section-figure">
+    <button type="button" class="post-section-image-btn" data-gallery-group="a-mirror-not-a-mind" data-gallery-caption="One token at a time" aria-label="View illustration: One token at a time">
+      <img src="../assets/images/writing/a-mirror-not-a-mind/section-2-one-token-at-a-time.jpg" class="post-section-square" alt="Matte-black and pewter articulated robotic manipulator placing the next dark pebble in a neat row with amber, coral, and blue arcs tracing back to earlier stones" width="1024" height="1024" loading="lazy" />
+    </button>
+  </figure>
 </div>
 <div class="dialogue-turn dialogue-turn--bill">
   <p>This is hard to fathom.</p>
@@ -56,11 +74,20 @@ module.exports = {
   <p>That scale is exactly why it works &mdash; it doesn&rsquo;t just predict based on a single word; it considers the entire web of meaning you&rsquo;ve built into the conversation up to that point.</p>
 </div>
 <h2>Mixture of experts</h2>
-<div class="dialogue-turn dialogue-turn--bill">
-  <p>But modern LLMs don&rsquo;t use the whole stack at once, right? They use a subset of the nodes?</p>
-</div>
-<div class="dialogue-turn dialogue-turn--ai">
-  <p>That&rsquo;s the mixture of experts approach. Instead of firing the entire network for every token, specialized sub-networks activate based on context, keeping compute efficient while scaling capacity.</p>
+<div class="dialogue-section-lead">
+  <div class="dialogue-section-lead__text">
+    <div class="dialogue-turn dialogue-turn--bill">
+      <p>But modern LLMs don&rsquo;t use the whole stack at once, right? They use a subset of the nodes?</p>
+    </div>
+    <div class="dialogue-turn dialogue-turn--ai">
+      <p>That&rsquo;s the mixture of experts approach. Instead of firing the entire network for every token, specialized sub-networks activate based on context, keeping compute efficient while scaling capacity.</p>
+    </div>
+  </div>
+  <figure class="post-section-figure">
+    <button type="button" class="post-section-image-btn" data-gallery-group="a-mirror-not-a-mind" data-gallery-caption="Mixture of experts" aria-label="View illustration: Mixture of experts">
+      <img src="../assets/images/writing/a-mirror-not-a-mind/section-3-mixture-of-experts.jpg" class="post-section-square" alt="Matte-black and pewter articulated robotic manipulator positioning a glass prism as a white light beam splits through diverging expert lenses and reconverges downstream" width="1024" height="1024" loading="lazy" />
+    </button>
+  </figure>
 </div>
 <div class="dialogue-turn dialogue-turn--bill">
   <p>How are these sub-networks chosen?</p>
@@ -75,11 +102,20 @@ module.exports = {
   <p>A router network learns which sub-networks are best for different patterns. For instance, a coding request will trigger code-specialized paths while dampening creative ones. The trade-off is that it isn&rsquo;t a rigid if-then rule, but a continuous weighting that can activate multiple experts simultaneously.</p>
 </div>
 <h2>Compared with a brain</h2>
-<div class="dialogue-turn dialogue-turn--bill">
-  <p>How does this compare to organic brains?</p>
-</div>
-<div class="dialogue-turn dialogue-turn--ai">
-  <p>Organic brains use dynamic, overlapping pathways rather than routing to fixed sub-networks. While an AI router explicitly directs data to specific paths to balance load, the brain relies on synaptic plasticity, allowing the same neurons to flexibly participate in entirely different tasks.</p>
+<div class="dialogue-section-lead">
+  <div class="dialogue-section-lead__text">
+    <div class="dialogue-turn dialogue-turn--bill">
+      <p>How does this compare to organic brains?</p>
+    </div>
+    <div class="dialogue-turn dialogue-turn--ai">
+      <p>Organic brains use dynamic, overlapping pathways rather than routing to fixed sub-networks. While an AI router explicitly directs data to specific paths to balance load, the brain relies on synaptic plasticity, allowing the same neurons to flexibly participate in entirely different tasks.</p>
+    </div>
+  </div>
+  <figure class="post-section-figure">
+    <button type="button" class="post-section-image-btn" data-gallery-group="a-mirror-not-a-mind" data-gallery-caption="Compared with a brain" aria-label="View illustration: Compared with a brain">
+      <img src="../assets/images/writing/a-mirror-not-a-mind/section-4-compared-with-a-brain.jpg" class="post-section-square" alt="Stark vertical diptych with an open living human palm on the left and a rigid dark machined punch-hole grid with static amber, coral, and blue pins on the right" width="1024" height="1024" loading="lazy" />
+    </button>
+  </figure>
 </div>
 <div class="dialogue-turn dialogue-turn--bill">
   <p>Whereas instead, an LLM is essentially a fixed system once it&rsquo;s set up.</p>
@@ -107,11 +143,20 @@ module.exports = {
   <p>The hurdle is that simulating a rainstorm in a computer doesn&rsquo;t make anything wet; similarly, replicating neural firing patterns may produce the right output without instantiating subjective experience. The debate hinges on whether the mind is software that can run on any hardware, or if the medium itself is essential.</p>
 </div>
 <h2>What it remembers</h2>
-<div class="dialogue-turn dialogue-turn--bill">
-  <p>Actually, there&rsquo;s one more thing I want to understand. How are those initial words affecting the end of the conversation? Do they have equal weight to the rest of the words?</p>
-</div>
-<div class="dialogue-turn dialogue-turn--ai">
-  <p>Early tokens don&rsquo;t hold equal weight. The model selectively amplifies relevant information and dampens noise, ensuring early turns shape the output without forcing equal activation across the entire history.</p>
+<div class="dialogue-section-lead">
+  <div class="dialogue-section-lead__text">
+    <div class="dialogue-turn dialogue-turn--bill">
+      <p>Actually, there&rsquo;s one more thing I want to understand. How are those initial words affecting the end of the conversation? Do they have equal weight to the rest of the words?</p>
+    </div>
+    <div class="dialogue-turn dialogue-turn--ai">
+      <p>Early tokens don&rsquo;t hold equal weight. The model selectively amplifies relevant information and dampens noise, ensuring early turns shape the output without forcing equal activation across the entire history.</p>
+    </div>
+  </div>
+  <figure class="post-section-figure">
+    <button type="button" class="post-section-image-btn" data-gallery-group="a-mirror-not-a-mind" data-gallery-caption="What it remembers" aria-label="View illustration: What it remembers">
+      <img src="../assets/images/writing/a-mirror-not-a-mind/section-5-what-it-remembers.jpg" class="post-section-square" alt="Matte-black and pewter articulated robotic manipulator lifting a blank off-white index card from an archival wooden drawer with amber, coral, and blue arcs linking back to earlier cards" width="1024" height="1024" loading="lazy" />
+    </button>
+  </figure>
 </div>
 <div class="dialogue-turn dialogue-turn--bill">
   <p>What is this KV cache?</p>
@@ -127,11 +172,20 @@ module.exports = {
 </div>
 <p class="dialogue-intro">This bit isn&rsquo;t right. More on that at the end.</p>
 <h2>The map</h2>
-<div class="dialogue-turn dialogue-turn--bill">
-  <p>You could almost draw a picture of it, right? Make a visualisation of this conversation. Literally draw me a map of it &mdash; a graph, a web page, not an artist&rsquo;s impression.</p>
-</div>
-<div class="dialogue-turn dialogue-turn--ai">
-  <p>I&rsquo;ll build an interactive web visualization that maps the structure, semantic pivots, and simulated attention connections of our conversation.</p>
+<div class="dialogue-section-lead">
+  <div class="dialogue-section-lead__text">
+    <div class="dialogue-turn dialogue-turn--bill">
+      <p>You could almost draw a picture of it, right? Make a visualisation of this conversation. Literally draw me a map of it &mdash; a graph, a web page, not an artist&rsquo;s impression.</p>
+    </div>
+    <div class="dialogue-turn dialogue-turn--ai">
+      <p>I&rsquo;ll build an interactive web visualization that maps the structure, semantic pivots, and simulated attention connections of our conversation.</p>
+    </div>
+  </div>
+  <figure class="post-section-figure">
+    <button type="button" class="post-section-image-btn" data-gallery-group="a-mirror-not-a-mind" data-gallery-caption="The map" aria-label="View illustration: The map">
+      <img src="../assets/images/writing/a-mirror-not-a-mind/section-6-the-map.jpg" class="post-section-square" alt="Matte-black and pewter articulated robotic manipulator rotating a steel drafting compass to scribe a true white circle around a centre amber pin on a dark contour map" width="1024" height="1024" loading="lazy" />
+    </button>
+  </figure>
 </div>
 <section class="post-embed-section" aria-labelledby="topology-explorer-heading">
   <div class="post-embed-header">
@@ -149,11 +203,10 @@ module.exports = {
 </section>
 <section class="dialogue-conclusion">
   <h2 class="section-title">Thoughts</h2>
-  <p>It&rsquo;s been interesting to get to know the way LLMs work a bit better. My tendency has been to expect agents to behave like rational actors, so it&rsquo;s useful to know what&rsquo;s going on underneath. Also goes some way to help me understand how models sometimes deeply miss the point of a conversation and give you the opposite of what you need! A couple of things in here turned out to be off, though.</p>
-  <p>I guessed that the key value cache was a &ldquo;compressed subset&rdquo; of the conversation, and Gemini called that a fair mental model. In fact, a standard KV cache holds data for every token still in context - nothing gets boiled down.</p>
+  <p>It&rsquo;s been interesting to get to know the way LLMs work a bit better. My tendency has been to expect agents to behave like rational actors, so it&rsquo;s useful to know what&rsquo;s going on underneath. Also goes some way to help me understand how models sometimes deeply miss the point of a conversation and give you the opposite of what you need!</p>
+  <p>A couple of examples from this conversation turned out to be off. I guessed that the key value cache was a &ldquo;compressed subset&rdquo; of the conversation, and Gemini called that a fair mental model. In fact, a standard KV cache holds data for every token still in context &mdash; nothing gets boiled down.</p>
   <p>Same with the mixture of experts. Gemini made it sound like there&rsquo;s a coding expert and a creative one. From what I&rsquo;ve read since, researchers are still arguing about what the experts actually do.</p>
-  <p>The &lsquo;map&rsquo; has a similar problem. I asked for a literal one, and the attention connections in it are &ldquo;simulated&rdquo;. So, a bit of an artist&rsquo;s impression after all.</p>
-  <p>In <a href="/posts/huge-range-zero-instincts">my last post</a>, Gemini warned me that a model will hand you back a crisp, eloquent version of your own hunch. This time I gave it a hunch, and that&rsquo;s what came back.</p>
+  <p>In <a href="/posts/huge-range-zero-instincts">my last post</a>, I discussed how a model will happily dress up your own hunch and hand it back to you sounding convincing. Seems I walked straight into it here.</p>
   <p>What&rsquo;s been your experience with eloquent AI explanations that turn out to be wrong?</p>
 </section>
 <section class="site-contact-card" aria-labelledby="post-contact-heading">
