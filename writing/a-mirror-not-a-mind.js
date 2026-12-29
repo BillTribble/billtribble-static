@@ -13,6 +13,7 @@ module.exports = {
   <p>It&rsquo;s strange talking to a disembodied voice.</p>
 </div>
 <div class="dialogue-turn dialogue-turn--ai">
+  <div class="dialogue-speaker">Gemini Live</div>
   <p>It definitely takes getting used to. Think of it like having a hands-free assistant right there in the kitchen whenever you need a hand with things.</p>
 </div>
 <div class="dialogue-turn dialogue-turn--bill">
