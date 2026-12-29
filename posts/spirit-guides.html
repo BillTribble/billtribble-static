@@ -59,9 +59,10 @@
 
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="../gm3-color-tokens.css">
-  <link rel="stylesheet" href="../assets/css/style.css?v=38">
+  <link rel="stylesheet" href="../assets/css/style.css?v=53">
   <script data-goatcounter="https://billtribble-com.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script defer src="../assets/js/dwell-beacon.js?v=20261130"></script>
+
 </head>
 <body>
   <div class="site-container">
@@ -180,6 +181,17 @@
                     </span>
                     <span class="mailing-topic-desc">Upcoming DJ sets, dances &amp; live events</span>
                   </button>
+                  <button type="button" class="mailing-topic-btn is-selected" data-topic="writing" aria-pressed="true">
+                    <span class="mailing-topic-top">
+                      <span class="mailing-topic-name">Writing</span>
+                      <span class="mailing-topic-check" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                          <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.25 7.25a1 1 0 01-1.414 0l-3.25-3.25a1 1 0 111.414-1.42l2.543 2.544 6.543-6.544a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                      </span>
+                    </span>
+                    <span class="mailing-topic-desc">New blog posts on AI, design &amp; tech</span>
+                  </button>
                 </div>
               </div>
 
@@ -222,6 +234,7 @@
           </div>
         </div>
       </section>
+
     </main>
     <footer class="site-footer">
       <div class="footer-content">
@@ -412,7 +425,7 @@
 
       if (!form || !emailInput || !submitBtn) return;
 
-      const selected = new Set(['apps', 'gigs']);
+      const selected = new Set(['apps', 'gigs', 'writing']);
       let submitting = false;
 
       function getOrCreateVisitorSeed() {
@@ -446,7 +459,11 @@
         const names = [];
         if (list.includes('apps')) names.push('music apps');
         if (list.includes('gigs')) names.push('gigs');
-        return names.join(' & ') || 'updates';
+        if (list.includes('writing')) names.push('writing');
+        if (names.length === 0) return 'updates';
+        if (names.length === 1) return names[0];
+        if (names.length === 2) return `${names[0]} & ${names[1]}`;
+        return `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}`;
       }
 
       function setError(msg) {
@@ -502,7 +519,7 @@
         e.preventDefault();
         if (submitting) return;
 
-        const topics = ['apps', 'gigs'].filter((t) => selected.has(t));
+        const topics = ['apps', 'gigs', 'writing'].filter((t) => selected.has(t));
         if (topics.length === 0) {
           if (feedbackEl) {
             feedbackEl.textContent = 'Please pick at least one option above.';

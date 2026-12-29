@@ -124,7 +124,7 @@ const PROPER_NOUNS = new Set([
   'scriptures', 'lucifer', 'kenneth', 'anger', 'garage', 'hermétique', 'holy',
   'portal', 'records', 'tpj', 'theau', 'badrico', 'million', 'movers',
   'crystal', 'temple', 'guides', 'forever', 'nihon', 'actual', 'vibes',
-  'ux', 'hopin', 'unmind', 'google', 'adobe', 'canon', 'endlesss', 'deepmind', 'im', 'hybridizer', 'ai', 'llm', 'llms'
+  'ux', 'hopin', 'unmind', 'google', 'adobe', 'canon', 'endlesss', 'deepmind', 'im', 'hybridizer', 'ai', 'llm', 'llms', 'kv'
 ]);
 
 function toSentenceCase(str) {
@@ -147,6 +147,7 @@ function toSentenceCase(str) {
       if (cleanWord === 'ai') return 'AI';
       if (cleanWord === 'llm') return 'LLM';
       if (cleanWord === 'llms') return 'LLMs';
+      if (cleanWord === 'kv') return 'KV';
       if (cleanWord === 'im') return "I'm";
       return cleanWord.charAt(0).toUpperCase() + cleanWord.slice(1);
     }
@@ -163,7 +164,7 @@ function preventWidows(html) {
   // Replace the last space before the last word of any tag with flat text content
   // Matches tags like <p>, <h1>-<h6>, <li>, <a> with text content containing no nested HTML
   return html.replace(/(<(p|h[1-6]|li|a)[^>]*>)([^<]+)(<\/\2>)/gi, (match, openTag, tagName, text, closeTag) => {
-    const trimmed = text.trim();
+    const trimmed = text.trim().replace(/\s+/g, ' ');
     const lastSpaceIndex = trimmed.lastIndexOf(' ');
     if (lastSpaceIndex !== -1) {
       const newText = trimmed.substring(0, lastSpaceIndex) + '&nbsp;' + trimmed.substring(lastSpaceIndex + 1);
@@ -280,13 +281,18 @@ function compilePage(templateName, title, description, contentReplacements = {},
     .replace('{{header}}', header)
     .replace('{{footer}}', footer);
 
-  // Replace base_url placeholder
-  pageTemplate = pageTemplate.split('{{base_url}}').join(baseUrl);
-
-  // Apply custom content replacements
-  for (const [key, value] of Object.entries(contentReplacements)) {
+  // Apply custom content replacements first so {{base_url}} resolves inside injected sections too
+  let mergedReplacements = {
+    '{{extra_head}}': '',
+    '{{after_mailing_list}}': '',
+    ...contentReplacements
+  };
+  for (const [key, value] of Object.entries(mergedReplacements)) {
     pageTemplate = pageTemplate.split(key).join(value);
   }
+
+  // Replace base_url placeholder
+  pageTemplate = pageTemplate.split('{{base_url}}').join(baseUrl);
 
   // Convert header title tags to sentence case
   let finalHtml = pageTemplate.replace(/<h1 class="entry-title">([^<]+)<\/h1>/gi, (match, hText) => {
@@ -432,27 +438,81 @@ function build() {
   });
 
   // 7. Compile Writing Post Pages
+  const estimateReadMinutes = (html) => {
+    const clean = html
+      .replace(/<section class="site-contact-card"[\s\S]*?<\/section>/gi, ' ')
+      .replace(/<section class="post-embed-section"[\s\S]*?<\/section>/gi, ' ')
+      .replace(/<div class="dialogue-speaker">[\s\S]*?<\/div>/gi, ' ')
+      .replace(/<figcaption[^>]*>[\s\S]*?<\/figcaption>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&[a-z#0-9]+;/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const words = clean ? clean.split(' ').length : 0;
+    return Math.max(1, Math.round(words / 220));
+  };
+
+  const WRITING_FONTS_HEAD = `  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">`;
+
   writing.forEach(post => {
     const description = post.excerpt || `${post.title} – writing by Bill Tribble`;
     const ogImage = post.ogImage || post.featuredImage || findWritingFeaturedImage(post.slug) || DEFAULT_OG_IMAGE;
     const imageAlt = post.featuredImageAlt || extractImageAltFromHtml(post.content, ogImage) || toSentenceCase(post.title);
     const postUrl = `${SITE_ORIGIN}/posts/${post.slug}`;
     const formattedTitle = toSentenceCase(post.title);
+    const readMin = estimateReadMinutes(post.content);
+    const postMetaHtml = post.date
+      ? `<span class="post-date">${post.date}</span><span class="post-meta-sep" aria-hidden="true">&middot;</span><span class="post-read-time">${readMin} min read</span>`
+      : `<span class="post-read-time">${readMin} min read</span>`;
+
+    const relatedPosts = post.category === 'ai'
+      ? writing.filter(w => w.slug !== post.slug && w.category === 'ai')
+      : writing.filter(w => w.slug !== post.slug).slice(0, 2);
+
+    let relatedHtml = '';
+    if (relatedPosts.length > 0) {
+      const cardsHtml = relatedPosts.map(other => {
+        const otherImg = other.featuredImage || findWritingFeaturedImage(other.slug);
+        const otherTitle = toSentenceCase(other.title);
+        const otherDate = other.date ? `<span class="related-post-date">${other.date}</span>` : '';
+        const otherExcerpt = other.excerpt ? `<p class="related-post-excerpt">${other.excerpt}</p>` : '';
+        const otherThumb = otherImg
+          ? `<div class="related-post-media"><img src="../${otherImg}" alt="${escapeHtmlAttr(other.featuredImageAlt || otherTitle)}" loading="lazy" /></div>`
+          : '';
+        return `          <a class="related-post-card" href="./${other.slug}.html">
+            ${otherThumb}
+            <div class="related-post-body">
+              ${otherDate}
+              <h3 class="related-post-title">${otherTitle}</h3>
+              ${otherExcerpt}
+            </div>
+          </a>`;
+      }).join('\n');
+
+      const singleClass = relatedPosts.length === 1 ? ' is-single' : '';
+      relatedHtml = `      <section class="related-posts-section" aria-labelledby="related-posts-heading">
+        <h2 class="section-title" id="related-posts-heading">You might also like</h2>
+        <div class="related-posts-grid${singleClass}">
+${cardsHtml}
+        </div>
+      </section>`;
+    }
+
     let postHtml = compilePage('writing-post', post.title, description, {
       '{{post_title}}': formattedTitle,
-      '{{post_date}}': post.date || '<!-- no date -->',
-      '{{post_content}}': post.content
+      '{{post_meta}}': postMetaHtml,
+      '{{post_content}}': post.content,
+      '{{extra_head}}': WRITING_FONTS_HEAD,
+      '{{after_mailing_list}}': relatedHtml
     }, true, {
       type: 'article',
       url: postUrl,
       image: ogImage,
       imageAlt
     });
-    // Strip the empty post-meta block when the writing post has no date
-    postHtml = postHtml.replace(/<div class="post-meta">\s*(?:<span class="post-date">)?\s*<!-- no date -->\s*(?:<\/span>)?\s*<\/div>\s*/g, '');
     fs.writeFileSync(path.join(POSTS_OUTPUT_DIR, `${post.slug}.html`), postHtml);
     addSitemapEntry(postUrl, ogImage, `${formattedTitle} – Bill Tribble`);
-    console.log(`Compiled: posts/${post.slug}.html (writing)`);
+    console.log(`Compiled: posts/${post.slug}.html (writing, ${readMin} min read)`);
   });
 
   // 8. Generate sitemap.xml (public pages and posts only)

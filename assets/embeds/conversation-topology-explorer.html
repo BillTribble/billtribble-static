@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversation topology</title>
+  <link rel="icon" type="image/png" href="../../assets/images/sangha-logo-white.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../gm3-color-tokens.css">
+  <script>
+    (function () {
+      var effective = 'dark';
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          var parentTheme = window.parent.document.documentElement.getAttribute('data-theme');
+          if (parentTheme === 'dark' || parentTheme === 'light') effective = parentTheme;
+        } else if (window.matchMedia) {
+          effective = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', effective);
+    })();
+  </script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    :root {
+      --map-cluster-illusion: #c5221f;
+      --map-cluster-brains: var(--color-secondary);
+      --map-cluster-consciousness: #b06000;
+      --map-cluster-mechanics: #681da8;
+      --map-node-final: var(--color-tertiary);
+      --map-edge-idle: color-mix(in srgb, var(--color-on-surface) 38%, transparent);
+      --map-edge-incoming: #b06000;
+      --map-edge-outgoing: var(--color-primary);
+      --map-grid-dot: color-mix(in srgb, var(--color-on-surface) 10%, transparent);
+      --map-card-bg: var(--color-surface-container-lowest);
+      --font-display: 'Google Sans Flex', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-plain: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme='dark'] {
+      --map-cluster-illusion: #f28b82;
+      --map-cluster-brains: var(--color-secondary);
+      --map-cluster-consciousness: #f6b24d;
+      --map-cluster-mechanics: #c5a3ff;
+      --map-node-final: var(--color-tertiary);
+      --map-edge-idle: color-mix(in srgb, var(--color-on-surface) 44%, transparent);
+      --map-edge-incoming: #f6b24d;
+      --map-edge-outgoing: var(--color-primary);
+      --map-grid-dot: color-mix(in srgb, var(--color-on-surface) 10%, transparent);
+      --map-card-bg: var(--color-surface-container-lowest);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      background-color: var(--color-surface-container-low);
+      color: var(--color-on-surface);
+      font-family: var(--font-plain);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding: 12px;
+      gap: 10px;
+      background-color: var(--color-surface-container-low);
+    }
+
+    /* Single-row header matching parent surface — zero borders or shadows */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 4px 0;
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 22px;
+      letter-spacing: -0.01em;
+      color: var(--color-on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .play-btn {
+      height: 36px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      font-family: var(--font-plain);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 140ms ease, filter 140ms ease;
+    }
+
+    .play-btn:hover {
+      background-color: color-mix(in srgb, var(--color-on-primary) 12%, var(--color-primary));
+    }
+
+    .play-btn:active {
+      filter: brightness(0.95);
+    }
+
+    /* Always-visible turn-by-turn detail panel */
+    .turn-panel {
+      flex-shrink: 0;
+      min-height: 76px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background-color: var(--map-card-bg);
+      color: var(--color-on-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .tp-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 16px;
+      color: var(--color-on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: var(--color-primary);
+      flex-shrink: 0;
+      transition: background-color 180ms ease;
+    }
+
+    .tp-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 20px;
+      color: var(--color-on-surface);
+    }
+
+    .tp-focus {
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--color-on-surface-variant);
+    }
+
+    /* Single unified panel containing Topological graph + Timeline flow */
+    .workspace {
+      flex: 1 1 0%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      background-color: var(--map-card-bg);
+      background-image: radial-gradient(var(--map-grid-dot) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .graph-stage {
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .stage-topo {
+      flex: 1 1 0%;
+    }
+
+    .stage-timeline {
+      flex: 0 0 144px;
+    }
+
+    .graph-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .node-group {
+      cursor: pointer;
+      transition: opacity 180ms ease;
+    }
+
+    @keyframes flowDash {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .flow-pulse {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 8 28;
+      animation: flowDash 1.9s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Desktop hover tooltip (fine pointers only) */
+    .node-tooltip {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 140ms ease;
+      z-index: 50;
+      max-width: 300px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: var(--color-surface-container-highest);
+      color: var(--color-on-surface);
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shadow) 28%, transparent);
+    }
+
+    .tt-stage {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tt-title {
+      margin-top: 2px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-on-surface);
+    }
+
+    .tt-focus {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--color-on-surface-variant);
+    }
+
+    /* Single-source-of-truth compact mode toggled by JS (window.innerWidth < 740) */
+    html.is-compact .app-shell {
+      padding: 10px;
+      gap: 8px;
+    }
+
+    html.is-compact .play-btn {
+      height: 40px;
+      padding: 0 14px;
+      font-size: 12.5px;
+    }
+
+    html.is-compact .turn-panel {
+      padding: 10px 14px;
+      min-height: 82px;
+    }
+
+    html.is-compact .stage-topo {
+      flex: 1.05 1 0%;
+    }
+
+    html.is-compact .stage-timeline {
+      flex: 1.1 1 0%;
+    }
+
+    html.is-phone .stage-topo {
+      flex: 1.38 1 0%;
+    }
+
+    html.is-phone .stage-timeline {
+      flex: 1 1 0%;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <h1 class="app-title">Conversation topology</h1>
+      <button id="btn-play" type="button" class="play-btn" title="Play simulation">
+        <span id="play-icon" aria-hidden="true">&#9654;</span>
+        <span id="play-label">Simulate</span>
+      </button>
+    </header>
+
+    <div class="workspace">
+      <main class="graph-stage stage-topo" id="topo-container">
+        <svg id="topo-svg" class="graph-svg" aria-label="Topological conversation graph"></svg>
+      </main>
+
+      <section class="graph-stage stage-timeline" id="timeline-container" aria-label="Timeline flow graph">
+        <svg id="timeline-svg" class="graph-svg" aria-label="Timeline flow graph"></svg>
+      </section>
+    </div>
+
+    <section id="turn-panel" class="turn-panel" aria-live="polite">
+      <div class="tp-meta-row">
+        <span id="tp-dot" class="tp-dot" aria-hidden="true"></span>
+        <span id="tp-meta">All 16 turns · 4 phases</span>
+      </div>
+      <div id="tp-title" class="tp-title">Full conversation topology</div>
+      <div id="tp-focus" class="tp-focus">Line thickness reflects attention strength. Click any node in either view to trace earlier influences and the next turn.</div>
+    </section>
+
+    <div id="node-tooltip" class="node-tooltip" role="tooltip">
+      <div class="tt-stage" id="tt-stage"></div>
+      <div class="tt-title" id="tt-title"></div>
+      <div class="tt-focus" id="tt-focus"></div>
+    </div>
+  </div>
+
+  <script>
+    const CLUSTERS = {
+      illusion: { label: 'Voice & illusion', colorVar: 'var(--map-cluster-illusion)', clusterX: 0.11, clusterY: 0.48 },
+      architecture: { label: 'Routing & weights', colorVar: 'var(--map-cluster-brains)', clusterX: 0.36, clusterY: 0.32 },
+      consciousness: { label: 'Simulation & mind', colorVar: 'var(--map-cluster-consciousness)', clusterX: 0.64, clusterY: 0.58 },
+      mechanics: { label: 'Attention & KV cache', colorVar: 'var(--map-cluster-mechanics)', clusterX: 0.89, clusterY: 0.38 }
+    };
+
+    const BASE_NODES = [
+      { id: 'n0', turn: 1, shortLabel: 'Disembodied voice', title: 'Talking to a disembodied voice', cluster: 'illusion',
+        focus: 'Opening discomfort in the kitchen: conversing out loud with a voice that sounds eerily like an embodied mind.', attention: [] },
+      { id: 'n1', turn: 2, shortLabel: 'The word “understand”', title: 'Anthropomorphizing “understand”', cluster: 'illusion',
+        focus: 'Questions whether using words like “understand” misleads us when dealing with statistical pattern recognition, synthesis, and probability.',
+        attention: [{ source: 'n0', weight: 0.85 }] },
+      { id: 'n2', turn: 3, shortLabel: 'A mirror, not a mind', title: 'The fidelity mirror', cluster: 'illusion',
+        focus: 'The illusion comes from the fidelity of the language — reflecting human patterns back rather than sharing an internal state.',
+        attention: [{ source: 'n1', weight: 0.78 }, { source: 'n0', weight: 0.22 }] },
+      { id: 'n3', turn: 4, shortLabel: 'Human framing', title: 'Anthropomorphic product framing', cluster: 'illusion',
+        focus: 'Product copy like “Let’s have a think together” builds trust and lowers friction while blurring the line between tool and mind.',
+        attention: [{ source: 'n2', weight: 0.68 }, { source: 'n1', weight: 0.32 }] },
+      { id: 'n4', turn: 5, shortLabel: 'Next-token scale', title: 'Token-by-token over billions of concepts', cluster: 'architecture',
+        focus: 'LLMs predict one token at a time while attending to the entire preceding context and permanent system prompt.',
+        attention: [{ source: 'n3', weight: 0.56 }, { source: 'n2', weight: 0.30 }, { source: 'n1', weight: 0.14 }] },
+      { id: 'n5', turn: 6, shortLabel: 'Mixture of experts', title: 'Sparse routing & expert sub-networks', cluster: 'architecture',
+        focus: 'A learned router continuously weights specialized sub-networks rather than firing the entire stack for every token.',
+        attention: [{ source: 'n4', weight: 0.76 }, { source: 'n1', weight: 0.24 }] },
+      { id: 'n6', turn: 7, shortLabel: 'Routing entropy', title: 'Measuring routing balance', cluster: 'architecture',
+        focus: 'Developers track load-balancing losses and routing entropy to keep tokens spread across experts instead of collapsing onto a few.',
+        attention: [{ source: 'n5', weight: 0.84 }, { source: 'n4', weight: 0.16 }] },
+      { id: 'n7', turn: 8, shortLabel: 'Brains vs. frozen weights', title: 'Synaptic plasticity vs. fixed silicon', cluster: 'architecture',
+        focus: 'Brains constantly rewire integrated compute and memory; silicon separates them and freezes weights for efficiency and stability.',
+        attention: [{ source: 'n5', weight: 0.44 }, { source: 'n6', weight: 0.28 }, { source: 'n0', weight: 0.28 }] },
+      { id: 'n8', turn: 9, shortLabel: 'Bio parallels', title: 'Useful inspiration, dangerous illusion', cluster: 'consciousness',
+        focus: 'Borrowing biological principles (attention, synaptic updates) helps design models, without implying consciousness or adaptability.',
+        attention: [{ source: 'n7', weight: 0.62 }, { source: 'n2', weight: 0.24 }, { source: 'n1', weight: 0.14 }] },
+      { id: 'n9', turn: 10, shortLabel: 'Silicon consciousness', title: 'Software pattern or biological wetware?', cluster: 'consciousness',
+        focus: 'Debates whether consciousness emerges from complex information processing on any substrate or depends specifically on biological wetware.',
+        attention: [{ source: 'n8', weight: 0.68 }, { source: 'n7', weight: 0.22 }, { source: 'n2', weight: 0.10 }] },
+      { id: 'n10', turn: 11, shortLabel: 'Rainstorm analogy', title: 'Simulation vs. instantiation', cluster: 'consciousness',
+        focus: 'Simulating a rainstorm on a computer doesn’t make anything wet — functional fidelity doesn’t instantiate subjective experience.',
+        attention: [{ source: 'n9', weight: 0.76 }, { source: 'n2', weight: 0.24 }] },
+      { id: 'n11', turn: 12, shortLabel: 'The meta-pivot', title: 'How early words shape the end', cluster: 'consciousness',
+        focus: 'Shifts from philosophy to the literal mechanics of this chat: how do the initial words actually influence the final reply?',
+        attention: [{ source: 'n0', weight: 0.44 }, { source: 'n7', weight: 0.32 }, { source: 'n4', weight: 0.24 }] },
+      { id: 'n12', turn: 13, shortLabel: 'Dynamic attention', title: 'Freshly weighted every token', cluster: 'mechanics',
+        focus: 'Early tokens don’t carry fixed weight. Attention scores are recalculated on every prompt by semantic relevance, amplifying signal and dampening noise.',
+        attention: [{ source: 'n11', weight: 0.56 }, { source: 'n4', weight: 0.28 }, { source: 'n8', weight: 0.16 }] },
+      { id: 'n13', turn: 14, shortLabel: 'KV cache', title: 'Key-Value vector signatures', cluster: 'mechanics',
+        focus: 'Stores intermediate Key and Value vector projections for past tokens — not raw words — avoiding redundant recomputation.',
+        attention: [{ source: 'n12', weight: 0.72 }, { source: 'n7', weight: 0.28 }] },
+      { id: 'n14', turn: 15, shortLabel: 'Footprint trail', title: 'Compressed high-D conceptual map', cluster: 'mechanics',
+        focus: 'Frames the KV cache as a trail of conceptual footprints — essential coordinates in high-dimensional space for navigating the rest of the chat.',
+        attention: [{ source: 'n13', weight: 0.70 }, { source: 'n12', weight: 0.18 }, { source: 'n2', weight: 0.12 }] },
+      { id: 'n15', turn: 16, shortLabel: 'Topology map', title: 'Drawing the conversation literally', cluster: 'mechanics', colorVar: 'var(--map-node-final)',
+        focus: 'Turns the dynamic conceptual landscape into this interactive map with solid weighted lines and animated strongest pathways.',
+        attention: [{ source: 'n14', weight: 0.54 }, { source: 'n11', weight: 0.28 }, { source: 'n12', weight: 0.18 }] }
+    ];
+
+    function buildGraphData() {
+      const nodes = BASE_NODES.map(n => ({ ...n, attention: n.attention.map(a => ({ ...a })) }));
+      const links = [];
+      nodes.forEach(tgt => {
+        tgt.attention.forEach(att => {
+          const src = nodes.find(n => n.id === att.source);
+          if (!src) return;
+          links.push({
+            id: `${att.source}->${tgt.id}`,
+            source: att.source,
+            target: tgt.id,
+            weight: att.weight,
+            isSequential: (tgt.turn - src.turn) === 1
+          });
+        });
+      });
+      return { nodes, links };
+    }
+
+    const topoData = buildGraphData();
+    const timeData = buildGraphData();
+
+    const getNodeColor = (d) => d.colorVar || CLUSTERS[d.cluster].colorVar;
+    const getEdgeStrokeWidth = (w) => (w >= 0.6 ? 3.0 + (w - 0.6) * 4.5 : (w >= 0.3 ? 1.6 + (w - 0.3) * 4.0 : 0.9 + w * 2.0));
+    const getEdgeOpacity = (w) => (w >= 0.6 ? 0.90 : (w >= 0.3 ? 0.62 : 0.34));
+
+    let activeNodeId = null;
+    let isPlaying = false;
+    let playInterval = null;
+    let userInteracted = false;
+    const SIM_STEP_MS = 3840; // 20% faster than 4.8s
+    const FLOW_PULSE_THRESHOLD = 0.50;
+    const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canHover = () => window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function addArrowDefs(svgSel, prefix) {
+      const defs = svgSel.append('defs');
+      const specs = [
+        { id: 'default', refX: 19, size: 4.5, fill: 'var(--map-edge-idle)' },
+        { id: 'incoming', refX: 19, size: 5, fill: 'var(--map-edge-incoming)' },
+        { id: 'outgoing', refX: 19, size: 5, fill: 'var(--map-edge-outgoing)' }
+      ];
+      specs.forEach(s => {
+        defs.append('marker')
+          .attr('id', `${prefix}-arrow-${s.id}`)
+          .attr('viewBox', '0 -5 10 10')
+          .attr('refX', s.refX)
+          .attr('refY', 0)
+          .attr('markerWidth', s.size)
+          .attr('markerHeight', s.size)
+          .attr('orient', 'auto')
+          .append('path')
+          .attr('d', 'M0,-4L10,0L0,4')
+          .style('fill', s.fill);
+      });
+    }
+
+    const tooltip = document.getElementById('node-tooltip');
+    function bindNodeInteractions(nodeSel) {
+      nodeSel
+        .on('click', (event, d) => {
+          event.stopPropagation();
+          userInteracted = true;
+          stopAutoPlay();
+          activeNodeId = d.id;
+          refreshHighlight();
+        })
+        .on('mouseenter', (event, d) => {
+          if (!canHover()) return;
+          document.getElementById('tt-stage').textContent = `Turn ${d.turn} · ${CLUSTERS[d.cluster].label}`;
+          document.getElementById('tt-title').textContent = d.title;
+          document.getElementById('tt-focus').textContent = d.focus;
+          tooltip.style.opacity = '1';
+        })
+        .on('mousemove', (event) => {
+          if (!canHover()) return;
+          const left = Math.min(window.innerWidth - 316, event.clientX + 14);
+          const top = Math.min(window.innerHeight - 130, event.clientY + 14);
+          tooltip.style.left = `${left}px`;
+          tooltip.style.top = `${top}px`;
+        })
+        .on('mouseleave', () => { tooltip.style.opacity = '0'; });
+    }
+
+    // ---------- TOP: Topological Graph ----------
+    const topoContainer = document.getElementById('topo-container');
+    const topoSvg = d3.select('#topo-svg');
+    addArrowDefs(topoSvg, 'topo');
+    let topoW = topoContainer.clientWidth || 800;
+    let topoH = topoContainer.clientHeight || 420;
+    const isCompactMode = () => window.innerWidth < 740;
+    const isPhoneMode = () => window.innerWidth < 520;
+    const isTopoCompact = isCompactMode;
+
+    const topoG = topoSvg.append('g').attr('class', 'zoom-layer');
+    topoSvg.on('click', () => {
+      userInteracted = true;
+      stopAutoPlay();
+      activeNodeId = null;
+      refreshHighlight();
+    });
+
+    const topoClusterLayer = topoG.append('g');
+    const topoLinkLayer = topoG.append('g');
+    const topoFlowLayer = topoG.append('g');
+    const topoNodeLayer = topoG.append('g');
+
+    const PHONE_CLUSTERS = {
+      illusion: { x: 145, y: 110 },
+      architecture: { x: 405, y: 110 },
+      consciousness: { x: 125, y: 405 },
+      mechanics: { x: 430, y: 405 }
+    };
+
+    const TABLET_CLUSTERS = {
+      illusion: { x: 145, y: 110 },
+      architecture: { x: 435, y: 110 },
+      consciousness: { x: 145, y: 350 },
+      mechanics: { x: 435, y: 350 }
+    };
+
+    const VIRTUAL_W = 1080;
+    const VIRTUAL_H = 380;
+    const DESKTOP_CLUSTERS = {
+      illusion: { x: 115, y: 200 },
+      architecture: { x: 390, y: 145 },
+      consciousness: { x: 695, y: 235 },
+      mechanics: { x: 965, y: 160 }
+    };
+
+    const getClusterCenter = (key) => {
+      if (isPhoneMode()) return { x: PHONE_CLUSTERS[key].x, y: PHONE_CLUSTERS[key].y };
+      if (isTopoCompact()) return { x: TABLET_CLUSTERS[key].x, y: TABLET_CLUSTERS[key].y };
+      return { x: DESKTOP_CLUSTERS[key].x, y: DESKTOP_CLUSTERS[key].y };
+    };
+
+    const clusterHeadingData = Object.entries(CLUSTERS).map(([key, val]) => ({ key, ...val }));
+    const topoClusterHeadings = topoClusterLayer.selectAll('text')
+      .data(clusterHeadingData).enter().append('text')
+      .style('font-family', 'var(--font-display)')
+      .attr('font-size', '14px')
+      .attr('font-weight', '600')
+      .attr('text-anchor', 'middle')
+      .style('fill', d => d.colorVar)
+      .attr('opacity', 0.9)
+      .text(d => d.label);
+
+    const topoLinkSel = topoLinkLayer.selectAll('path')
+      .data(topoData.links).enter().append('path')
+      .attr('fill', 'none').attr('stroke-linecap', 'round')
+      .style('stroke', 'var(--map-edge-idle)')
+      .attr('stroke-width', d => getEdgeStrokeWidth(d.weight))
+      .attr('stroke-opacity', d => getEdgeOpacity(d.weight))
+      .attr('marker-end', 'url(#topo-arrow-default)');
+
+    const topoFlowSel = topoFlowLayer.selectAll('path')
+      .data(topoData.links.filter(d => d.weight >= FLOW_PULSE_THRESHOLD)).enter().append('path')
+      .attr('class', 'flow-pulse')
+      .style('stroke', d => {
+        const tgt = topoData.nodes.find(n => n.id === (d.target.id || d.target));
+        return tgt ? getNodeColor(tgt) : 'var(--color-primary)';
+      })
+      .attr('stroke-width', d => Math.max(2.2, getEdgeStrokeWidth(d.weight) - 0.6))
+      .attr('stroke-opacity', 0.92);
+
+    const simulation = d3.forceSimulation(topoData.nodes)
+      .force('link', d3.forceLink(topoData.links).id(d => d.id).distance(d => 132 - d.weight * 30).strength(d => 0.16 + d.weight * 0.24))
+      .force('charge', d3.forceManyBody().strength(-560))
+      .force('collide', d3.forceCollide().radius(64))
+      .force('x', d3.forceX(d => getClusterCenter(d.cluster).x).strength(0.48))
+      .force('y', d3.forceY(d => getClusterCenter(d.cluster).y).strength(0.30));
+
+    function buildNodeElements(sel, labelSize = '11px') {
+      sel.append('circle').attr('class', 'node-hit').attr('r', 24).attr('fill', 'transparent');
+      sel.append('circle').attr('class', 'node-ring').attr('r', 19).attr('fill', 'none')
+        .style('stroke', d => getNodeColor(d)).attr('stroke-width', 2).attr('opacity', 0);
+      sel.append('circle').attr('class', 'node-core').attr('r', 12)
+        .style('fill', 'var(--map-card-bg)').style('stroke', d => getNodeColor(d)).attr('stroke-width', 2.8);
+      sel.append('text').attr('class', 'node-num').attr('text-anchor', 'middle').attr('dy', '0.35em')
+        .style('font-family', 'var(--font-plain)').style('font-variant-numeric', 'tabular-nums')
+        .attr('font-size', '11px').attr('font-weight', '600').style('fill', 'var(--color-on-surface)')
+        .text(d => d.turn);
+      sel.append('text').attr('class', 'node-label').attr('text-anchor', 'middle').attr('y', 26)
+        .style('font-family', 'var(--font-plain)').attr('font-size', labelSize).attr('font-weight', '500')
+        .style('fill', 'var(--color-on-surface)').style('paint-order', 'stroke')
+        .style('stroke', 'var(--map-card-bg)').style('stroke-width', '4px')
+        .text(d => d.shortLabel);
+    }
+
+    const topoNodeSel = topoNodeLayer.selectAll('g')
+      .data(topoData.nodes).enter().append('g').attr('class', 'node-group');
+    if (canHover()) {
+      topoNodeSel.call(d3.drag()
+        .on('start', (ev, d) => { if (!ev.active) simulation.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+        .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
+        .on('end', (ev, d) => { if (!ev.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; })
+      );
+    }
+    buildNodeElements(topoNodeSel, '13px');
+    bindNodeInteractions(topoNodeSel);
+
+    function computeTopoEdgePath(d) {
+      const src = typeof d.source === 'object' ? d.source : topoData.nodes.find(n => n.id === d.source);
+      const tgt = typeof d.target === 'object' ? d.target : topoData.nodes.find(n => n.id === d.target);
+      if (!src || !tgt) return '';
+      if (d.isSequential) return `M${src.x},${src.y}L${tgt.x},${tgt.y}`;
+      const dx = tgt.x - src.x, dy = tgt.y - src.y, dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      const offset = Math.min(44, dist * 0.16);
+      const cx = (src.x + tgt.x) / 2 - (dy / dist) * offset;
+      const cy = (src.y + tgt.y) / 2 + (dx / dist) * offset;
+      return `M${src.x},${src.y} Q${cx},${cy} ${tgt.x},${tgt.y}`;
+    }
+
+    function updateTopoPositions() {
+      topoClusterHeadings.each(function (d) {
+        const pts = topoData.nodes.filter(n => n.cluster === d.key && typeof n.x === 'number');
+        if (!pts.length) return;
+        const avgX = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+        const clusterMinY = Math.min(...pts.map(p => p.y));
+        d3.select(this).attr('x', avgX).attr('y', clusterMinY - (isPhoneMode() ? 26 : isTopoCompact() ? 24 : 28));
+      });
+      topoLinkSel.attr('d', computeTopoEdgePath);
+      topoFlowSel.attr('d', computeTopoEdgePath);
+      topoNodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
+    }
+
+    simulation.on('tick', updateTopoPositions);
+
+    let lastSyncedFrameH = 0;
+    let topoBoundsCache = null;
+
+    function syncFrameHeight(boundsW, boundsH) {
+      try {
+        if (!window.frameElement) return false;
+        const compact = isCompactMode();
+        let targetH;
+        if (isPhoneMode()) {
+          targetH = 1240;
+        } else if (compact) {
+          targetH = 1080;
+        } else {
+          if (boundsW <= 0 || boundsH <= 0) return false;
+          const innerW = Math.max(320, topoW - 24);
+          const horizScale = Math.min(1.08, innerW / boundsW);
+          const desiredTopoH = Math.ceil(boundsH * horizScale + 36);
+          const headerH = document.querySelector('.top-bar')?.offsetHeight || 40;
+          const panelH = document.getElementById('turn-panel')?.offsetHeight || 80;
+          const timelineH = 144;
+          // .app-shell padding (24px) + 2 gaps (20px)
+          targetH = Math.max(480, Math.min(640, headerH + panelH + desiredTopoH + timelineH + 44));
+        }
+        if (Math.abs(targetH - lastSyncedFrameH) > 6 && Math.abs(targetH - (window.frameElement.clientHeight || 0)) > 6) {
+          lastSyncedFrameH = targetH;
+          window.frameElement.style.height = `${targetH}px`;
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function fitTopoToBounds() {
+      if (!topoBoundsCache) return;
+      const { minX, maxX, minY, maxY } = topoBoundsCache;
+      topoW = topoContainer.clientWidth || 800;
+      topoH = topoContainer.clientHeight || 360;
+      const compact = isTopoCompact();
+      const pad = compact ? 10 : 12;
+      const topPad = compact ? 22 : 26;
+      const boundsW = Math.max(1, maxX - minX);
+      const boundsH = Math.max(1, maxY - minY);
+      const scale = Math.max(0.32, Math.min(1.12, Math.min((topoW - pad * 2) / boundsW, (topoH - topPad - pad) / boundsH)));
+      const tx = topoW / 2 - scale * ((minX + maxX) / 2);
+      const ty = topPad + (topoH - topPad - pad - boundsH * scale) / 2 - scale * minY;
+      topoG.attr('transform', `translate(${tx},${ty}) scale(${scale})`);
+    }
+
+    function layoutTopo() {
+      topoW = topoContainer.clientWidth || 800;
+      topoH = topoContainer.clientHeight || 360;
+      const compact = isTopoCompact();
+      const phone = isPhoneMode();
+      topoClusterHeadings.attr('font-size', phone ? '16px' : compact ? '15.5px' : '14px');
+      topoNodeSel.select('.node-label').attr('font-size', phone ? '15px' : compact ? '14.5px' : '13px');
+      topoData.nodes.forEach(d => { d.fx = null; d.fy = null; });
+      simulation
+        .stop()
+        .force('link', d3.forceLink(topoData.links).id(d => d.id).distance(d => (compact ? 76 : 126) - d.weight * (compact ? 16 : 28)).strength(d => 0.16 + d.weight * 0.24))
+        .force('charge', d3.forceManyBody().strength(compact ? -280 : -520))
+        .force('collide', d3.forceCollide().radius(compact ? 54 : 64))
+        .force('x', d3.forceX(d => getClusterCenter(d.cluster).x).strength(compact ? 0.62 : 0.58))
+        .force('y', d3.forceY(d => getClusterCenter(d.cluster).y).strength(phone ? 0.44 : compact ? 0.58 : 0.36))
+        .alpha(0.95);
+      for (let i = 0; i < 160; i++) simulation.tick();
+      if (phone) {
+        const meanY = topoData.nodes.reduce((s, n) => s + n.y, 0) / topoData.nodes.length;
+        topoData.nodes.forEach(d => {
+          d.y = meanY + (d.y - meanY) * 1.75;
+        });
+      }
+      updateTopoPositions();
+
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      topoData.nodes.forEach(d => {
+        minX = Math.min(minX, d.x - 74);
+        maxX = Math.max(maxX, d.x + 74);
+        minY = Math.min(minY, d.y - 34);
+        maxY = Math.max(maxY, d.y + 40);
+      });
+      clusterHeadingData.forEach(c => {
+        const pts = topoData.nodes.filter(n => n.cluster === c.key);
+        if (!pts.length) return;
+        const avgX = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+        const clusterMinY = Math.min(...pts.map(p => p.y));
+        minX = Math.min(minX, avgX - 96);
+        maxX = Math.max(maxX, avgX + 96);
+        minY = Math.min(minY, clusterMinY - (compact ? 42 : 46));
+      });
+      topoBoundsCache = { minX, maxX, minY, maxY };
+      if (!syncFrameHeight(topoBoundsCache.maxX - topoBoundsCache.minX, topoBoundsCache.maxY - topoBoundsCache.minY)) {
+        fitTopoToBounds();
+      } else {
+        requestAnimationFrame(() => {
+          fitTopoToBounds();
+          layoutTimeline();
+        });
+      }
+    }
+
+    // ---------- BOTTOM: Timeline Flow ----------
+    const timeContainer = document.getElementById('timeline-container');
+    const timeSvg = d3.select('#timeline-svg');
+    addArrowDefs(timeSvg, 'time');
+    let timeW = timeContainer.clientWidth || 800;
+    let timeH = timeContainer.clientHeight || 260;
+    const isTimeCompact = isCompactMode;
+
+    const timeG = timeSvg.append('g').attr('class', 'zoom-layer');
+    timeSvg.on('click', () => {
+      userInteracted = true;
+      stopAutoPlay();
+      activeNodeId = null;
+      refreshHighlight();
+    });
+
+    const timeLinkLayer = timeG.append('g');
+    const timeFlowLayer = timeG.append('g');
+    const timeNodeLayer = timeG.append('g');
+
+    // Resolve link endpoints to node objects
+    timeData.links.forEach(l => {
+      l.source = timeData.nodes.find(n => n.id === l.source);
+      l.target = timeData.nodes.find(n => n.id === l.target);
+    });
+
+    const timeLinkSel = timeLinkLayer.selectAll('path')
+      .data(timeData.links).enter().append('path')
+      .attr('fill', 'none').attr('stroke-linecap', 'round')
+      .style('stroke', 'var(--map-edge-idle)')
+      .attr('stroke-width', d => getEdgeStrokeWidth(d.weight))
+      .attr('stroke-opacity', d => getEdgeOpacity(d.weight))
+      .attr('marker-end', 'url(#time-arrow-default)');
+
+    const timeFlowSel = timeFlowLayer.selectAll('path')
+      .data(timeData.links.filter(d => d.weight >= FLOW_PULSE_THRESHOLD)).enter().append('path')
+      .attr('class', 'flow-pulse')
+      .style('stroke', d => getNodeColor(d.target))
+      .attr('stroke-width', d => Math.max(2.2, getEdgeStrokeWidth(d.weight) - 0.6))
+      .attr('stroke-opacity', 0.92);
+
+    const timeNodeSel = timeNodeLayer.selectAll('g')
+      .data(timeData.nodes).enter().append('g').attr('class', 'node-group');
+    buildNodeElements(timeNodeSel, '12px');
+    bindNodeInteractions(timeNodeSel);
+
+    function computeTimeEdgePath(d) {
+      const src = d.source, tgt = d.target;
+      if (!src || !tgt) return '';
+      if (d.isSequential) return `M${src.x},${src.y}L${tgt.x},${tgt.y}`;
+      const mx = (src.x + tgt.x) / 2, my = (src.y + tgt.y) / 2;
+      if (isTimeCompact()) {
+        const arcW = Math.min(110, Math.max(36, Math.abs(tgt.y - src.y) * 0.25));
+        return `M${src.x},${src.y} Q${src.x - arcW},${my} ${tgt.x},${tgt.y}`;
+      }
+      const dx = Math.abs(tgt.x - src.x);
+      const arcH = Math.min(76, Math.max(24, dx * 0.14));
+      const dir = (src.turn + tgt.turn) % 2 === 0 ? -1 : 1;
+      return `M${src.x},${src.y} Q${mx},${src.y + dir * arcH} ${tgt.x},${tgt.y}`;
+    }
+
+    function layoutTimeline() {
+      timeW = timeContainer.clientWidth || 800;
+      timeH = timeContainer.clientHeight || 260;
+      const compact = isTimeCompact();
+
+      if (compact) {
+        const padY = 24;
+        const usableH = 440;
+        const nodeX = 96;
+        timeData.nodes.forEach((d, i) => {
+          d.x = nodeX;
+          d.y = padY + (i / (timeData.nodes.length - 1)) * usableH;
+        });
+        timeNodeSel.select('.node-label')
+          .attr('font-size', '13.5px')
+          .attr('text-anchor', 'start')
+          .attr('x', 20)
+          .attr('y', 4.5);
+      } else {
+        const padX = 56;
+        const usableW = Math.max(700, timeW - padX * 2);
+        const centerY = timeH * 0.44;
+        timeData.nodes.forEach((d, i) => {
+          d.x = padX + (i / (timeData.nodes.length - 1)) * usableW;
+          d.y = centerY;
+        });
+        timeNodeSel.select('.node-label')
+          .attr('font-size', '12px')
+          .attr('text-anchor', 'middle')
+          .attr('x', 0)
+          .attr('y', (d, i) => (i % 2 === 0 ? 26 : 44))
+          .style('stroke-width', '3.5px');
+      }
+
+      timeLinkSel.attr('d', computeTimeEdgePath);
+      timeFlowSel.attr('d', computeTimeEdgePath);
+      timeNodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
+
+      // Fit full timeline bounds including arcs and labels
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      timeData.nodes.forEach(d => {
+        if (compact) {
+          minX = Math.min(minX, d.x - 86);
+          maxX = Math.max(maxX, d.x + 185);
+          minY = Math.min(minY, d.y - 20);
+          maxY = Math.max(maxY, d.y + 20);
+        } else {
+          minX = Math.min(minX, d.x - 52);
+          maxX = Math.max(maxX, d.x + 52);
+          minY = Math.min(minY, d.y - 28);
+          maxY = Math.max(maxY, d.y + 56);
+        }
+      });
+      if (!compact) {
+        timeData.links.forEach(l => {
+          if (l.isSequential) return;
+          const dx = Math.abs(l.target.x - l.source.x);
+          const arcH = Math.min(76, Math.max(24, dx * 0.14));
+          const dir = (l.source.turn + l.target.turn) % 2 === 0 ? -1 : 1;
+          const peakY = l.source.y + dir * (arcH * 0.56);
+          minY = Math.min(minY, peakY - 12);
+          maxY = Math.max(maxY, peakY + 12);
+        });
+      }
+      const pad = compact ? 14 : 8;
+      const topPad = compact ? 16 : 6;
+      const scale = Math.max(0.32, Math.min(1.06, Math.min((timeW - pad * 2) / Math.max(1, maxX - minX), (timeH - topPad - pad) / Math.max(1, maxY - minY))));
+      const tx = timeW / 2 - scale * ((minX + maxX) / 2);
+      const ty = timeH / 2 - scale * ((minY + maxY) / 2);
+      timeG.attr('transform', `translate(${tx},${ty}) scale(${scale})`);
+    }
+
+    // ---------- Synchronized Panel + Highlighting ----------
+    function updateTurnPanel(activeNode) {
+      const dot = document.getElementById('tp-dot');
+      const meta = document.getElementById('tp-meta');
+      const title = document.getElementById('tp-title');
+      const focus = document.getElementById('tp-focus');
+      if (!activeNode) {
+        dot.style.backgroundColor = 'var(--color-primary)';
+        meta.textContent = 'All 16 turns · 4 phases';
+        title.textContent = 'Full conversation topology';
+        focus.textContent = 'Line thickness reflects attention strength. Click any node in either view to trace earlier influences and the next turn.';
+        return;
+      }
+      dot.style.backgroundColor = getNodeColor(activeNode);
+      meta.textContent = `Turn ${activeNode.turn} of ${BASE_NODES.length} · ${CLUSTERS[activeNode.cluster].label}`;
+      title.textContent = activeNode.title;
+      focus.textContent = activeNode.focus;
+    }
+
+    function applyHighlightToGraph(nodeSel, linkSel, flowSel, markerPrefix, activeNode, nextNodeId) {
+      const hasSelection = !!activeNode;
+      nodeSel.each(function (d) {
+        const group = d3.select(this);
+        const core = group.select('.node-core');
+        const ring = group.select('.node-ring');
+        const num = group.select('.node-num');
+        const label = group.select('.node-label');
+
+        if (!hasSelection) {
+          group.attr('opacity', 1);
+          core.attr('r', 12).style('fill', 'var(--map-card-bg)').style('stroke', getNodeColor(d)).attr('stroke-width', 2.8);
+          num.style('fill', 'var(--color-on-surface)');
+          ring.attr('opacity', 0);
+          label.attr('font-weight', '500');
+          return;
+        }
+        const isActive = d.id === activeNode.id;
+        const isIncoming = activeNode.attention.some(a => a.source === d.id);
+        const isNext = d.id === nextNodeId;
+
+        if (isActive) {
+          group.attr('opacity', 1);
+          core.attr('r', 15).style('fill', getNodeColor(d)).style('stroke', 'var(--map-card-bg)').attr('stroke-width', 2.5);
+          num.style('fill', 'var(--map-card-bg)');
+          ring.attr('r', 23).attr('stroke-width', 2.5).attr('opacity', 0.92);
+          label.attr('font-weight', '700');
+        } else if (isIncoming || isNext) {
+          group.attr('opacity', 1);
+          core.attr('r', 12.5).style('fill', 'var(--map-card-bg)').style('stroke', getNodeColor(d)).attr('stroke-width', 3);
+          num.style('fill', 'var(--color-on-surface)');
+          ring.attr('opacity', 0);
+          label.attr('font-weight', '600');
+        } else {
+          group.attr('opacity', 0.72);
+          core.attr('r', 11.5).style('fill', 'var(--map-card-bg)').style('stroke', getNodeColor(d)).attr('stroke-width', 2.2);
+          num.style('fill', 'var(--color-on-surface)');
+          ring.attr('opacity', 0);
+          label.attr('font-weight', '500');
+        }
+      });
+
+      linkSel.each(function (l) {
+        const path = d3.select(this);
+        const sId = l.source.id || l.source;
+        const tId = l.target.id || l.target;
+        if (!hasSelection) {
+          path.style('stroke', 'var(--map-edge-idle)').attr('stroke-width', getEdgeStrokeWidth(l.weight))
+            .attr('stroke-opacity', getEdgeOpacity(l.weight)).attr('marker-end', `url(#${markerPrefix}-arrow-default)`);
+        } else if (tId === activeNode.id) {
+          path.style('stroke', 'var(--map-edge-incoming)').attr('stroke-width', getEdgeStrokeWidth(l.weight) + 1.2)
+            .attr('stroke-opacity', 0.98).attr('marker-end', `url(#${markerPrefix}-arrow-incoming)`);
+        } else if (sId === activeNode.id && tId === nextNodeId) {
+          path.style('stroke', 'var(--map-edge-outgoing)').attr('stroke-width', getEdgeStrokeWidth(l.weight) + 0.8)
+            .attr('stroke-opacity', 0.92).attr('marker-end', `url(#${markerPrefix}-arrow-outgoing)`);
+        } else {
+          path.style('stroke', 'var(--map-edge-idle)').attr('stroke-width', getEdgeStrokeWidth(l.weight))
+            .attr('stroke-opacity', Math.max(0.28, getEdgeOpacity(l.weight) * 0.58))
+            .attr('marker-end', `url(#${markerPrefix}-arrow-default)`);
+        }
+      });
+
+      flowSel.each(function (l) {
+        const pulse = d3.select(this);
+        const sId = l.source.id || l.source;
+        const tId = l.target.id || l.target;
+        if (!hasSelection) pulse.attr('stroke-opacity', 0.92);
+        else if (tId === activeNode.id || (sId === activeNode.id && tId === nextNodeId)) pulse.attr('stroke-opacity', 1);
+        else pulse.attr('stroke-opacity', 0.12);
+      });
+    }
+
+    function refreshHighlight() {
+      const activeNode = activeNodeId ? BASE_NODES.find(n => n.id === activeNodeId) : null;
+      const nextNode = (activeNode && activeNode.turn < BASE_NODES.length) ? BASE_NODES[activeNode.turn] : null;
+      const nextNodeId = nextNode ? nextNode.id : null;
+      updateTurnPanel(activeNode);
+      applyHighlightToGraph(topoNodeSel, topoLinkSel, topoFlowSel, 'topo', activeNode, nextNodeId);
+      applyHighlightToGraph(timeNodeSel, timeLinkSel, timeFlowSel, 'time', activeNode, nextNodeId);
+    }
+
+    // ---------- Playback ----------
+    function startAutoPlay(fromStart = false) {
+      if (isPlaying) return;
+      isPlaying = true;
+      document.getElementById('play-icon').innerHTML = '&#10074;&#10074;';
+      document.getElementById('play-label').textContent = 'Pause';
+      document.getElementById('btn-play').title = 'Pause simulation';
+      if (fromStart || !activeNodeId) {
+        activeNodeId = BASE_NODES[0].id;
+        refreshHighlight();
+      }
+      playInterval = setInterval(() => {
+        const idx = activeNodeId ? BASE_NODES.findIndex(n => n.id === activeNodeId) : -1;
+        activeNodeId = BASE_NODES[(idx + 1) % BASE_NODES.length].id;
+        refreshHighlight();
+      }, SIM_STEP_MS);
+    }
+
+    function stopAutoPlay() {
+      if (!isPlaying) return;
+      isPlaying = false;
+      clearInterval(playInterval);
+      document.getElementById('play-icon').innerHTML = '&#9654;';
+      document.getElementById('play-label').textContent = 'Simulate';
+      document.getElementById('btn-play').title = 'Play simulation';
+    }
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      userInteracted = true;
+      if (isPlaying) stopAutoPlay();
+      else startAutoPlay(!activeNodeId);
+    });
+
+    (function initScrollAutoPlay() {
+      if (prefersReducedMotion()) return;
+      try {
+        if (window.frameElement && window.parent && window.parent.IntersectionObserver) {
+          const io = new window.parent.IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) {
+              io.disconnect();
+              if (!userInteracted && !isPlaying) startAutoPlay(true);
+            }
+          }, { threshold: 0.25 });
+          io.observe(window.frameElement);
+          return;
+        }
+      } catch (e) {}
+      setTimeout(() => {
+        if (!userInteracted && !isPlaying) startAutoPlay(true);
+      }, 600);
+    })();
+
+    (function syncParentTheme() {
+      try {
+        if (!window.parent || window.parent === window || !window.parent.document) return;
+        const parentRoot = window.parent.document.documentElement;
+        const applyFromParent = () => {
+          const t = parentRoot.getAttribute('data-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        };
+        applyFromParent();
+        new MutationObserver(applyFromParent).observe(parentRoot, { attributes: true, attributeFilter: ['data-theme'] });
+      } catch (e) {}
+    })();
+
+    function layoutAll() {
+      document.documentElement.classList.toggle('is-compact', isCompactMode());
+      document.documentElement.classList.toggle('is-phone', isPhoneMode());
+      layoutTopo();
+      layoutTimeline();
+    }
+
+    window.addEventListener('resize', layoutAll);
+
+    layoutAll();
+    refreshHighlight();
+  </script>
+</body>
+</html>
