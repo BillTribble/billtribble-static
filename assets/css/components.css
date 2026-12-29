@@ -244,6 +244,14 @@
   padding: 4px 0 16px;
 }
 
+/* Left-align prompts above mobile width so the eye doesn't bounce side to side */
+@media (min-width: 641px) {
+  .dialogue-turn--bill {
+    align-self: flex-start;
+    border-radius: 20px 20px 20px 6px;
+  }
+}
+
 @media (max-width: 640px) {
   .dialogue-turn--bill {
     max-width: 88%;
