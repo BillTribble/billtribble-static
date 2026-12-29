@@ -188,8 +188,17 @@
     width: 100%;
   }
 
+  .post-section-image-btn {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .post-section-image-btn:hover {
+    transform: none;
+  }
+
   .post-section-image-btn::after {
-    opacity: 0.85;
+    display: none;
   }
 }
 
@@ -333,37 +342,7 @@ html.gallery-lightbox-open {
 
 @media (max-width: 640px) {
   .gallery-lightbox {
-    padding: 64px 12px 24px;
-  }
-
-  .gallery-lightbox__stage {
-    position: relative;
-    gap: 0;
-  }
-
-  .gallery-lightbox__img {
-    max-width: calc(100vw - 24px);
-    max-height: calc(100dvh - 180px);
-    border-radius: 12px;
-  }
-
-  .gallery-lightbox__nav {
-    position: fixed;
-    bottom: 20px;
-    z-index: 2;
-  }
-
-  .gallery-lightbox__nav--prev {
-    left: 16px;
-  }
-
-  .gallery-lightbox__nav--next {
-    right: 16px;
-  }
-
-  .gallery-lightbox__footer {
-    margin-top: 14px;
-    padding: 0 64px;
+    display: none !important;
   }
 }
 

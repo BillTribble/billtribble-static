@@ -3,6 +3,25 @@
     var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-group]'));
     if (!triggers.length) return;
 
+    var mobileMq = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+    function isMobile() {
+      return !!(mobileMq && mobileMq.matches);
+    }
+
+    function syncTriggerA11y() {
+      var mobile = isMobile();
+      triggers.forEach(function (btn) {
+        if (mobile) {
+          btn.setAttribute('tabindex', '-1');
+          btn.setAttribute('role', 'presentation');
+        } else {
+          btn.removeAttribute('tabindex');
+          btn.removeAttribute('role');
+        }
+      });
+      if (mobile) closeLightbox();
+    }
+
     var groups = {};
     triggers.forEach(function (btn) {
       var group = btn.getAttribute('data-gallery-group') || 'default';
@@ -18,9 +37,19 @@
       var idx = groups[group].length;
       groups[group].push(item);
       btn.addEventListener('click', function () {
+        if (isMobile()) return;
         openLightbox(group, idx, btn);
       });
     });
+
+    syncTriggerA11y();
+    if (mobileMq) {
+      if (typeof mobileMq.addEventListener === 'function') {
+        mobileMq.addEventListener('change', syncTriggerA11y);
+      } else if (typeof mobileMq.addListener === 'function') {
+        mobileMq.addListener(syncTriggerA11y);
+      }
+    }
 
     var overlay = null;
     var stageImg = null;
@@ -147,6 +176,7 @@
     }
 
     function openLightbox(group, index, triggerBtn) {
+      if (isMobile()) return;
       buildOverlay();
       activeGroup = group;
       activeIndex = index;
