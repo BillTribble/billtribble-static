@@ -26,9 +26,6 @@ module.exports = {
 <div class="dialogue-turn dialogue-turn--bill">
   <p>That makes sense intellectually, but I struggle to work with that &mdash; when the system is so complex, when it can read hundreds of files all at once and then do useful work based on that.</p>
 </div>
-<div class="dialogue-turn dialogue-turn--ai">
-  <p>The complexity makes it feel like an intellect, but utility doesn&rsquo;t require awareness.</p>
-</div>
 <div class="dialogue-turn dialogue-turn--bill">
   <p>I think it doesn&rsquo;t help that the AI companies all tend to anthropomorphise their products. Like, Claude saying, &ldquo;Let&rsquo;s have a think together&rdquo; on the home screen.</p>
 </div>
