@@ -204,7 +204,7 @@ module.exports = {
 <section class="dialogue-conclusion">
   <h2 class="section-title">Thoughts</h2>
   <p>It&rsquo;s been interesting to get to know the way LLMs work a bit better. My tendency has been to expect agents to behave like rational actors, so it&rsquo;s useful to know what&rsquo;s going on underneath. Also goes some way to help me understand how models sometimes deeply miss the point of a conversation and give you the opposite of what you need!</p>
-  <p>Gemini got a couple of things wrong during this conversation. I understood that the key value cache was a &ldquo;compressed subset&rdquo; of the conversation, and Gemini called that a fair mental model. In fact, a standard KV cache holds data for every token still in context &mdash; nothing gets boiled down.</p>
+  <p>Gemini got a couple of things wrong during this conversation. I understood that the key value cache was a &ldquo;compressed subset&rdquo; of the conversation, and it called that a fair mental model. In fact, a standard KV cache holds data for every token still in context &mdash; nothing gets boiled down.</p>
   <p>Same with the mixture of experts. Gemini made it sound like there&rsquo;s a coding expert and a creative one. From what I&rsquo;ve read since, researchers are still arguing about what the experts actually do.</p>
   <p>In <a href="/posts/huge-range-zero-instincts">my last post</a>, I discussed how a model will happily dress up your own hunch and hand it back to you sounding convincing. Seems I walked straight into it here.</p>
   <p>What&rsquo;s been your experience with eloquent AI explanations that turn out to be wrong?</p>
