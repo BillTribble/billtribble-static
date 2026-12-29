@@ -15,7 +15,7 @@ module.exports = {
 </div>
 <div class="dialogue-turn dialogue-turn--ai">
   <div class="dialogue-speaker">Gemini Live</div>
-  <p>It feels that way because the system mirrors human conversational structure and memory so closely. We are neurologically wired to interpret responsiveness and context as intent, much like reading emotion into a pet&rsquo;s reactions. <strong>The illusion comes from the fidelity of the language, reflecting human patterns back to you rather than sharing an internal state.</strong></p>
+  <p>It feels that way because the system mirrors human conversational structure and memory so closely. Humans are neurologically wired to interpret responsiveness and context as intent, much like reading emotion into a pet&rsquo;s reactions. <strong>The illusion comes from the fidelity of the language, reflecting human patterns back to you rather than sharing an internal state.</strong></p>
 </div>
 <div class="dialogue-turn dialogue-turn--bill">
   <p>That last line is useful.</p>
@@ -154,7 +154,7 @@ module.exports = {
   <p>It&rsquo;s been interesting to get to know the way LLMs work a bit better. My tendency has been to expect agents to behave like rational actors, so it&rsquo;s useful to know what&rsquo;s going on underneath. Also goes some way to help me understand how models sometimes deeply miss the point of a conversation and give you the opposite of what you need! A couple of things in here turned out to be off, though.</p>
   <p>I guessed that the key value cache was a &ldquo;compressed subset&rdquo; of the conversation, and Gemini called that a fair mental model. In fact, a standard KV cache holds data for every token still in context - nothing gets boiled down.</p>
   <p>Same with the mixture of experts. Gemini made it sound like there&rsquo;s a coding expert and a creative one. From what I&rsquo;ve read since, researchers are still arguing about what the experts actually do.</p>
-  <p>The map has a similar problem. I asked for a literal one, and the attention connections in it are &ldquo;simulated&rdquo;. So, a bit of an artist&rsquo;s impression after all.</p>
+  <p>The &lsquo;map&rsquo; has a similar problem. I asked for a literal one, and the attention connections in it are &ldquo;simulated&rdquo;. So, a bit of an artist&rsquo;s impression after all.</p>
   <p>In <a href="./huge-range-zero-instincts.html">my last post</a>, Gemini warned me that a model will hand you back a crisp, eloquent version of your own hunch. This time I gave it a hunch, and that&rsquo;s what came back.</p>
   <p>What&rsquo;s been your experience with eloquent AI explanations that turn out to be wrong?</p>
 </section>
