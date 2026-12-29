@@ -229,12 +229,26 @@
 }
 
 .dialogue-turn--bill {
-  background-color: var(--color-surface-container);
-  padding: 24px;
+  align-self: flex-end;
+  width: fit-content;
+  max-width: 82%;
+  background-color: var(--color-surface-container-high);
+  padding: 16px 20px;
+  gap: 8px;
+  border-radius: 20px 20px 6px 20px;
+  text-align: left;
 }
 
 .dialogue-turn--ai {
-  padding: 8px 0 16px;
+  width: 100%;
+  padding: 4px 0 16px;
+}
+
+@media (max-width: 640px) {
+  .dialogue-turn--bill {
+    max-width: 88%;
+    padding: 14px 18px;
+  }
 }
 
 .dialogue-speaker {
