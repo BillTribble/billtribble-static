@@ -5,18 +5,9 @@
     <link>https://billtribble.com/</link>
     <description>Writing on AI, design, creative technology, and music releases by Bill Tribble.</description>
     <language>en-gb</language>
-    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://billtribble.com/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <item>
-      <title>How to get started with UX</title>
-      <link>https://billtribble.com/posts/how-to-get-started-with-ux</link>
-      <guid isPermaLink="true">https://billtribble.com/posts/how-to-get-started-with-ux</guid>
-      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
-      <description>And what UX really means.</description>
-      <enclosure url="https://billtribble.com/assets/images/writing/how-to-get-started-with-ux/img-1.jpg" length="612899" type="image/jpeg" />
-      <media:content url="https://billtribble.com/assets/images/writing/how-to-get-started-with-ux/img-1.jpg" medium="image" type="image/jpeg" width="2732" height="1200" />
-    </item>
     <item>
       <title>A mirror, not a mind</title>
       <link>https://billtribble.com/posts/a-mirror-not-a-mind</link>
@@ -79,6 +70,15 @@
       <description>A psychedelic tour of Japan.</description>
       <enclosure url="https://billtribble.com/assets/images/releases/nihon-forever.jpg" length="355895" type="image/jpeg" />
       <media:content url="https://billtribble.com/assets/images/releases/nihon-forever.jpg" medium="image" type="image/jpeg" width="1024" height="1024" />
+    </item>
+    <item>
+      <title>How to get started with UX</title>
+      <link>https://billtribble.com/posts/how-to-get-started-with-ux</link>
+      <guid isPermaLink="true">https://billtribble.com/posts/how-to-get-started-with-ux</guid>
+      <pubDate>Wed, 06 Dec 2017 12:00:00 GMT</pubDate>
+      <description>And what UX really means.</description>
+      <enclosure url="https://billtribble.com/assets/images/writing/how-to-get-started-with-ux/img-1.jpg" length="612899" type="image/jpeg" />
+      <media:content url="https://billtribble.com/assets/images/writing/how-to-get-started-with-ux/img-1.jpg" medium="image" type="image/jpeg" width="2732" height="1200" />
     </item>
   </channel>
 </rss>
