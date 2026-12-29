@@ -51,7 +51,7 @@ module.exports = {
 </section>
 <section class="site-contact-card" aria-labelledby="post-contact-heading">
   <h2 class="section-title" id="post-contact-heading">Comment</h2>
-  <form class="site-contact-form" data-subject="Huge range, zero instincts" data-submit-label="Send comment" data-success-message="Comment sent — thanks for sharing." novalidate>
+  <form class="site-contact-form" data-subject="Huge range, zero instincts" data-submit-label="Send comment" data-success-message="Comment sent — thanks for sharing!" novalidate>
     <div class="site-contact-hp" aria-hidden="true">
       <label for="post-contact-website">Website</label>
       <input type="text" id="post-contact-website" name="website" tabindex="-1" autocomplete="off" />

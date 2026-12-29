@@ -24,7 +24,7 @@ module.exports = {
 </div>
 <div class="dialogue-turn dialogue-turn--ai">
   <div class="dialogue-speaker">Gemini Live</div>
-  <p>It feels that way because the system mirrors human conversational structure and memory so closely. Humans are neurologically wired to interpret responsiveness and context as intent, much like reading emotion into a pet&rsquo;s reactions. <strong>The illusion comes from the fidelity of the language, reflecting human patterns back to you rather than sharing an internal state.</strong></p>
+  <p>It feels that way because the system mirrors human conversational structure and memory so closely. Humans are neurologically wired to interpret responsiveness and context as intent, much like reading emotion into a pet&rsquo;s reactions. <em>The illusion comes from the fidelity of the language, reflecting human patterns back to you rather than sharing an internal state.</em></p>
 </div>
 <div class="dialogue-turn dialogue-turn--bill">
   <p>That last line is useful.</p>
@@ -212,7 +212,7 @@ module.exports = {
 </section>
 <section class="site-contact-card" aria-labelledby="post-contact-heading">
   <h2 class="section-title" id="post-contact-heading">Comment</h2>
-  <form class="site-contact-form" data-subject="A mirror, not a mind" data-submit-label="Send comment" data-success-message="Comment sent — thanks for sharing." novalidate>
+  <form class="site-contact-form" data-subject="A mirror, not a mind" data-submit-label="Send comment" data-success-message="Comment sent — thanks for sharing!" novalidate>
     <div class="site-contact-hp" aria-hidden="true">
       <label for="post-contact-website">Website</label>
       <input type="text" id="post-contact-website" name="website" tabindex="-1" autocomplete="off" />
