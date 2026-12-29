@@ -751,6 +751,29 @@ html.gallery-lightbox-open {
   outline-offset: 2px;
 }
 
+.site-contact-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  width: fit-content;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-on-surface-variant);
+}
+
+.site-contact-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
 .site-contact-actions {
   display: flex;
   align-items: center;

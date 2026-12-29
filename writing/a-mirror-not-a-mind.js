@@ -211,8 +211,8 @@ module.exports = {
   <p>What&rsquo;s been your experience with AI explanations that turn out to be wrong?</p>
 </section>
 <section class="site-contact-card" aria-labelledby="post-contact-heading">
-  <h2 class="section-title" id="post-contact-heading">Get in touch</h2>
-  <form class="site-contact-form" data-subject="A mirror, not a mind" novalidate>
+  <h2 class="section-title" id="post-contact-heading">Comment</h2>
+  <form class="site-contact-form" data-subject="A mirror, not a mind" data-submit-label="Send comment" data-success-message="Comment sent — thanks for sharing." novalidate>
     <div class="site-contact-hp" aria-hidden="true">
       <label for="post-contact-website">Website</label>
       <input type="text" id="post-contact-website" name="website" tabindex="-1" autocomplete="off" />
@@ -228,11 +228,15 @@ module.exports = {
       </div>
     </div>
     <div class="site-contact-field">
-      <label for="post-contact-message">Message</label>
+      <label for="post-contact-message">Comment</label>
       <textarea id="post-contact-message" name="message" rows="4" maxlength="4000" placeholder="Share your thoughts or mental models..." required></textarea>
     </div>
+    <label class="site-contact-checkbox" for="post-contact-private">
+      <input type="checkbox" id="post-contact-private" name="private_only" />
+      <span>Please don&rsquo;t post my comment</span>
+    </label>
     <div class="site-contact-actions">
-      <button type="submit" class="site-contact-submit">Send message</button>
+      <button type="submit" class="site-contact-submit">Send comment</button>
       <p class="site-contact-status" role="status" aria-live="polite"></p>
     </div>
   </form>

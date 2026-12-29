@@ -63,7 +63,7 @@
 
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="/gm3-color-tokens.css">
-  <link rel="stylesheet" href="/assets/css/style.css?v=56">
+  <link rel="stylesheet" href="/assets/css/style.css?v=57">
   <script data-goatcounter="https://billtribble-com.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script defer src="/assets/js/gallery-lightbox.js?v=1"></script>
   <script defer src="/assets/js/dwell-beacon.js?v=20261130"></script>
@@ -331,11 +331,15 @@
           if (kind) statusEl.classList.add('site-contact-status--' + kind);
         };
 
+        const defaultSubmitLabel = form.getAttribute('data-submit-label') || (submitBtn ? submitBtn.textContent.trim() : 'Send message');
+        const successMessage = form.getAttribute('data-success-message') || 'Message sent — thanks for getting in touch.';
+
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
           const name = (form.elements.name && form.elements.name.value || '').trim();
           const email = (form.elements.email && form.elements.email.value || '').trim();
-          const message = (form.elements.message && form.elements.message.value || '').trim();
+          const rawMessage = (form.elements.message && form.elements.message.value || '').trim();
+          const privateOnly = !!(form.elements.private_only && form.elements.private_only.checked);
           const website = (form.elements.website && form.elements.website.value || '').trim();
           const subject = form.getAttribute('data-subject') || 'Contact from billtribble.com';
 
@@ -344,11 +348,15 @@
             if (form.elements.email) form.elements.email.focus();
             return;
           }
-          if (message.length < 3) {
+          if (rawMessage.length < 3) {
             setStatus('Please write a short message before sending.', 'error');
             if (form.elements.message) form.elements.message.focus();
             return;
           }
+
+          const message = privateOnly
+            ? rawMessage + '\n\n[Private — please don\'t post this comment]'
+            : rawMessage;
 
           if (submitBtn) {
             submitBtn.disabled = true;
@@ -373,7 +381,7 @@
             const data = await resp.json().catch(() => ({}));
             if (resp.ok && data && data.ok) {
               form.reset();
-              setStatus('Message sent — thanks for getting in touch.', 'success');
+              setStatus(successMessage, 'success');
             } else {
               setStatus(
                 (data && data.error) || 'Could not send right now — please try again in a moment.',
@@ -385,7 +393,7 @@
           } finally {
             if (submitBtn) {
               submitBtn.disabled = false;
-              submitBtn.textContent = 'Send message';
+              submitBtn.textContent = defaultSubmitLabel;
             }
           }
         });
