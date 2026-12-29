@@ -156,13 +156,7 @@ module.exports = {
   <p>The hurdle is that simulating a rainstorm in a computer doesn&rsquo;t make anything wet; similarly, replicating neural firing patterns may produce the right output without instantiating subjective experience. The debate hinges on whether the mind is software that can run on any hardware, or if the medium itself is essential.</p>
 </div>
 <div class="dialogue-turn dialogue-turn--bill">
-  <p>Wrap this up.</p>
-</div>
-<div class="dialogue-turn dialogue-turn--ai">
-  <p>Ultimately, the question comes down to whether consciousness is a software pattern that can run on any substrate, or if the physical medium is essential. Simulating a process isn&rsquo;t the same as instantiating it, which is why functional fidelity in AI shouldn&rsquo;t be mistaken for subjective experience.</p>
-</div>
-<div class="dialogue-turn dialogue-turn--bill">
-  <p>I feel like there&rsquo;s more. Literally, how are those initial words affecting the end of the conversation? Do they have equal weight to the rest of the words? Like, how is that possibly working?</p>
+  <p>Actually, there&rsquo;s one more thing I want to understand. How are those initial words affecting the end of the conversation? Do they have equal weight to the rest of the words? Like, how is that possibly working?</p>
 </div>
 <div class="dialogue-turn dialogue-turn--ai">
   <p>Early tokens don&rsquo;t hold equal weight. While the system retains context through hidden states in the KV cache, the attention mechanism dynamically calculates how strongly each prior word connects to the current one.</p>
