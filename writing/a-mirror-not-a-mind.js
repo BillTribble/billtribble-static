@@ -207,8 +207,8 @@ module.exports = {
   <p>Gemini got a couple of things wrong during this conversation. I understood that the key value cache was a &ldquo;compressed subset&rdquo; of the conversation, and it called that a fair mental model. In fact, a standard KV cache holds data for every token still in context &mdash; nothing gets discarded.</p>
   <p>Same with the mixture of experts. Gemini made it sound like there&rsquo;s a coding expert and a creative one. In reality, experts don&rsquo;t split neatly by topic like that &mdash; they tend to specialise in much smaller, messier patterns like grammar or punctuation, often switching mid-sentence.</p>
   <p>In <a href="/posts/huge-range-zero-instincts">my last post</a>, I discussed how a model will happily dress up your own hunch and hand it back to you sounding convincing. Seems like a pretty good couple of examples here.</p>
-  <p>I&rsquo;ve joked sometimes that working with models is like working with an extremely autistic savant teenage intern who&rsquo;s tripping on LSD a quarter of the time &mdash; and you never know which time it is.</p>
-  <p>What&rsquo;s been your experience with eloquent AI explanations that turn out to be wrong?</p>
+  <p>I&rsquo;ve joked sometimes that working with models is like working with an autistic savant teenage intern who&rsquo;s tripping on LSD a quarter of the time &mdash; and you never know which time it is.</p>
+  <p>What&rsquo;s been your experience with AI explanations that turn out to be wrong?</p>
 </section>
 <section class="site-contact-card" aria-labelledby="post-contact-heading">
   <h2 class="section-title" id="post-contact-heading">Get in touch</h2>
