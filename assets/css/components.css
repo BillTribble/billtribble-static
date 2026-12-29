@@ -1481,7 +1481,7 @@ html.gallery-lightbox-open {
 }
 
 /* Image figures & captions */
-.writing-post-article .entry-content figure {
+.writing-post-article .entry-content figure:not(.post-section-figure) {
   margin: 8px 0;
 }
 
