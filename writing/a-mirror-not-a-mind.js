@@ -151,7 +151,7 @@ module.exports = {
 </section>
 <section class="dialogue-conclusion">
   <h2 class="section-title">Thoughts</h2>
-  <p>It&rsquo;s been interesting to get to know the way LLMs work a bit better. My tendency has been to expect agents to behave like rational actors, so it&rsquo;s useful to know what&rsquo;s going on underneath. A couple of things in here turned out to be off, though.</p>
+  <p>It&rsquo;s been interesting to get to know the way LLMs work a bit better. My tendency has been to expect agents to behave like rational actors, so it&rsquo;s useful to know what&rsquo;s going on underneath. Also goes some way to help me understand how models sometimes deeply miss the point of a conversation and give you the opposite of what you need! A couple of things in here turned out to be off, though.</p>
   <p>I guessed that the key value cache was a &ldquo;compressed subset&rdquo; of the conversation, and Gemini called that a fair mental model. In fact, a standard KV cache holds data for every token still in context - nothing gets boiled down.</p>
   <p>Same with the mixture of experts. Gemini made it sound like there&rsquo;s a coding expert and a creative one. From what I&rsquo;ve read since, researchers are still arguing about what the experts actually do.</p>
   <p>The map has a similar problem. I asked for a literal one, and the attention connections in it are &ldquo;simulated&rdquo;. So, a bit of an artist&rsquo;s impression after all.</p>
