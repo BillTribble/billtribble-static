@@ -3,6 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://billtribble.com/</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/og-preview.png</image:loc>
       <image:title>Bill Tribble — Musician, Creative Technologist &amp; Designer</image:title>
@@ -10,6 +11,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/design</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/og-design-preview.png</image:loc>
       <image:title>Designer &amp; creative technologist – Bill Tribble</image:title>
@@ -17,6 +19,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/actualvibes</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/og-actualvibes-preview.png</image:loc>
       <image:title>Actual vibes records – Bill Tribble</image:title>
@@ -24,6 +27,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/contact</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/og-contact-preview.png</image:loc>
       <image:title>Contact – Bill Tribble</image:title>
@@ -31,6 +35,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/blog</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/og-blog-preview.png</image:loc>
       <image:title>Blog – Bill Tribble</image:title>
@@ -38,6 +43,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/posts/lucid-crystal-temple</loc>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/assets/images/releases/lucid-crystal-temple.jpg</image:loc>
       <image:title>Lucid Crystal Temple – Bill Tribble</image:title>
@@ -45,6 +51,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/posts/spirit-guides</loc>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/assets/images/releases/spirit-guides.jpg</image:loc>
       <image:title>Spirit Guides – Bill Tribble</image:title>
@@ -52,6 +59,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/posts/le-garage-hermetique</loc>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/assets/images/releases/le-garage-hermetique.jpg</image:loc>
       <image:title>Le Garage hermétique – Bill Tribble</image:title>
@@ -59,6 +67,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/posts/psychedailies</loc>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/assets/images/releases/psychedailies.jpg</image:loc>
       <image:title>Psychedailies – Bill Tribble</image:title>
@@ -66,6 +75,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/posts/nihon-forever</loc>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/assets/images/releases/nihon-forever.jpg</image:loc>
       <image:title>Nihon Forever – Bill Tribble</image:title>
@@ -73,6 +83,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/posts/a-mirror-not-a-mind</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/og-a-mirror-not-a-mind-preview.png</image:loc>
       <image:title>A mirror, not a mind – Bill Tribble</image:title>
@@ -80,6 +91,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/posts/huge-range-zero-instincts</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/assets/images/writing/huge-range-zero-instincts/img-1.jpg</image:loc>
       <image:title>Huge range, zero instincts – Bill Tribble</image:title>
@@ -87,6 +99,7 @@
   </url>
   <url>
     <loc>https://billtribble.com/posts/how-to-get-started-with-ux</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://billtribble.com/assets/images/writing/how-to-get-started-with-ux/img-1.jpg</image:loc>
       <image:title>How to get started with UX – Bill Tribble</image:title>

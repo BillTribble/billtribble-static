@@ -153,7 +153,7 @@ module.exports = {
   <p>I guessed that the key value cache was a &ldquo;compressed subset&rdquo; of the conversation, and Gemini called that a fair mental model. In fact, a standard KV cache holds data for every token still in context - nothing gets boiled down.</p>
   <p>Same with the mixture of experts. Gemini made it sound like there&rsquo;s a coding expert and a creative one. From what I&rsquo;ve read since, researchers are still arguing about what the experts actually do.</p>
   <p>The &lsquo;map&rsquo; has a similar problem. I asked for a literal one, and the attention connections in it are &ldquo;simulated&rdquo;. So, a bit of an artist&rsquo;s impression after all.</p>
-  <p>In <a href="./huge-range-zero-instincts.html">my last post</a>, Gemini warned me that a model will hand you back a crisp, eloquent version of your own hunch. This time I gave it a hunch, and that&rsquo;s what came back.</p>
+  <p>In <a href="/posts/huge-range-zero-instincts">my last post</a>, Gemini warned me that a model will hand you back a crisp, eloquent version of your own hunch. This time I gave it a hunch, and that&rsquo;s what came back.</p>
   <p>What&rsquo;s been your experience with eloquent AI explanations that turn out to be wrong?</p>
 </section>
 <section class="site-contact-card" aria-labelledby="post-contact-heading">

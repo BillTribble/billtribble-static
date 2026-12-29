@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const posts = require('./posts');
 const writing = require('./writing');
 
@@ -19,6 +20,94 @@ function escapeHtmlAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+const MONTH_MAP = {
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+  july: 7, august: 8, september: 9, october: 10, november: 11, december: 12
+};
+
+function parseDateToIso(dateStr) {
+  if (!dateStr) return null;
+  const s = String(dateStr).trim();
+  const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+  const namedMatch = s.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+  if (namedMatch) {
+    const month = MONTH_MAP[namedMatch[1].toLowerCase()];
+    if (month) {
+      const day = String(Number(namedMatch[2])).padStart(2, '0');
+      return `${namedMatch[3]}-${String(month).padStart(2, '0')}-${day}`;
+    }
+  }
+  const parsed = new Date(s);
+  if (!Number.isNaN(parsed.getTime())) {
+    return parsed.toISOString().slice(0, 10);
+  }
+  return null;
+}
+
+function getGitLastModIso(relPaths) {
+  const paths = (Array.isArray(relPaths) ? relPaths : [relPaths]).filter(Boolean);
+  if (!paths.length) return null;
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...paths], {
+      cwd: __dirname,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+  } catch {
+    return null;
+  }
+}
+
+function maxIsoDate(...dates) {
+  const valid = dates.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d));
+  if (!valid.length) return new Date().toISOString().slice(0, 10);
+  valid.sort();
+  return valid[valid.length - 1];
+}
+
+function isoToRfc2822(iso) {
+  const safeIso = typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso)
+    ? iso
+    : new Date().toISOString().slice(0, 10);
+  return new Date(`${safeIso}T12:00:00Z`).toUTCString();
+}
+
+function extractPlainDescription(post) {
+  if (post.excerpt && post.excerpt.trim()) return post.excerpt.trim();
+  const pMatch = String(post.content || '').match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);
+  const raw = pMatch ? pMatch[1] : String(post.content || '');
+  const text = raw
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&rsquo;|&lsquo;|&#8217;|&#8216;/gi, "'")
+    .replace(/&rdquo;|&ldquo;|&#8220;|&#8221;/gi, '"')
+    .replace(/&mdash;|&#8212;/gi, '—')
+    .replace(/&ndash;|&#8211;/gi, '–')
+    .replace(/&hellip;|&#8230;/gi, '…')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!text) return `Story and media for ${post.title}`;
+  if (text.length <= 240) return text;
+  const cut = text.slice(0, 237);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 120 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+}
+
 function getImageMetadata(relPath) {
   const fullPath = path.join(__dirname, relPath);
   const ext = path.extname(relPath).toLowerCase();
@@ -29,8 +118,10 @@ function getImageMetadata(relPath) {
 
   let width = null;
   let height = null;
+  let size = null;
   if (fs.existsSync(fullPath)) {
     const buf = fs.readFileSync(fullPath);
+    size = buf.length;
     if (type === 'image/png' && buf.length >= 24 &&
         buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47) {
       width = buf.readUInt32BE(16);
@@ -65,7 +156,73 @@ function getImageMetadata(relPath) {
       }
     }
   }
-  return { type, width, height };
+  return { type, width, height, size };
+}
+
+function enrichFeaturedImageTag(html, relImagePath) {
+  if (!html || !relImagePath || /^https?:\/\//i.test(relImagePath)) return html;
+  const cleanPath = relImagePath.replace(/^\.?\//, '');
+  const { width, height } = getImageMetadata(cleanPath);
+  const imgRegex = /<img\b[^>]*>/gi;
+  let match;
+  let targetMatch = null;
+  while ((match = imgRegex.exec(html)) !== null) {
+    const tag = match[0];
+    const srcMatch = tag.match(/\bsrc=(?:"([^"]*)"|'([^']*)')/i);
+    const srcVal = srcMatch ? (srcMatch[1] || srcMatch[2] || '').replace(/^(\.\.\/|\.\/|\/)+/, '') : '';
+    const isFeaturedClass = /\bclass=(?:"[^"]*\bpost-featured-image\b[^"]*"|'[^']*\bpost-featured-image\b[^']*')/i.test(tag);
+    if (srcVal === cleanPath || isFeaturedClass) {
+      targetMatch = match;
+      break;
+    }
+  }
+  if (!targetMatch) return html;
+  const originalTag = targetMatch[0];
+  const isSelfClosing = /\/\s*>$/.test(originalTag);
+  let inner = originalTag.replace(/\s*\/?\s*>$/, '');
+  if (width && height) {
+    if (!/\bwidth\s*=/i.test(inner)) inner += ` width="${width}"`;
+    if (!/\bheight\s*=/i.test(inner)) inner += ` height="${height}"`;
+  }
+  if (!/\bfetchpriority\s*=/i.test(inner)) inner += ` fetchpriority="high"`;
+  const updatedTag = `${inner}${isSelfClosing ? ' />' : '>'}`;
+  return html.slice(0, targetMatch.index) + updatedTag + html.slice(targetMatch.index + originalTag.length);
+}
+
+function buildJsonLd({ type, headline, description, url, image, imageMeta, datePublished, dateModified }) {
+  const primaryImage = {
+    '@type': 'ImageObject',
+    url: image
+  };
+  if (imageMeta.width && imageMeta.height) {
+    primaryImage.width = imageMeta.width;
+    primaryImage.height = imageMeta.height;
+  }
+  const person = {
+    '@type': 'Person',
+    name: 'Bill Tribble',
+    url: `${SITE_ORIGIN}/`
+  };
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': type === 'article' ? 'Article' : 'WebPage',
+    headline,
+    description,
+    url,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url
+    },
+    image,
+    thumbnailUrl: image,
+    primaryImageOfPage: primaryImage,
+    author: person,
+    publisher: person
+  };
+  if (datePublished) data.datePublished = datePublished;
+  if (dateModified || datePublished) data.dateModified = dateModified || datePublished;
+  const json = JSON.stringify(data, null, 2).replace(/<\//g, '<\\/');
+  return `  <script type="application/ld+json">\n${json}\n  </script>`;
 }
 
 function findWritingFeaturedImage(slug) {
@@ -234,12 +391,13 @@ function loadTemplate(name) {
 }
 
 function compilePage(templateName, title, description, contentReplacements = {}, isNested = false, ogOptions = {}) {
-  const baseUrl = isNested ? '../' : './';
+  const baseUrl = ogOptions.baseUrl || (isNested ? '../' : './');
   const formattedTitle = toSentenceCase(title);
   const ogType = ogOptions.type || 'website';
   const ogUrl = ogOptions.url || `${SITE_ORIGIN}/`;
   const rawImage = ogOptions.image || DEFAULT_OG_IMAGE;
   const ogImageAlt = ogOptions.imageAlt || DEFAULT_OG_ALT;
+  const isNoindex = Boolean(ogOptions.noindex);
 
   let ogImage;
   let meta;
@@ -248,7 +406,8 @@ function compilePage(templateName, title, description, contentReplacements = {},
     meta = {
       type: ogOptions.imageType || null,
       width: ogOptions.imageWidth || null,
-      height: ogOptions.imageHeight || null
+      height: ogOptions.imageHeight || null,
+      size: null
     };
   } else {
     const cleanPath = rawImage.replace(/^\.?\//, '');
@@ -266,10 +425,28 @@ function compilePage(templateName, title, description, contentReplacements = {},
   }
   ogImageMetaLines.push(`  <meta property="og:image:alt" content="${escapeHtmlAttr(ogImageAlt)}">`);
 
+  const canonicalMeta = isNoindex
+    ? '  <meta name="robots" content="noindex">'
+    : `  <link rel="canonical" href="${ogUrl}">`;
+  const jsonLd = isNoindex
+    ? ''
+    : buildJsonLd({
+        type: ogType,
+        headline: `${formattedTitle} – Bill Tribble`,
+        description,
+        url: ogUrl,
+        image: ogImage,
+        imageMeta: meta,
+        datePublished: ogOptions.datePublished || null,
+        dateModified: ogOptions.dateModified || ogOptions.datePublished || null
+      });
+
   const header = loadTemplate('partials/header')
     .replaceAll('{{title}}', formattedTitle)
     .replaceAll('{{title_attr}}', escapeHtmlAttr(formattedTitle))
     .replaceAll('{{description_attr}}', escapeHtmlAttr(description))
+    .replaceAll('{{canonical_meta}}', canonicalMeta)
+    .replaceAll('{{json_ld}}', jsonLd)
     .replaceAll('{{og_type}}', ogType)
     .replaceAll('{{og_url}}', ogUrl)
     .replaceAll('{{og_image}}', ogImage)
@@ -320,39 +497,50 @@ function compilePage(templateName, title, description, contentReplacements = {},
 function build() {
   console.log('Compiling static pages...');
   const sitemapEntries = [];
+  const feedItems = [];
   const toAbsoluteUrl = (imgPath) => /^https?:\/\//i.test(imgPath)
     ? imgPath
     : `${SITE_ORIGIN}/${imgPath.replace(/^\.?\//, '')}`;
-  const addSitemapEntry = (url, image, title) => {
-    sitemapEntries.push({ url, image: toAbsoluteUrl(image), title });
+  const addSitemapEntry = (url, image, title, lastmod) => {
+    sitemapEntries.push({
+      url,
+      lastmod: maxIsoDate(lastmod),
+      image: toAbsoluteUrl(image),
+      title
+    });
   };
+  const sharedHeaderDate = getGitLastModIso(['templates/partials/header.html', 'templates/partials/footer.html']);
 
   // 1. Compile Homepage
+  const homeLastMod = maxIsoDate(sharedHeaderDate, getGitLastModIso(['templates/home.html']));
   const homeHtml = compilePage('home', 'Home', 'Musician, DJ, and facilitator.', {}, false, {
-    url: `${SITE_ORIGIN}/`
+    url: `${SITE_ORIGIN}/`,
+    dateModified: homeLastMod
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'index.html'), homeHtml);
-  addSitemapEntry(`${SITE_ORIGIN}/`, DEFAULT_OG_IMAGE, 'Bill Tribble — Musician, Creative Technologist & Designer');
+  addSitemapEntry(`${SITE_ORIGIN}/`, DEFAULT_OG_IMAGE, 'Bill Tribble — Musician, Creative Technologist & Designer', homeLastMod);
   console.log('Compiled: index.html');
 
   // 2. Compile Contact Page
+  const contactLastMod = maxIsoDate(sharedHeaderDate, getGitLastModIso(['templates/contact.html']));
   const contactHtml = compilePage('contact', 'Contact', 'Get in touch with Bill Tribble.', {}, false, {
     url: `${SITE_ORIGIN}/contact`,
     image: 'og-contact-preview.png',
-    imageAlt: 'Contact Bill Tribble'
+    imageAlt: 'Contact Bill Tribble',
+    dateModified: contactLastMod
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'contact.html'), contactHtml);
   console.log('Compiled: contact.html');
 
   const postsLoopHtml = posts.map(post => {
     const featuredImageHtml = post.featuredImage 
-      ? `<a class="post-featured-image-link" href="./posts/${post.slug}.html">
+      ? `<a class="post-featured-image-link" href="/posts/${post.slug}">
            <img src="${post.featuredImage}" class="post-featured-image" alt="${post.title}" />
          </a>`
       : '';
     return `
       <div class="post-item">
-        <h2 class="entry-title"><a href="./posts/${post.slug}.html">${toSentenceCase(post.title)}</a></h2>
+        <h2 class="entry-title"><a href="/posts/${post.slug}">${toSentenceCase(post.title)}</a></h2>
         <div class="post-meta"><span class="post-date">${post.date}</span></div>
         ${featuredImageHtml}
         <div class="entry-content">${renderPostContent(post)}</div>
@@ -360,12 +548,14 @@ function build() {
     `;
   }).join('\n');
 
+  const actualVibesLastMod = maxIsoDate(sharedHeaderDate, getGitLastModIso(['templates/actualvibes.html', 'posts.js']));
   const actualvibesHtml = compilePage('actualvibes', 'Actual vibes records', 'Release catalogue and ambient experiments.', {
     '{{posts_loop}}': postsLoopHtml
   }, false, {
     url: `${SITE_ORIGIN}/actualvibes`,
     image: 'og-actualvibes-preview.png',
-    imageAlt: 'Actual Vibes Records — Music for conscious dance and deep listening'
+    imageAlt: 'Actual Vibes Records — Music for conscious dance and deep listening',
+    dateModified: actualVibesLastMod
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'actualvibes.html'), actualvibesHtml);
   console.log('Compiled: actualvibes.html');
@@ -374,66 +564,94 @@ function build() {
   const writingLoopHtml = writing.map(post => {
     const img = findWritingFeaturedImage(post.slug);
     const featuredImageHtml = img
-      ? `<a class="post-featured-image-link" href="./posts/${post.slug}.html">
+      ? `<a class="post-featured-image-link" href="/posts/${post.slug}">
            <img src="${img}" class="post-featured-image" alt="${post.title}" />
          </a>`
       : '';
     return `
       <div class="post-item">
-        <h2 class="entry-title"><a href="./posts/${post.slug}.html">${toSentenceCase(post.title)}</a></h2>
+        <h2 class="entry-title"><a href="/posts/${post.slug}">${toSentenceCase(post.title)}</a></h2>
         ${featuredImageHtml}
         <p>${post.excerpt}</p>
       </div>
     `;
   }).join('\n');
 
+  const writingSources = ['writing.js', ...writing.map(w => `writing/${w.slug}.js`)];
+  const designLastMod = maxIsoDate(sharedHeaderDate, getGitLastModIso(['templates/design.html', ...writingSources]));
   const designHtml = compilePage('design', 'Designer & creative technologist', 'Design, writing and creative technology projects by Bill Tribble.', {
     '{{writing_loop}}': writingLoopHtml
   }, false, {
     url: `${SITE_ORIGIN}/design`,
     image: 'og-design-preview.png',
-    imageAlt: 'Bill Tribble — Designer and creative technologist portfolio'
+    imageAlt: 'Bill Tribble — Designer and creative technologist portfolio',
+    dateModified: designLastMod
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'design.html'), designHtml);
-  addSitemapEntry(`${SITE_ORIGIN}/design`, 'og-design-preview.png', 'Designer & creative technologist – Bill Tribble');
-  addSitemapEntry(`${SITE_ORIGIN}/actualvibes`, 'og-actualvibes-preview.png', 'Actual vibes records – Bill Tribble');
-  addSitemapEntry(`${SITE_ORIGIN}/contact`, 'og-contact-preview.png', 'Contact – Bill Tribble');
+  addSitemapEntry(`${SITE_ORIGIN}/design`, 'og-design-preview.png', 'Designer & creative technologist – Bill Tribble', designLastMod);
+  addSitemapEntry(`${SITE_ORIGIN}/actualvibes`, 'og-actualvibes-preview.png', 'Actual vibes records – Bill Tribble', actualVibesLastMod);
+  addSitemapEntry(`${SITE_ORIGIN}/contact`, 'og-contact-preview.png', 'Contact – Bill Tribble', contactLastMod);
   console.log('Compiled: design.html');
 
+  const blogLastMod = maxIsoDate(sharedHeaderDate, getGitLastModIso(['templates/blog.html', ...writingSources]));
   const blogHtml = compilePage('blog', 'Blog', 'Writing on AI, design, and creative technology by Bill Tribble.', {
     '{{writing_loop}}': writingLoopHtml
   }, false, {
     url: `${SITE_ORIGIN}/blog`,
     image: 'og-blog-preview.png',
-    imageAlt: 'Bill Tribble — Blog: writing on AI, design, and creative technology'
+    imageAlt: 'Bill Tribble — Blog: writing on AI, design, and creative technology',
+    dateModified: blogLastMod
   });
   fs.writeFileSync(path.join(OUTPUT_DIR, 'blog.html'), blogHtml);
-  addSitemapEntry(`${SITE_ORIGIN}/blog`, 'og-blog-preview.png', 'Blog – Bill Tribble');
+  addSitemapEntry(`${SITE_ORIGIN}/blog`, 'og-blog-preview.png', 'Blog – Bill Tribble', blogLastMod);
   console.log('Compiled: blog.html');
+
+  // 5b. Compile 404.html (noindex, root-relative asset paths)
+  const notFoundHtml = compilePage('404', 'Page not found', 'This page could not be found.', {}, false, {
+    baseUrl: '/',
+    noindex: true,
+    url: `${SITE_ORIGIN}/404`
+  });
+  fs.writeFileSync(path.join(OUTPUT_DIR, '404.html'), notFoundHtml);
+  console.log('Compiled: 404.html');
 
   // 6. Compile Individual Post Pages
   ensureDirectoryExistence(POSTS_OUTPUT_DIR);
+  const postsGitLastMod = getGitLastModIso(['posts.js']);
   posts.forEach(post => {
     const postFeaturedImageHtml = post.featuredImage
-      ? `<img src="../${post.featuredImage}" class="post-featured-image" alt="${post.title}" />\n`
+      ? `<img src="../${post.featuredImage}" class="post-featured-image" alt="${escapeHtmlAttr(post.title)}" />\n`
       : '';
+    const enrichedContent = enrichFeaturedImageTag(postFeaturedImageHtml + renderPostContent(post), post.featuredImage);
     const ytId = extractYoutubeVideoId(post);
     const ogImage = post.ogImage || post.featuredImage || findReleaseImage(post.slug) ||
       (ytId ? `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg` : DEFAULT_OG_IMAGE);
     const postUrl = `${SITE_ORIGIN}/posts/${post.slug}`;
     const formattedTitle = toSentenceCase(post.title);
-    const postHtml = compilePage('post', post.title, `Story and media for ${post.title}`, {
+    const description = extractPlainDescription(post);
+    const datePublished = parseDateToIso(post.date);
+    const lastmod = maxIsoDate(parseDateToIso(post.updated), datePublished, postsGitLastMod);
+    const postHtml = compilePage('post', post.title, description, {
       '{{post_title}}': formattedTitle,
       '{{post_date}}': post.date,
-      '{{post_content}}': postFeaturedImageHtml + renderPostContent(post)
+      '{{post_content}}': enrichedContent
     }, true, {
       type: 'article',
       url: postUrl,
       image: ogImage,
-      imageAlt: post.featuredImageAlt || `${formattedTitle} – Bill Tribble`
+      imageAlt: post.featuredImageAlt || `${formattedTitle} – Bill Tribble`,
+      datePublished,
+      dateModified: lastmod
     });
     fs.writeFileSync(path.join(POSTS_OUTPUT_DIR, `${post.slug}.html`), postHtml);
-    addSitemapEntry(postUrl, ogImage, `${formattedTitle} – Bill Tribble`);
+    addSitemapEntry(postUrl, ogImage, `${formattedTitle} – Bill Tribble`, lastmod);
+    feedItems.push({
+      title: formattedTitle,
+      url: postUrl,
+      description,
+      pubDateIso: datePublished || lastmod,
+      image: ogImage
+    });
     console.log(`Compiled: posts/${post.slug}.html`);
   });
 
@@ -455,8 +673,9 @@ function build() {
   const WRITING_FONTS_HEAD = `  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">`;
 
   writing.forEach(post => {
-    const description = post.excerpt || `${post.title} – writing by Bill Tribble`;
-    const ogImage = post.ogImage || post.featuredImage || findWritingFeaturedImage(post.slug) || DEFAULT_OG_IMAGE;
+    const description = extractPlainDescription(post) || `${post.title} – writing by Bill Tribble`;
+    const heroImage = post.featuredImage || findWritingFeaturedImage(post.slug);
+    const ogImage = post.ogImage || heroImage || DEFAULT_OG_IMAGE;
     const imageAlt = post.featuredImageAlt || extractImageAltFromHtml(post.content, ogImage) || toSentenceCase(post.title);
     const postUrl = `${SITE_ORIGIN}/posts/${post.slug}`;
     const formattedTitle = toSentenceCase(post.title);
@@ -464,6 +683,10 @@ function build() {
     const postMetaHtml = post.date
       ? `<span class="post-date">${post.date}</span><span class="post-meta-sep" aria-hidden="true">&middot;</span><span class="post-read-time">${readMin} min read</span>`
       : `<span class="post-read-time">${readMin} min read</span>`;
+    const writingGitLastMod = getGitLastModIso([`writing/${post.slug}.js`]);
+    const datePublished = parseDateToIso(post.date) || writingGitLastMod;
+    const lastmod = maxIsoDate(parseDateToIso(post.updated), parseDateToIso(post.date), writingGitLastMod);
+    const enrichedContent = enrichFeaturedImageTag(post.content, heroImage);
 
     const relatedPosts = post.category === 'ai'
       ? writing.filter(w => w.slug !== post.slug && w.category === 'ai')
@@ -479,7 +702,7 @@ function build() {
         const otherThumb = otherImg
           ? `<div class="related-post-media"><img src="../${otherImg}" alt="${escapeHtmlAttr(other.featuredImageAlt || otherTitle)}" loading="lazy" /></div>`
           : '';
-        return `          <a class="related-post-card" href="./${other.slug}.html">
+        return `          <a class="related-post-card" href="/posts/${other.slug}">
             ${otherThumb}
             <div class="related-post-body">
               ${otherDate}
@@ -501,17 +724,26 @@ ${cardsHtml}
     let postHtml = compilePage('writing-post', post.title, description, {
       '{{post_title}}': formattedTitle,
       '{{post_meta}}': postMetaHtml,
-      '{{post_content}}': post.content,
+      '{{post_content}}': enrichedContent,
       '{{extra_head}}': WRITING_FONTS_HEAD,
       '{{after_mailing_list}}': relatedHtml
     }, true, {
       type: 'article',
       url: postUrl,
       image: ogImage,
-      imageAlt
+      imageAlt,
+      datePublished,
+      dateModified: lastmod
     });
     fs.writeFileSync(path.join(POSTS_OUTPUT_DIR, `${post.slug}.html`), postHtml);
-    addSitemapEntry(postUrl, ogImage, `${formattedTitle} – Bill Tribble`);
+    addSitemapEntry(postUrl, ogImage, `${formattedTitle} – Bill Tribble`, lastmod);
+    feedItems.push({
+      title: formattedTitle,
+      url: postUrl,
+      description,
+      pubDateIso: datePublished || lastmod,
+      image: ogImage
+    });
     console.log(`Compiled: posts/${post.slug}.html (writing, ${readMin} min read)`);
   });
 
@@ -522,10 +754,11 @@ ${cardsHtml}
     '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ...sitemapEntries.map(entry => [
       '  <url>',
-      `    <loc>${escapeHtmlAttr(entry.url)}</loc>`,
+      `    <loc>${escapeXml(entry.url)}</loc>`,
+      `    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`,
       '    <image:image>',
-      `      <image:loc>${escapeHtmlAttr(entry.image)}</image:loc>`,
-      `      <image:title>${escapeHtmlAttr(entry.title)}</image:title>`,
+      `      <image:loc>${escapeXml(entry.image)}</image:loc>`,
+      `      <image:title>${escapeXml(entry.title)}</image:title>`,
       '    </image:image>',
       '  </url>'
     ].join('\n')),
@@ -534,6 +767,51 @@ ${cardsHtml}
   ].join('\n');
   fs.writeFileSync(path.join(OUTPUT_DIR, 'sitemap.xml'), sitemapXml);
   console.log(`Compiled: sitemap.xml (${sitemapEntries.length} public URLs)`);
+
+  // 9. Generate feed.xml (RSS 2.0 + WebSub hub)
+  feedItems.sort((a, b) => (b.pubDateIso || '').localeCompare(a.pubDateIso || ''));
+  const latestFeedIso = feedItems.length ? maxIsoDate(...feedItems.map(item => item.pubDateIso)) : maxIsoDate();
+  const feedXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">',
+    '  <channel>',
+    '    <title>Bill Tribble</title>',
+    `    <link>${SITE_ORIGIN}/</link>`,
+    '    <description>Writing on AI, design, creative technology, and music releases by Bill Tribble.</description>',
+    '    <language>en-gb</language>',
+    `    <lastBuildDate>${isoToRfc2822(latestFeedIso)}</lastBuildDate>`,
+    `    <atom:link href="${SITE_ORIGIN}/feed.xml" rel="self" type="application/rss+xml" />`,
+    '    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />',
+    ...feedItems.map(item => {
+      const absImage = toAbsoluteUrl(item.image);
+      const isLocalImage = !/^https?:\/\//i.test(item.image);
+      const imgMeta = isLocalImage ? getImageMetadata(item.image.replace(/^\.?\//, '')) : { type: null, width: null, height: null, size: null };
+      const lines = [
+        '    <item>',
+        `      <title>${escapeXml(item.title)}</title>`,
+        `      <link>${escapeXml(item.url)}</link>`,
+        `      <guid isPermaLink="true">${escapeXml(item.url)}</guid>`,
+        `      <pubDate>${isoToRfc2822(item.pubDateIso)}</pubDate>`,
+        `      <description>${escapeXml(item.description)}</description>`
+      ];
+      if (isLocalImage && imgMeta.type && imgMeta.size) {
+        lines.push(`      <enclosure url="${escapeXml(absImage)}" length="${imgMeta.size}" type="${escapeXml(imgMeta.type)}" />`);
+      }
+      const mediaAttrs = [`url="${escapeXml(absImage)}"`, 'medium="image"'];
+      if (imgMeta.type) mediaAttrs.push(`type="${escapeXml(imgMeta.type)}"`);
+      if (imgMeta.width && imgMeta.height) {
+        mediaAttrs.push(`width="${imgMeta.width}"`, `height="${imgMeta.height}"`);
+      }
+      lines.push(`      <media:content ${mediaAttrs.join(' ')} />`);
+      lines.push('    </item>');
+      return lines.join('\n');
+    }),
+    '  </channel>',
+    '</rss>',
+    ''
+  ].join('\n');
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'feed.xml'), feedXml);
+  console.log(`Compiled: feed.xml (${feedItems.length} items)`);
 
   console.log('Build completed successfully!');
 }

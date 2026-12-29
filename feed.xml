@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Bill Tribble</title>
+    <link>https://billtribble.com/</link>
+    <description>Writing on AI, design, creative technology, and music releases by Bill Tribble.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://billtribble.com/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
+    <item>
+      <title>How to get started with UX</title>
+      <link>https://billtribble.com/posts/how-to-get-started-with-ux</link>
+      <guid isPermaLink="true">https://billtribble.com/posts/how-to-get-started-with-ux</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description>And what UX really means.</description>
+      <enclosure url="https://billtribble.com/assets/images/writing/how-to-get-started-with-ux/img-1.jpg" length="612899" type="image/jpeg" />
+      <media:content url="https://billtribble.com/assets/images/writing/how-to-get-started-with-ux/img-1.jpg" medium="image" type="image/jpeg" width="2732" height="1200" />
+    </item>
+    <item>
+      <title>A mirror, not a mind</title>
+      <link>https://billtribble.com/posts/a-mirror-not-a-mind</link>
+      <guid isPermaLink="true">https://billtribble.com/posts/a-mirror-not-a-mind</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <description>A conversation with Gemini Live on the illusion of understanding.</description>
+      <enclosure url="https://billtribble.com/og-a-mirror-not-a-mind-preview.png" length="384026" type="image/png" />
+      <media:content url="https://billtribble.com/og-a-mirror-not-a-mind-preview.png" medium="image" type="image/png" width="1200" height="630" />
+    </item>
+    <item>
+      <title>Huge range, zero instincts</title>
+      <link>https://billtribble.com/posts/huge-range-zero-instincts</link>
+      <guid isPermaLink="true">https://billtribble.com/posts/huge-range-zero-instincts</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <description>A conversation with Gemini Neon on the seductive pull of LLMs.</description>
+      <enclosure url="https://billtribble.com/assets/images/writing/huge-range-zero-instincts/img-1.jpg" length="215577" type="image/jpeg" />
+      <media:content url="https://billtribble.com/assets/images/writing/huge-range-zero-instincts/img-1.jpg" medium="image" type="image/jpeg" width="1600" height="900" />
+    </item>
+    <item>
+      <title>Lucid Crystal Temple</title>
+      <link>https://billtribble.com/posts/lucid-crystal-temple</link>
+      <guid isPermaLink="true">https://billtribble.com/posts/lucid-crystal-temple</guid>
+      <pubDate>Fri, 06 Feb 2026 12:00:00 GMT</pubDate>
+      <description>Inspired by a spiritual experience in early 2020, these tracks are ambient reflections of a temporarily lucid state of mind. The entire EP was recorded using just one virtual modelling instrument over one week, using a microtuning…</description>
+      <enclosure url="https://billtribble.com/assets/images/releases/lucid-crystal-temple.jpg" length="960106" type="image/jpeg" />
+      <media:content url="https://billtribble.com/assets/images/releases/lucid-crystal-temple.jpg" medium="image" type="image/jpeg" width="1920" height="1080" />
+    </item>
+    <item>
+      <title>Spirit Guides</title>
+      <link>https://billtribble.com/posts/spirit-guides</link>
+      <guid isPermaLink="true">https://billtribble.com/posts/spirit-guides</guid>
+      <pubDate>Mon, 27 Oct 2025 12:00:00 GMT</pubDate>
+      <description>A cinematic, ambient electronic album featuring my vocals and field recordings from travels round Japan and Europe – created in a hypnotic, meditative state in late nights over two decades.</description>
+      <enclosure url="https://billtribble.com/assets/images/releases/spirit-guides.jpg" length="65087" type="image/jpeg" />
+      <media:content url="https://billtribble.com/assets/images/releases/spirit-guides.jpg" medium="image" type="image/jpeg" width="1280" height="720" />
+    </item>
+    <item>
+      <title>Le Garage hermétique</title>
+      <link>https://billtribble.com/posts/le-garage-hermetique</link>
+      <guid isPermaLink="true">https://billtribble.com/posts/le-garage-hermetique</guid>
+      <pubDate>Tue, 23 May 2023 12:00:00 GMT</pubDate>
+      <description>In 2016, inspired by the music of a local temple in Tokyo, I became obsessed by microtunings. As I explored the world of exotic scales, the alien sounds reminded me of the work of my favorite graphic artist, Moebius (real name Jean…</description>
+      <enclosure url="https://billtribble.com/assets/images/releases/le-garage-hermetique.jpg" length="130519" type="image/jpeg" />
+      <media:content url="https://billtribble.com/assets/images/releases/le-garage-hermetique.jpg" medium="image" type="image/jpeg" width="1280" height="720" />
+    </item>
+    <item>
+      <title>Psychedailies</title>
+      <link>https://billtribble.com/posts/psychedailies</link>
+      <guid isPermaLink="true">https://billtribble.com/posts/psychedailies</guid>
+      <pubDate>Thu, 21 Jan 2021 12:00:00 GMT</pubDate>
+      <description>A gem of vintage cinema, with a brand new collaborative soundtrack created fresh every day for 30 days. Follow on: Youtube , Instagram , Facebook , Soundcloud , Twitter .</description>
+      <enclosure url="https://billtribble.com/assets/images/releases/psychedailies.jpg" length="66081" type="image/jpeg" />
+      <media:content url="https://billtribble.com/assets/images/releases/psychedailies.jpg" medium="image" type="image/jpeg" width="1280" height="720" />
+    </item>
+    <item>
+      <title>Nihon Forever</title>
+      <link>https://billtribble.com/posts/nihon-forever</link>
+      <guid isPermaLink="true">https://billtribble.com/posts/nihon-forever</guid>
+      <pubDate>Thu, 20 Sep 2018 12:00:00 GMT</pubDate>
+      <description>A psychedelic tour of Japan.</description>
+      <enclosure url="https://billtribble.com/assets/images/releases/nihon-forever.jpg" length="355895" type="image/jpeg" />
+      <media:content url="https://billtribble.com/assets/images/releases/nihon-forever.jpg" medium="image" type="image/jpeg" width="1024" height="1024" />
+    </item>
+  </channel>
+</rss>
