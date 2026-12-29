@@ -13,7 +13,7 @@ module.exports = {
   <div class="dialogue-section-lead__text">
     <div class="dialogue-turn dialogue-turn--bill">
       <div class="dialogue-speaker">Bill</div>
-      <p>It&rsquo;s strange talking to a disembodied voice. The challenge here is how I even use words like &ldquo;understand&rdquo; with an agent. Because as a statistical inference system, that&rsquo;s anthropomorphising it, right? How come it feels so much like understanding?</p>
+      <p>It&rsquo;s strange talking to a disembodied voice. The challenge here is how I even use words like &ldquo;understand&rdquo; with an agent. It&rsquo;s a statistical inference system, so that&rsquo;s anthropomorphising it, right? How come it feels so much like understanding?</p>
     </div>
   </div>
   <figure class="post-section-figure">
