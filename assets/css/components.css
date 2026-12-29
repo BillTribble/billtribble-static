@@ -654,6 +654,80 @@ html.gallery-lightbox-open {
   }
 }
 
+/* Published Reader Comments */
+.post-comments {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.post-comments .section-title {
+  margin: 0;
+}
+
+.writing-post-article .entry-content .post-comments-list,
+.post-comments-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.writing-post-article .entry-content .post-comment,
+.post-comment {
+  background-color: var(--color-surface-container);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.post-comment-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.post-comment-author {
+  font-family: var(--font-heading);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  font-weight: 600;
+  color: var(--color-on-background);
+}
+
+.post-comment-date {
+  font-family: var(--font-primary);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+}
+
+.writing-post-article .entry-content .post-comment-text,
+.post-comment-text {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-on-surface);
+}
+
+@media (max-width: 600px) {
+  .writing-post-article .entry-content .post-comment,
+  .post-comment {
+    padding: 18px 20px;
+  }
+}
+
 /* Private Server-Side Contact Card */
 .site-contact-card {
   background-color: var(--color-surface-container);
@@ -1382,7 +1456,7 @@ html.gallery-lightbox-open {
   opacity: 0.55;
 }
 
-.writing-post-article .entry-content :is(p, li, blockquote):not(.site-contact-status):not(.post-embed-caption) {
+.writing-post-article .entry-content :is(p, li, blockquote):not(.site-contact-status):not(.post-embed-caption):not(.post-comment):not(.post-comment-text) {
   font-family: 'Source Serif 4', Georgia, serif;
   font-size: 20px;
   line-height: 1.65;
@@ -1460,7 +1534,7 @@ html.gallery-lightbox-open {
 }
 
 /* Medium-style lists */
-.writing-post-article .entry-content :is(ul, ol) {
+.writing-post-article .entry-content :is(ul, ol):not(.post-comments-list) {
   margin: 4px 0;
   padding-left: 28px;
   display: flex;
@@ -1495,7 +1569,7 @@ html.gallery-lightbox-open {
 }
 
 @media (max-width: 640px) {
-  .writing-post-article .entry-content :is(p, li, blockquote):not(.site-contact-status):not(.post-embed-caption) {
+  .writing-post-article .entry-content :is(p, li, blockquote):not(.site-contact-status):not(.post-embed-caption):not(.post-comment):not(.post-comment-text) {
     font-size: 18px;
   }
 

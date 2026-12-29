@@ -49,8 +49,20 @@ module.exports = {
   <p>This feels like a really interesting problem, and perhaps one of the more important ones that anyone working with AI faces. How much do we outsource our thinking to LLMs? How do we deal with them as thinking partners?</p>
   <p>I&rsquo;d love to know how you&rsquo;re working with these challenges &mdash; drop me a note below.</p>
 </section>
+<section class="post-comments" aria-labelledby="post-comments-heading">
+  <h2 class="section-title" id="post-comments-heading">Comments</h2>
+  <ol class="post-comments-list">
+    <li class="post-comment">
+      <header class="post-comment-meta">
+        <span class="post-comment-author">Christopher Tribble</span>
+        <time class="post-comment-date" datetime="2026-12-22">December 22, 2026</time>
+      </header>
+      <p class="post-comment-text">One strategy I&rsquo;ve found useful (even for sourdough bread making) is to ask for a critical tear down of the chat so far (e.g. go back and &hellip; test for false assumptions / check reasoning / critique conclusions so far against peer reviewed research&hellip;). This can lead to much better outcomes.</p>
+    </li>
+  </ol>
+</section>
 <section class="site-contact-card" aria-labelledby="post-contact-heading">
-  <h2 class="section-title" id="post-contact-heading">Comment</h2>
+  <h2 class="section-title" id="post-contact-heading">Leave a comment</h2>
   <form class="site-contact-form" data-subject="Huge range, zero instincts" data-submit-label="Send comment" data-success-message="Comment sent — thanks for sharing!" novalidate>
     <div class="site-contact-hp" aria-hidden="true">
       <label for="post-contact-website">Website</label>

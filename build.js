@@ -659,6 +659,7 @@ function build() {
   const estimateReadMinutes = (html) => {
     const clean = html
       .replace(/<section class="site-contact-card"[\s\S]*?<\/section>/gi, ' ')
+      .replace(/<section class="post-comments"[\s\S]*?<\/section>/gi, ' ')
       .replace(/<section class="post-embed-section"[\s\S]*?<\/section>/gi, ' ')
       .replace(/<div class="dialogue-speaker">[\s\S]*?<\/div>/gi, ' ')
       .replace(/<figcaption[^>]*>[\s\S]*?<\/figcaption>/gi, ' ')
