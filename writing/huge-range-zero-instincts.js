@@ -59,6 +59,39 @@ module.exports = {
       </header>
       <p class="post-comment-text">One strategy I&rsquo;ve found useful (even for sourdough bread making) is to ask for a critical tear down of the chat so far (e.g. go back and &hellip; test for false assumptions / check reasoning / critique conclusions so far against peer reviewed research&hellip;). This can lead to much better outcomes.</p>
     </li>
+    <li class="post-comment">
+      <header class="post-comment-meta">
+        <span class="post-comment-author">Wayne Lee</span>
+        <time class="post-comment-date" datetime="2026-12-22">December 22, 2026</time>
+      </header>
+      <p class="post-comment-text">I assume the models are born from training methods like gradient descent so it takes the path of least resistance. With a human we grow (and we want to grow) by actually challenging each other and having opposing thoughts. It is a fancy predictive text tool, but what it predicts is just reheated from old leftovers.</p>
+      <ol class="post-comment-replies">
+        <li class="post-comment post-comment--reply post-comment--author">
+          <header class="post-comment-meta">
+            <span class="post-comment-author">Bill Tribble</span>
+            <time class="post-comment-date" datetime="2026-12-22">December 22, 2026</time>
+          </header>
+          <p class="post-comment-text">Hey Wayne, great to hear from you&hellip; Yes, I agree. They definitely converge on the mean, but also do throw up <em>surprising</em> things sometimes! There&rsquo;s something very powerful in pattern recognition, even when it&rsquo;s driven by just a mathematical model. How are you using AI these days?</p>
+        </li>
+        <li class="post-comment post-comment--reply">
+          <header class="post-comment-meta">
+            <span class="post-comment-author">Wayne Lee</span>
+            <time class="post-comment-date" datetime="2026-12-23">December 23, 2026</time>
+          </header>
+          <p class="post-comment-text">Hi Bill!</p>
+          <p class="post-comment-text">I love playing with the Gemini agent in Android Studio to code apps, and also Antigravity is great for doing general coding work.</p>
+          <p class="post-comment-text">I haven&rsquo;t tried Claude Code tho, but it seems to be a hit at the moment.</p>
+          <p class="post-comment-text">I am also playing with local LLMs using LM Studio, but not many models fit in my RAM and the ones that do are not that good. But love to learn about setting up local LLMs!</p>
+        </li>
+        <li class="post-comment post-comment--reply post-comment--author">
+          <header class="post-comment-meta">
+            <span class="post-comment-author">Bill Tribble</span>
+            <time class="post-comment-date" datetime="2026-12-23">December 23, 2026</time>
+          </header>
+          <p class="post-comment-text">Interesting! Yeah I haven&rsquo;t bothered with local LLMs. Also using Antigravity and Claude&hellip; I use a cool multi-agent manager at work and I want something like it at home now.</p>
+        </li>
+      </ol>
+    </li>
   </ol>
 </section>
 <section class="site-contact-card" aria-labelledby="post-contact-heading">

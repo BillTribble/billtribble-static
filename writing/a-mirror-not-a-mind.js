@@ -223,6 +223,22 @@ module.exports = {
       <p class="post-comment-text">2. &ldquo;The principle of idiom is that a language user has available to him or her a large number of semi-preconstructed phrases that constitute single choices, even though they might appear to be analyzable into segments.&rdquo; Sinclair, J. (1991). <em>Corpus, Concordance, Collocation</em>. Oxford: Oxford University Press, p. 110.</p>
       <p class="post-comment-text">3. Sinclair, J. (2004). <em>Trust the Text: Language, Corpus and Discourse</em>. London: Routledge (notably his 1996a/1998 essays reprinted there, e.g., pp. 34, 132, 144).</p>
       <p class="post-comment-text">In these essays, Sinclair develops co-selection and the extended unit of meaning (later meaning-shift unit), arguing that words in running text are not independent paradigmatic choices but are produced by syntagmatic association as part of a single choice of meaning. As he puts it, &ldquo;meaning arises from choice&rdquo; (Sinclair, 2004 [1998], p. 132)&mdash;meaning that words co-selected on the idiom principle do not each carry separate, independent meanings in the way an open-choice model assumes.</p>
+      <ol class="post-comment-replies">
+        <li class="post-comment post-comment--reply post-comment--author">
+          <header class="post-comment-meta">
+            <span class="post-comment-author">Bill Tribble</span>
+            <time class="post-comment-date" datetime="2026-12-29">December 29, 2026</time>
+          </header>
+          <p class="post-comment-text">Nice, thanks! I don&rsquo;t quite follow, but it looks like they&rsquo;re saying that humans are constructing sentences in a similar way to the LLMs?</p>
+        </li>
+        <li class="post-comment post-comment--reply">
+          <header class="post-comment-meta">
+            <span class="post-comment-author">Christopher Tribble</span>
+            <time class="post-comment-date" datetime="2026-12-30">December 30, 2026</time>
+          </header>
+          <p class="post-comment-text">Yep. There are two principles in play. One &mdash; humans work with mainly prefabricated chunks of language where selections are driven by context and previous experience (the idiom principle). Two &mdash; in any text (spoken or written), the next word choice you make is driven by and narrowed down by all the prior words in the text. That&rsquo;s why it&rsquo;s so easy to finish a sentence that someone else has started. Systemic Functional Linguistics sees probabilistic selection in social context as the basis for language production.</p>
+        </li>
+      </ol>
     </li>
   </ol>
 </section>
